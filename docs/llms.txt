@@ -18,6 +18,17 @@
 - **Themes:** dark and light
 - **CLI mode:** `TokenLens.exe --report-json "range=7d"` prints the same report JSON
 
+## Compatibility — which OpenCode versions work
+
+TokenLens reads the local `opencode.db` that OpenCode writes, so it works with any OpenCode client on the same Windows machine — the desktop app and the CLI/TUI — and is independent of how OpenCode was started.
+
+| OpenCode version / database | Tables read | Support in TokenLens 1.1.0 |
+| --- | --- | --- |
+| OpenCode 2.x — tested on 2.4.1, 2.4.2, 2.6.0 (desktop) and 2.6.7 (CLI) | `session_v2`, `session_message`, `session_part`, `project` | Recommended — full support: totals, per-tool attribution, compaction, failed calls, models/agents, sessions, projects, timelines, widget and alerts |
+| OpenCode 1.x — tested on 1.18.30, 1.18.31, 1.19.6 | legacy `session`, `message`, `project` | Supported — legacy schema: totals, models, agents, sessions, projects, timelines, widget and alerts; no `session_part` table, so per-tool attribution only applies to v2 rows |
+| Upgraded installation (1.x to 2.x) | both table sets in one `opencode.db` | Both read and merged; a session present in both is counted once with the v2 row taking precedence |
+| Future or unknown schema | anything different | Not guaranteed; a schema change may need a rebuild (`cargo build --release`) |
+
 ## Why TokenLens is different
 
 Most OpenCode token tools are built for the agent, not for the human: plugins, MCP servers and CLI trackers return raw numbers as terminal text, JSON or tool output. To read them the user must run commands or make a tool call — and each plugin/MCP call spends tokens and fills the agent's context window.

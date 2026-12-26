@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>TokenLens — نمایشگر آفلاین مصرف توکن OpenCode برای ویندوز</title>
   <meta name="description" content="TokenLens یک برنامهٔ دسکتاپ گرافیکی، رایگان، پرتابل و آفلاین برای ویندوز است که مصرف توکن OpenCode را نشان می‌دهد — داشبورد بصری با نمودار، تفکیک ابزارها و مدل‌ها، سشن‌ها، پروژه‌ها، ویجت دسکتاپ همیشه‌روی‌صفحه و هشدار مصرف هر سشن. جایگزین گرافیکی پلاگین‌ها، سرورهای MCP و ابزارهای خط فرمان؛ بدون مصرف توکن و بدون تنظیمات." />
-  <meta name="keywords" content="opencode token usage, opencode token counter, opencode dashboard, opencode GUI, opencode token GUI, GUI alternative to opencode token plugin, opencode MCP token usage alternative, opencode token usage viewer, opencode desktop app, token usage tracker, LLM token usage, AI token analytics, usage analytics, cache hit rate, read-only sqlite, local-first, offline desktop app, desktop widget, usage alert, token threshold notification, rust, tauri 2, windows, portable exe, open source, TokenLens, مصرف توکن, توکن OpenCode, شمارنده توکن, داشبورد OpenCode, رابط گرافیکی OpenCode, جایگزین گرافیکی پلاگین و MCP, ویجت دسکتاپ, هشدار مصرف, برنامه دسکتاپ, ویندوز, راست, تاوری" />
+  <meta name="keywords" content="opencode token usage, opencode token counter, opencode dashboard, opencode GUI, opencode token GUI, opencode 2.x, opencode 1.x legacy schema, GUI alternative to opencode token plugin, opencode MCP token usage alternative, opencode token usage viewer, opencode desktop app, token usage tracker, LLM token usage, AI token analytics, usage analytics, cache hit rate, read-only sqlite, local-first, offline desktop app, desktop widget, usage alert, token threshold notification, rust, tauri 2, windows, portable exe, open source, TokenLens, مصرف توکن, توکن OpenCode, شمارنده توکن, داشبورد OpenCode, رابط گرافیکی OpenCode, جایگزین گرافیکی پلاگین و MCP, ویجت دسکتاپ, هشدار مصرف, برنامه دسکتاپ, ویندوز, راست, تاوری" />
   <meta name="author" content="MohammadSQ2" />
   <meta name="robots" content="index, follow" />
   <meta name="color-scheme" content="dark light" />
@@ -60,6 +60,7 @@
           "100% offline, read-only SQLite, zero telemetry",
           "Single portable Windows executable (~6.7 MB), no installer, no MCP or plugin setup, zero token cost to query"
         ],
+        "softwareRequirements": "OpenCode 2.x (tested 2.4.1, 2.4.2, 2.6.0 desktop, 2.6.7 CLI) full support; OpenCode 1.x legacy schema (tested 1.18.30, 1.18.31, 1.19.6) supported; Windows 10/11 x64; WebView2 Runtime",
         "isAccessibleForFree": true,
         "inLanguage": ["fa", "en"],
         "url": "https://mohammadsq2.github.io/tokenlens/",
@@ -229,6 +230,19 @@
     .how .card { padding: 20px; }
     .how .num { font-size: 12px; font-weight: 800; color: var(--amber); letter-spacing: 1px; direction: ltr; unicode-bidi: isolate; display: block; margin-bottom: 8px; text-align: start; }
 
+    /* compatibility */
+    .compat-wrap { margin-top: 18px; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    table.compat { width: 100%; border-collapse: collapse; min-width: 700px; font-size: 14px; }
+    table.compat th, table.compat td { padding: 12px 16px; text-align: start; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table.compat tr:last-child td { border-bottom: 0; }
+    table.compat th { font-size: 13px; color: var(--muted); font-weight: 700; background: var(--bg2); }
+    table.compat td:first-child { font-weight: 800; color: var(--text); }
+    table.compat td:nth-child(2) { color: var(--muted); font-family: "Cascadia Code", "Consolas", ui-monospace, monospace; font-size: 12.5px; direction: ltr; unicode-bidi: isolate; text-align: start; }
+    table.compat td:last-child { color: var(--muted); }
+    table.compat td:last-child b { color: var(--text); }
+    .compat-note { margin-top: 14px; color: var(--muted); font-size: 14px; }
+    .compat-note b { color: var(--text); }
+
     /* build */
     .build-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
     pre.code {
@@ -280,6 +294,7 @@
       <a href="#features"><span class="fa">ویژگی‌ها</span><span class="en">Features</span></a>
       <a href="#download"><span class="fa">دانلود</span><span class="en">Download</span></a>
       <a href="#how"><span class="fa">نحوهٔ کار</span><span class="en">How it works</span></a>
+      <a href="#compat"><span class="fa">سازگاری</span><span class="en">Compatibility</span></a>
       <a href="#source"><span class="fa">ساخت از سورس</span><span class="en">Build</span></a>
     </nav>
     <div class="nav-ctl">
@@ -546,6 +561,53 @@
           <p><span class="fa">رابط کاربری از پل نازک Tauri استفاده می‌کند؛ ویجت دسکتاپ پنجرهٔ دوم همان برنامه است و اعلان‌ها با افزونهٔ رسمی Tauri نمایش داده می‌شوند. همهٔ نمودارها SVG دست‌ساز هستند.</span><span class="en">The UI runs on a thin Tauri bridge; the desktop widget is a second window of the same app and notifications use Tauri's official plugin. Every chart is hand-built SVG.</span></p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="compat">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Compatibility</span>
+        <h2><span class="fa">سازگاری — TokenLens با کدام نسخه‌های OpenCode کار می‌کند؟</span><span class="en">Compatibility — which OpenCode versions work</span></h2>
+        <p><span class="fa">TokenLens پایگاه‌دادهٔ محلی <code>opencode.db</code> را که خود OpenCode می‌نویسد می‌خواند؛ بنابراین با هر کلاینت OpenCode روی همان رایانهٔ ویندوزی — برنامهٔ دسکتاپ یا CLI/TUI — کار می‌کند و به نحوهٔ اجرای آن وابسته نیست.</span><span class="en">TokenLens reads the local SQLite database (<code>opencode.db</code>) that OpenCode itself writes, so it works with any OpenCode client on the same Windows machine — desktop app or CLI/TUI — regardless of how OpenCode was started.</span></p>
+      </div>
+      <div class="compat-wrap">
+        <table class="compat">
+          <thead>
+            <tr>
+              <th><span class="fa">نسخهٔ OpenCode / پایگاه‌داده</span><span class="en">OpenCode version / database</span></th>
+              <th><span class="fa">جدول‌ها</span><span class="en">Tables read</span></th>
+              <th><span class="fa">پشتیبانی در TokenLens 1.1.0</span><span class="en">Support in TokenLens 1.1.0</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="fa"><b>OpenCode 2.x</b> — تست‌شده روی 2.4.1، 2.4.2، 2.6.0 (دسکتاپ) و 2.6.7 (CLI)</span><span class="en"><b>OpenCode 2.x</b> — tested on 2.4.1, 2.4.2, 2.6.0 (desktop) and 2.6.7 (CLI)</span></td>
+              <td>session_v2, session_message, session_part, project</td>
+              <td><span class="fa"><b>توصیه‌شده — پشتیبانی کامل.</b> جمع کل، تفکیک هر ابزار، فشرده‌سازی، فراخوانی‌های خطاخورده، مدل‌ها و ایجنت‌ها، سشن‌ها، پروژه‌ها، نمودارهای زمانی، ویجت و هشدارها.</span><span class="en"><b>Recommended — full support.</b> Totals, per-tool attribution, compaction, failed calls, models/agents, sessions, projects, timelines, widget and alerts.</span></td>
+            </tr>
+            <tr>
+              <td><span class="fa"><b>OpenCode 1.x</b> — تست‌شده روی 1.18.30، 1.18.31، 1.19.6</span><span class="en"><b>OpenCode 1.x</b> — tested on 1.18.30, 1.18.31, 1.19.6</span></td>
+              <td>session, message, project (legacy)</td>
+              <td><span class="fa"><b>پشتیبانی‌شده — ساختار قدیمی.</b> جمع کل، مدل‌ها، ایجنت‌ها، سشن‌ها، پروژه‌ها، نمودارهای زمانی، ویجت و هشدارها کار می‌کنند. ساختار 1.x جدول <code>session_part</code> ندارد؛ تفکیک هر ابزار فقط برای ردیف‌های v2 در دسترس است.</span><span class="en"><b>Supported — legacy schema.</b> Totals, models, agents, sessions, projects, timelines, widget and alerts work. The 1.x schema has no <code>session_part</code> table, so per-tool attribution is available only for v2 rows.</span></td>
+            </tr>
+            <tr>
+              <td><span class="fa"><b>نصب ارتقایافته (1.x → 2.x)</b></span><span class="en"><b>Upgraded installation (1.x → 2.x)</b></span></td>
+              <td>session + session_v2, message + session_message, session_part</td>
+              <td><span class="fa"><b>هر دو خوانده و ادغام می‌شوند.</b> سشنی که در هر دو باشد یک بار شمرده می‌شود و ردیف v2 اولویت دارد؛ وضعیت عادیِ بعد از به‌روزرسانی OpenCode.</span><span class="en"><b>Both are read and merged.</b> A session present in both is counted once, with the v2 row taking precedence; the normal state after an OpenCode upgrade.</span></td>
+            </tr>
+            <tr>
+              <td><span class="fa"><b>ساختار آینده یا ناشناخته</b></span><span class="en"><b>Future or unknown schema</b></span></td>
+              <td>—</td>
+              <td><span class="fa">تضمین‌شده نیست — تغییر ساختار ممکن است نیاز به ساخت دوباره داشته باشد (<code>cargo build --release</code>).</span><span class="en">Not guaranteed — a schema change may need a rebuild (<code>cargo build --release</code>).</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compat-note">
+        <span class="fa"><b>نکته:</b> در یک پایگاه‌دادهٔ ارتقایافته، سشن‌های قدیمی 1.x و سشن‌های جدید 2.x کنار هم در یک فایل دیده می‌شوند و TokenLens هر دو را در گزارش می‌آورد.</span>
+        <span class="en"><b>Note:</b> in an upgraded database, old 1.x sessions and new 2.x sessions live side by side in the same file, and TokenLens reports both.</span>
+      </p>
     </div>
   </section>
 

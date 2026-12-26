@@ -154,6 +154,17 @@ The output is `src-tauri\target\release\tokenlens.exe` (and `dist\TokenLens.exe`
 | Failed calls | Turns ending in error / aborted, plus tokenless rows carrying residual usage |
 | Unattributed overhead | Residual tokens with no error row to attach to |
 
+### 🧩 Compatibility — which OpenCode versions work
+
+TokenLens reads the local SQLite database (`opencode.db`) that OpenCode writes, so it works with **any OpenCode client on the same Windows machine** — the desktop app and the CLI/TUI — regardless of how OpenCode was started.
+
+| OpenCode version / database | Tables read | Support in TokenLens 1.1.0 |
+| --- | --- | --- |
+| **OpenCode 2.x** — tested on **2.4.1, 2.4.2, 2.6.0 (desktop) and 2.6.7 (CLI)** | `session_v2`, `session_message`, `session_part`, `project` | **Recommended — full support.** Totals, per-tool attribution (from `session_part`), compaction, failed calls, models/agents, sessions, projects, timelines, widget and alerts. |
+| **OpenCode 1.x** — tested on **1.18.30, 1.18.31, 1.19.6** | legacy `session`, `message`, `project` | **Supported — legacy schema.** Totals, models, agents, sessions, projects, timelines, widget and alerts work. The 1.x schema has no `session_part` table, so per-tool attribution is available only for v2 rows. |
+| **Upgraded installation (1.x → 2.x)** | both table sets in one `opencode.db` | **Both are read and merged.** A session present in both is counted once, with the v2 row taking precedence. This is the normal state after an OpenCode upgrade. |
+| **Future or unknown schema** | anything different | Not guaranteed — a schema change may need a rebuild (`cargo build --release`). |
+
 ### 🗂 Project structure
 
 ```text
@@ -209,14 +220,14 @@ Supported query parameters: `range` (`all`, `today`, `yesterday`, `24h`, `Nd`, `
 - **Notifications** — the first alert asks Windows for notification permission; if permission is denied, alerts still appear as in-app messages while the window is open.
 - **Totals are OpenCode's own counters**; the category breakdown is derived from message and tool rows, and residual usage is an estimate by construction (anything that cannot be tied to a stored row is shown as failed or unattributed overhead).
 - **Cost** shows what OpenCode stored on its messages and sessions; if OpenCode did not record a cost, TokenLens shows `$0.00`.
-- **Schema** — tested against OpenCode's SQLite schema as of December 2026 (`project`, `session_v2`, `session_message`, `session_part`, plus legacy `session` and `message`). A future schema change may need a rebuild.
+- **Schema** — tested against OpenCode 2.4.1, 2.4.2, 2.6.0 (desktop) and 2.6.7 (CLI) with `project`, `session_v2`, `session_message`, `session_part`, and against the legacy 1.x schema (1.18.30, 1.18.31, 1.19.6) with `session` and `message`. A future schema change may need a rebuild.
 - **Windows only** — built with VS 2026 (MSVC 14.50) and Rust 1.100.1; rebuilding with a newer toolchain is fine.
 
 ### 🔎 Keywords
 
 <div dir="ltr" style="text-align:left">
 
-TokenLens · OpenCode token usage · OpenCode token counter · OpenCode dashboard · OpenCode GUI · GUI alternative to OpenCode token plugins and MCP servers · OpenCode usage viewer for Windows · LLM token usage tracker · AI token analytics · per-tool token usage · prompt vs completion vs cache read · cache hit rate · token cost breakdown · session token usage · model and agent usage · desktop widget · per-session usage alert · threshold notification · local-first desktop app · read-only SQLite viewer · portable exe · Rust · Tauri 2 · Windows · open source
+TokenLens · OpenCode token usage · OpenCode token counter · OpenCode dashboard · OpenCode GUI · GUI alternative to OpenCode token plugins and MCP servers · OpenCode 2.x compatible · OpenCode 1.x legacy support · OpenCode usage viewer for Windows · LLM token usage tracker · AI token analytics · per-tool token usage · prompt vs completion vs cache read · cache hit rate · token cost breakdown · session token usage · model and agent usage · desktop widget · per-session usage alert · threshold notification · local-first desktop app · read-only SQLite viewer · portable exe · Rust · Tauri 2 · Windows · open source
 
 #opencode #token_usage #token_counter #llm_usage #ai_tokens #llm_cost #usage_analytics #desktop_widget #usage_alerts #developer_tools #rust #tauri #sqlite #windows #desktop_app #portable_app #local_first #privacy #offline #open_source #dashboard #analytics
 
@@ -367,6 +378,17 @@ cmd /c build.cmd
 | فراخوانی‌های خطاخورده | نوبت‌های پایان‌یافته با خطا یا لغو، به‌اضافهٔ ردیف‌های بدون توکنی که مصرف باقی‌مانده را حمل می‌کنند |
 | هزینهٔ نامشخص | توکن‌های باقی‌مانده‌ای که ردیف خطاداری برای چسبیدن به آن وجود ندارد |
 
+### 🧩 سازگاری — TokenLens با کدام نسخه‌های OpenCode کار می‌کند؟
+
+TokenLens پایگاه‌دادهٔ SQLite محلی (`opencode.db`) را که خود OpenCode می‌نویسد می‌خواند؛ بنابراین با **هر نوع کلاینت OpenCode روی همان رایانهٔ ویندوزی** کار می‌کند — چه برنامهٔ دسکتاپ، چه CLI/TUI — و به نحوهٔ اجرای OpenCode وابسته نیست.
+
+| نسخهٔ OpenCode / پایگاه‌داده | جدول‌های خوانده‌شده | پشتیبانی در TokenLens 1.1.0 |
+| --- | --- | --- |
+| **OpenCode 2.x** — تست‌شده روی **2.4.1، 2.4.2، 2.6.0 (دسکتاپ) و 2.6.7 (CLI)** | `session_v2`، `session_message`، `session_part`، `project` | **توصیه‌شده — پشتیبانی کامل.** جمع کل، تفکیک هر ابزار (از `session_part`)، فشرده‌سازی، فراخوانی‌های خطاخورده، مدل‌ها و ایجنت‌ها، سشن‌ها، پروژه‌ها، نمودارهای زمانی، ویجت و هشدارها. |
+| **OpenCode 1.x** — تست‌شده روی **1.18.30، 1.18.31، 1.19.6** | `session` و `message` قدیمی + `project` | **پشتیبانی‌شده — ساختار قدیمی.** جمع کل، مدل‌ها، ایجنت‌ها، سشن‌ها، پروژه‌ها، نمودارهای زمانی، ویجت و هشدارها کار می‌کنند. ساختار 1.x جدول `session_part` ندارد؛ بنابراین تفکیک هر ابزار فقط برای ردیف‌های v2 در دسترس است. |
+| **نصب ارتقایافته (1.x → 2.x)** | هر دو مجموعه جدول در یک `opencode.db` | **هر دو خوانده و ادغام می‌شوند.** سشنی که در هر دو باشد یک بار شمرده می‌شود و ردیف v2 اولویت دارد. این وضعیت عادیِ بعد از به‌روزرسانی OpenCode است. |
+| **ساختار آینده یا ناشناخته** | هر چیز متفاوت | تضمین‌شده نیست — تغییر ساختار ممکن است نیاز به ساخت دوباره داشته باشد (`cargo build --release`). |
+
 ### 🗂 ساختار پروژه
 
 ```text
@@ -426,14 +448,14 @@ TokenLens.exe --version
 - **اعلان‌ها** — نخستین هشدار از ویندوز اجازهٔ نمایش اعلان می‌خواهد؛ اگر این اجازه رد شود، هشدارها همچنان به‌صورت پیام داخل برنامه (تا زمانی که پنجره باز است) نمایش داده می‌شوند.
 - **جمع کل از شمارنده‌های خود OpenCode** می‌آید؛ تفکیک دسته‌ها از روی ردیف‌های پیام و ابزار ساخته می‌شود و مصرف باقی‌مانده بنا به ماهیتش تخمینی است (هر چیزی که به ردیف ذخیره‌شده‌ای وصل نشود، به‌صورت خطاخورده یا هزینهٔ نامشخص نشان داده می‌شود).
 - **هزینه** همان چیزی است که OpenCode روی پیام‌ها و سشن‌ها ذخیره کرده؛ اگر OpenCode هزینه‌ای ثبت نکرده باشد، TokenLens `$0.00` نشان می‌دهد.
-- **ساختار پایگاه‌داده** — با ساختار SQLite مربوط به OpenCode تا دسامبر ۲۰۲۶ تست شده (`project`، `session_v2`، `session_message`، `session_part` و همچنین `session` و `message` قدیمی). اگر ساختار در نسخه‌های بعدی عوض شود، ساخت دوباره لازم است.
+- **ساختار پایگاه‌داده** — با OpenCode 2.4.1، 2.4.2، 2.6.0 (دسکتاپ) و 2.6.7 (CLI) با جدول‌های `project`، `session_v2`، `session_message` و `session_part` و همچنین ساختار قدیمی 1.x (نسخه‌های 1.18.30، 1.18.31، 1.19.6) با جدول‌های `session` و `message` تست شده است. اگر ساختار در نسخه‌های بعدی عوض شود، ساخت دوباره لازم است.
 - **فقط ویندوز** — با VS 2026 (MSVC 14.50) و Rust 1.100.1 ساخته شده است؛ با ابزار جدیدتر هم به‌راحتی ساخته می‌شود.
 
 ### 🔎 کلمات کلیدی
 
 <div dir="ltr" style="text-align:left">
 
-TokenLens · مصرف توکن OpenCode · شمارنده توکن · داشبورد OpenCode · رابط گرافیکی OpenCode · جایگزین گرافیکی پلاگین‌ها و MCP های مصرف توکن OpenCode · نمایشگر گرافیکی مصرف توکن · دفتر توکن · ردیابی مصرف LLM · تفکیک مصرف ابزارها · کش خوانده‌شده · نرخ کش · مصرف هر مدل و ایجنت · گزارش سشن‌ها · ویجت دسکتاپ · هشدار مصرف سشن · اعلان عبور از آستانه · برنامهٔ دسکتاپ آفلاین · نمایشگر SQLite فقط‌خواندنی · فایل اجرایی پرتابل · Rust · Tauri 2 · ویندوز · متن‌باز
+TokenLens · مصرف توکن OpenCode · شمارنده توکن · داشبورد OpenCode · رابط گرافیکی OpenCode · جایگزین گرافیکی پلاگین‌ها و MCP های مصرف توکن OpenCode · سازگار با OpenCode 2.x · پشتیبانی از OpenCode 1.x · نمایشگر گرافیکی مصرف توکن · دفتر توکن · ردیابی مصرف LLM · تفکیک مصرف ابزارها · کش خوانده‌شده · نرخ کش · مصرف هر مدل و ایجنت · گزارش سشن‌ها · ویجت دسکتاپ · هشدار مصرف سشن · اعلان عبور از آستانه · برنامهٔ دسکتاپ آفلاین · نمایشگر SQLite فقط‌خواندنی · فایل اجرایی پرتابل · Rust · Tauri 2 · ویندوز · متن‌باز
 
 #opencode #token_usage #token_counter #llm_usage #ai_tokens #llm_cost #usage_analytics #desktop_widget #usage_alerts #developer_tools #rust #tauri #sqlite #windows #desktop_app #portable_app #local_first #privacy #offline #open_source #dashboard #analytics #اوپن_سورس #مصرف_توکن #برنامه_دسکتاپ
 
