@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohammadsq2.github.io/tokenlens/sitemap.xml
