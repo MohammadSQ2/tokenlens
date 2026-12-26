@@ -31,9 +31,9 @@ TokenLens reads the local `opencode.db` that OpenCode writes, so it works with a
 
 ## Why TokenLens is different
 
-Most OpenCode token tools are built for the agent, not for the human: plugins, MCP servers and CLI trackers return raw numbers as terminal text, JSON or tool output. To read them the user must run commands or make a tool call — and each plugin/MCP call spends tokens and fills the agent's context window.
+Most OpenCode token tools are built for the agent rather than for direct desktop viewing: plugins, MCP servers and CLI trackers return raw numbers as terminal text, JSON or tool output. To read them the user must run commands or make a tool call — and each plugin/MCP call spends tokens and fills the agent's context window.
 
-TokenLens is built for the human:
+TokenLens is built for direct desktop viewing:
 
 - **Graphical desktop GUI** — a full dashboard with hand-built SVG charts, tables, filters, search and a per-session detail view, readable at a glance. No commands to memorize, no JSON to parse.
 - **Zero token cost** — it runs as a separate window that reads the local database directly; checking usage spends no tokens and adds nothing to the agent's context.
@@ -50,7 +50,7 @@ TokenLens is built for the human:
 | | Typical plugin / MCP server / CLI tracker | TokenLens |
 | --- | --- | --- |
 | Interface | Terminal text, JSON or agent tool output | Full graphical desktop GUI (SVG charts, tables, filters, search) |
-| Built for | The agent, during a session | The human user |
+| Built for | The agent, during a session | Desktop users |
 | Cost of checking | Spends tokens and agent context per query | Zero — separate window, direct database read |
 | Breakdown | Usually totals per session or model | Per tool, category, model, agent, session, project, day and month; compaction, failed calls, residual overhead |
 | Always visible | No | Draggable always-on-top desktop widget with scope picker |

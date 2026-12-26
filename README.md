@@ -43,12 +43,12 @@ Built in **Rust** with **Tauri 2** — the interface is plain HTML/CSS/JS with h
 
 **Most token tools for OpenCode are built for the agent, not for you.** Token-usage plugins, MCP servers and CLI trackers hand numbers back as terminal text, JSON or tool output. To read them you run commands, edit config files and trigger a tool call — and every plugin or MCP call actually **spends tokens and fills the agent's context window** just to tell you how many tokens were spent.
 
-**TokenLens is the graphical opposite: a complete desktop app made for the human.** Open one file and you get a readable, interactive dashboard — hand-built charts, tables, filters, search and a detail page for every session — built for your eyes, not for parsing. It sits beside the agent instead of inside it: **zero tokens consumed, zero context added, zero configuration.**
+**TokenLens takes the graphical approach instead: a complete desktop app built for direct viewing.** Open one file and you get a readable, interactive dashboard — hand-built charts, tables, filters, search and a detail page for every session — built for reading, not for parsing. It sits beside the agent instead of inside it: **zero tokens consumed, zero context added, zero configuration.**
 
 | | Typical plugin / MCP server / CLI tracker | **TokenLens** |
 | --- | --- | --- |
 | **Interface** | Terminal text, JSON or agent tool output | **Full graphical desktop GUI** — SVG charts, tables, filters and search |
-| **Built for** | The agent, in the middle of a session | **You, the human** — readable at a glance, no commands to memorize |
+| **Built for** | The agent, in the middle of a session | **Desktop users** — readable at a glance, no commands to memorize |
 | **Cost of checking** | Each query spends tokens and agent context | **Zero** — a separate window that reads the database directly |
 | **Breakdown** | Usually totals per session or model | **Per tool, category, model, agent, session, project, day and month** — plus compaction, failed calls and residual reconciliation |
 | **Always in sight** | Nothing | **Draggable always-on-top desktop widget** — one session, 7 days, today, 30 days or all time |
@@ -257,12 +257,12 @@ TokenLens · OpenCode token usage · OpenCode token counter · OpenCode dashboar
 
 **بیشتر ابزارهای مصرف توکن OpenCode برای ایجنت ساخته شده‌اند، نه برای شما.** پلاگین‌های مصرف توکن، سرورهای MCP و ابزارهای خط فرمان، آمار را به‌صورت متن ترمینال، JSON یا خروجی ابزار تحویل می‌دهند. برای خواندنشان باید دستور اجرا کنید، فایل تنظیمات را ویرایش کنید و یک فراخوانی ابزار انجام دهید — و هر فراخوانی پلاگین یا MCP عملاً **توکن مصرف می‌کند و پنجرهٔ زمینهٔ ایجنت را پر می‌کند**، فقط برای اینکه بگوید چقدر توکن مصرف شده است.
 
-**TokenLens نقطهٔ مقابل گرافیکی همین رویکرد است: یک برنامهٔ دسکتاپ کامل برای انسان.** یک فایل را باز می‌کنید و یک داشبورد خوانا و تعاملی پیش رویتان است — نمودارهای دست‌ساز، جدول‌ها، فیلترها، جست‌وجو و صفحهٔ جزئیات هر سشن — طراحی‌شده برای مشاهدهٔ مستقیم، نه برای تجزیهٔ ماشینی. کنار ایجنت می‌نشیند نه داخل آن: **صفر توکن مصرف می‌کند، هیچ چیز به زمینهٔ ایجنت اضافه نمی‌کند و به هیچ تنظیمی نیاز ندارد.**
+**TokenLens نقطهٔ مقابل گرافیکی همین رویکرد است: یک برنامهٔ دسکتاپ کامل برای مشاهدهٔ مستقیم مصرف.** یک فایل را باز می‌کنید و یک داشبورد خوانا و تعاملی پیش رویتان است — نمودارهای دست‌ساز، جدول‌ها، فیلترها، جست‌وجو و صفحهٔ جزئیات هر سشن — طراحی‌شده برای مشاهدهٔ مستقیم، نه برای تجزیهٔ ماشینی. کنار ایجنت می‌نشیند نه داخل آن: **صفر توکن مصرف می‌کند، هیچ چیز به زمینهٔ ایجنت اضافه نمی‌کند و به هیچ تنظیمی نیاز ندارد.**
 
 | | پلاگین / سرور MCP / ابزار خط فرمان معمولی | **TokenLens** |
 | --- | --- | --- |
 | **رابط** | متن ترمینال، JSON یا خروجی ابزار برای ایجنت | **رابط گرافیکی کامل دسکتاپ** — نمودار SVG، جدول، فیلتر و جست‌وجو |
-| **ساخته‌شده برای** | ایجنت، در میانهٔ سشن | **شما، انسان** — در یک نگاه خواناست، بدون دستور حفظ‌کردنی |
+| **ساخته‌شده برای** | ایجنت، در میانهٔ سشن | **کاربر دسکتاپ** — در یک نگاه خوانا، بدون دستور حفظ‌کردنی |
 | **هزینهٔ هر بررسی** | هر پرس‌وجو توکن و زمینهٔ ایجنت مصرف می‌کند | **صفر** — پنجره‌ای جدا که مستقیم پایگاه‌داده را می‌خواند |
 | **تفکیک** | معمولاً جمع هر سشن یا مدل | **ابزار، دسته، مدل، ایجنت، سشن، پروژه، روز و ماه** — به‌همراه فشرده‌سازی، خطاها و تراز باقی‌مانده |
 | **همیشه در دید** | چیزی ندارد | **ویجت دسکتاپ همیشه‌روی‌صفحه و قابل جابه‌جایی** — یک سشن، ۷ روز، امروز، ۳۰ روز یا کل تاریخچه |
