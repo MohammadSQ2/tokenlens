@@ -836,6 +836,7 @@ html[dir="ltr"] .alert-cell{text-align:center}
               <p class="pop-hint" data-i18n="widget.hint">ویجت کوچک و همیشه‌روی‌صفحه است؛ با کشیدن جابه‌جا می‌شود و فقط تعداد توکن را نشان می‌دهد.</p>
             </div>
           </div>
+          <button type="button" class="ghost-btn" id="shortcutBtn" data-i18n-aria="shortcut.aria"><span aria-hidden="true">↗</span><span id="shortcutBtnLabel" data-i18n="shortcut.btn">میانبر دسکتاپ</span></button>
           <button type="button" class="ghost-btn" id="aboutBtn" aria-haspopup="dialog" aria-controls="aboutModal"><span class="about-ico" aria-hidden="true">i</span><span data-i18n="about.btn">درباره</span></button>
           <button type="button" class="ghost-btn" id="themeToggle" aria-label="تغییر تم روشن و تاریک"><span id="themeToggleIcon" aria-hidden="true">☀</span><span id="themeToggleLabel">تم روشن</span></button>
           <button type="button" class="ghost-btn" id="langToggle" aria-label="تغییر زبان برنامه" lang="en">English</button>
@@ -913,7 +914,7 @@ html[dir="ltr"] .alert-cell{text-align:center}
         <span class="about-role" data-i18n="about.role">سازندهٔ TokenLens</span>
       </div>
     </div>
-    <span class="about-ver" dir="ltr">v1.1.0</span>
+    <span class="about-ver" dir="ltr">v1.2.0</span>
   </footer>
 </div>
 
@@ -1215,6 +1216,14 @@ html[dir="ltr"] .alert-cell{text-align:center}
       "widget.sessionLabel": "انتخاب سشن",
       "widget.hint": "ویجت کوچک و همیشه‌روی‌صفحه است؛ با کشیدن جابه‌جا می‌شود و فقط تعداد توکن را نشان می‌دهد.",
       "widget.noSessions": "سشنی برای انتخاب نیست",
+      "shortcut.btn": "میانبر دسکتاپ",
+      "shortcut.aria": "ساخت میانبر TokenLens روی دسکتاپ",
+      "shortcut.busy": "در حال ساخت…",
+      "shortcut.okTitle": "میانبر دسکتاپ ساخته شد",
+      "shortcut.okBody": "میانبر TokenLens روی دسکتاپ ساخته شد.",
+      "shortcut.errTitle": "ساخت میانبر ممکن نشد",
+      "shortcut.errBody": "خطا: {msg}",
+      "shortcut.unavailable": "این قابلیت فقط در برنامهٔ دسکتاپ ویندوز در دسترس است.",
       "alert.title": "هشدار مصرف سشن",
       "alert.btnAria": "تنظیم هشدار مصرف برای {title}",
       "alert.activeAria": "هشدار مصرف فعال برای {title} — آستانهٔ {th}",
@@ -1485,6 +1494,14 @@ html[dir="ltr"] .alert-cell{text-align:center}
       "widget.sessionLabel": "Session",
       "widget.hint": "The widget is small and always on top; drag it anywhere. It shows only the token count.",
       "widget.noSessions": "No sessions to choose",
+      "shortcut.btn": "Desktop shortcut",
+      "shortcut.aria": "Create a TokenLens shortcut on the desktop",
+      "shortcut.busy": "Creating…",
+      "shortcut.okTitle": "Desktop shortcut created",
+      "shortcut.okBody": "TokenLens shortcut was created on the desktop.",
+      "shortcut.errTitle": "Could not create shortcut",
+      "shortcut.errBody": "Error: {msg}",
+      "shortcut.unavailable": "This feature is available in the Windows desktop app only.",
       "alert.title": "Session usage alert",
       "alert.btnAria": "Set usage alert for {title}",
       "alert.activeAria": "Usage alert active for {title} — threshold {th}",
@@ -3359,6 +3376,30 @@ function renderDrawer(view) {
     } catch {}
   }
 
+  /* ===== desktop shortcut bridge ===== */
+  async function createDesktopShortcut() {
+    const btn = $("#shortcutBtn");
+    const label = $("#shortcutBtnLabel");
+    if (btn && btn.disabled) return;
+    const core = window.__TAURI__ && window.__TAURI__.core;
+    if (!core || typeof core.invoke !== "function") {
+      showToast(t("shortcut.errTitle"), t("shortcut.unavailable"));
+      return;
+    }
+    if (btn) btn.disabled = true;
+    if (label) label.textContent = t("shortcut.busy");
+    try {
+      await core.invoke("create_desktop_shortcut");
+      showToast(t("shortcut.okTitle"), t("shortcut.okBody"));
+    } catch (err) {
+      const msg = String(err && err.message ? err.message : err || "");
+      showToast(t("shortcut.errTitle"), t("shortcut.errBody", { msg: msg || "unknown" }));
+    } finally {
+      if (btn) btn.disabled = false;
+      if (label) label.textContent = t("shortcut.btn");
+    }
+  }
+
   function syncWidgetUI() {
     const w = state.widget;
     const en = $("#widgetEnabled");
@@ -3610,6 +3651,8 @@ function renderDrawer(view) {
       e.stopPropagation();
       setWidgetOpen(!state.widgetOpen);
     });
+    const shortcutBtn = $("#shortcutBtn");
+    if (shortcutBtn) shortcutBtn.addEventListener("click", () => { createDesktopShortcut(); });
     const widgetPopClose = $("#widgetPopClose");
     if (widgetPopClose) widgetPopClose.addEventListener("click", () => setWidgetOpen(false));
     const widgetPop = $("#widgetPop");

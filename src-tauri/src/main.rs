@@ -8,7 +8,7 @@ use serde_json::{json, Value};
 use std::time::Instant;
 
 const APP_ID: &str = "tokenlens";
-const VERSION: &str = "1.1.0";
+const VERSION: &str = "1.2.0";
 
 fn err_value(e: &options::AppError) -> Value {
     json!({
@@ -52,6 +52,75 @@ fn ping() -> Value {
     json!({ "ok": true, "t": options::now_ms() })
 }
 
+// Creates "TokenLens.lnk" on the current user's Desktop pointing at this executable.
+// Uses WScript.Shell through a hidden PowerShell process so the real Desktop folder is
+// resolved by Windows (this also covers OneDrive-redirected desktop folders).
+#[cfg(windows)]
+fn create_desktop_shortcut_impl() -> Result<String, String> {
+    use std::os::windows::process::CommandExt;
+    use std::process::Command;
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
+    let exe = std::env::current_exe().map_err(|e| format!("cannot resolve executable path: {e}"))?;
+    let exe_str = exe.to_string_lossy().replace('\'', "''");
+    let workdir = exe
+        .parent()
+        .map(|p| p.to_string_lossy().replace('\'', "''"))
+        .unwrap_or_default();
+    let script = format!(
+        "$ErrorActionPreference='Stop'; \
+         [Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false); \
+         $ws=New-Object -ComObject WScript.Shell; \
+         $desk=[Environment]::GetFolderPath('Desktop'); \
+         if (-not (Test-Path -LiteralPath $desk)) {{ throw 'Desktop folder not found' }}; \
+         $lnk=Join-Path $desk 'TokenLens.lnk'; \
+         $sc=$ws.CreateShortcut($lnk); \
+         $sc.TargetPath='{exe}'; \
+         $sc.WorkingDirectory='{wd}'; \
+         $sc.IconLocation='{exe},0'; \
+         $sc.Description='TokenLens - OpenCode token usage viewer'; \
+         $sc.Save(); \
+         Write-Output $lnk",
+        exe = exe_str,
+        wd = workdir
+    );
+    let out = Command::new("powershell.exe")
+        .args([
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-Command",
+            &script,
+        ])
+        .creation_flags(CREATE_NO_WINDOW)
+        .output()
+        .map_err(|e| format!("cannot start PowerShell: {e}"))?;
+    if !out.status.success() {
+        let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
+        return Err(if err.is_empty() {
+            "PowerShell failed to create the shortcut".to_string()
+        } else {
+            err
+        });
+    }
+    let path = String::from_utf8_lossy(&out.stdout).trim().to_string();
+    if path.is_empty() {
+        return Err("shortcut path was not returned".to_string());
+    }
+    Ok(path)
+}
+
+#[cfg(not(windows))]
+fn create_desktop_shortcut_impl() -> Result<String, String> {
+    Err("desktop shortcuts are supported on Windows only".to_string())
+}
+
+#[tauri::command]
+fn create_desktop_shortcut() -> Result<String, String> {
+    create_desktop_shortcut_impl()
+}
+
 // Shows or hides the small always-on-top desktop widget window.
 // The window itself is declared in tauri.conf.json (label "widget", url widget.html).
 #[tauri::command]
@@ -86,10 +155,25 @@ fn main() {
         println!("TokenLens {}", VERSION);
         return;
     }
+    if args.len() >= 2 && args[1] == "--create-shortcut" {
+        match create_desktop_shortcut_impl() {
+            Ok(path) => println!("{}", path),
+            Err(e) => {
+                eprintln!("{}", e);
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
 
     tauri::Builder::default()
         .plugin(tauri_plugin_notification::init())
-        .invoke_handler(tauri::generate_handler![report, ping, widget_set_visible])
+        .invoke_handler(tauri::generate_handler![
+            report,
+            ping,
+            widget_set_visible,
+            create_desktop_shortcut
+        ])
         .run(tauri::generate_context!())
         .expect("error while running TokenLens");
 }

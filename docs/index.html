@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>TokenLens — نمایشگر آفلاین مصرف توکن OpenCode برای ویندوز</title>
-  <meta name="description" content="TokenLens یک برنامهٔ دسکتاپ گرافیکی، رایگان، پرتابل و آفلاین برای ویندوز است که مصرف توکن OpenCode را نشان می‌دهد — داشبورد بصری با نمودار، تفکیک ابزارها و مدل‌ها، سشن‌ها، پروژه‌ها، ویجت دسکتاپ همیشه‌روی‌صفحه و هشدار مصرف هر سشن. جایگزین گرافیکی پلاگین‌ها، سرورهای MCP و ابزارهای خط فرمان؛ بدون مصرف توکن و بدون تنظیمات." />
-  <meta name="keywords" content="opencode token usage, opencode token counter, opencode dashboard, opencode GUI, opencode token GUI, opencode 2.x, opencode 1.x legacy schema, GUI alternative to opencode token plugin, opencode MCP token usage alternative, opencode token usage viewer, opencode desktop app, token usage tracker, LLM token usage, AI token analytics, usage analytics, cache hit rate, read-only sqlite, local-first, offline desktop app, desktop widget, usage alert, token threshold notification, rust, tauri 2, windows, portable exe, open source, TokenLens, مصرف توکن, توکن OpenCode, شمارنده توکن, داشبورد OpenCode, رابط گرافیکی OpenCode, جایگزین گرافیکی پلاگین و MCP, ویجت دسکتاپ, هشدار مصرف, برنامه دسکتاپ, ویندوز" />
+  <meta name="description" content="TokenLens یک برنامهٔ دسکتاپ گرافیکی، رایگان، آفلاین و متن‌باز برای ویندوز است که مصرف توکن OpenCode را نشان می‌دهد — داشبورد بصری با نمودار، تفکیک ابزارها و مدل‌ها، سشن‌ها، پروژه‌ها، ویجت دسکتاپ همیشه‌روی‌صفحه، هشدار مصرف هر سشن و دکمهٔ میانبر دسکتاپ؛ در دو نسخهٔ پرتابل و نصب‌کنندهٔ کاربر جاری. جایگزین گرافیکی پلاگین‌ها، سرورهای MCP و ابزارهای خط فرمان؛ بدون مصرف توکن و بدون تنظیمات." />
+  <meta name="keywords" content="opencode token usage, opencode token counter, opencode dashboard, opencode GUI, opencode token GUI, opencode 2.x, opencode 1.x legacy schema, GUI alternative to opencode token plugin, opencode MCP token usage alternative, opencode token usage viewer, opencode desktop app, token usage tracker, LLM token usage, AI token analytics, usage analytics, cache hit rate, read-only sqlite, local-first, offline desktop app, desktop widget, usage alert, token threshold notification, desktop shortcut, per-user installer, NSIS installer, setup installer, rust, tauri 2, windows, portable exe, open source, TokenLens, مصرف توکن, توکن OpenCode, شمارنده توکن, داشبورد OpenCode, رابط گرافیکی OpenCode, جایگزین گرافیکی پلاگین و MCP, ویجت دسکتاپ, هشدار مصرف, میانبر دسکتاپ, نصب‌کننده, برنامه دسکتاپ, ویندوز" />
   <meta name="author" content="MohammadSQ2" />
   <meta name="robots" content="index, follow" />
   <meta name="color-scheme" content="dark light" />
@@ -15,13 +15,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="TokenLens" />
   <meta property="og:title" content="TokenLens — نمایشگر آفلاین مصرف توکن OpenCode برای ویندوز" />
-  <meta property="og:description" content="مصرف توکن‌های OpenCode را با جزئیات کامل مشاهده کنید: ابزارها، مدل‌ها، ایجنت‌ها، سشن‌ها، پروژه‌ها و روزها؛ همراه با ویجت دسکتاپ و هشدار مصرف هر سشن. رایگان، پرتابل، آفلاین و متن‌باز." />
+  <meta property="og:description" content="مصرف توکن‌های OpenCode را با جزئیات کامل مشاهده کنید: ابزارها، مدل‌ها، ایجنت‌ها، سشن‌ها، پروژه‌ها و روزها؛ همراه با ویجت دسکتاپ، هشدار مصرف هر سشن و دکمهٔ میانبر دسکتاپ. رایگان، آفلاین و متن‌باز — پرتابل یا نصب‌کنندهٔ کاربر جاری." />
   <meta property="og:url" content="https://mohammadsq2.github.io/tokenlens/" />
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="TokenLens — offline OpenCode token usage viewer for Windows" />
-  <meta name="twitter:description" content="Offline Windows desktop app for OpenCode token usage: tools, models, agents, sessions, projects and timelines, plus a draggable desktop widget and per-session usage alerts. Free, portable, open source, Rust + Tauri." />
+  <meta name="twitter:description" content="Offline Windows desktop app for OpenCode token usage: tools, models, agents, sessions, projects and timelines, plus a draggable desktop widget, per-session usage alerts and a one-click desktop shortcut button. Free, portable or per-user installer, open source, Rust + Tauri." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,17 +48,18 @@
         "name": "TokenLens",
         "operatingSystem": "Windows 10, Windows 11",
         "applicationCategory": "DeveloperApplication",
-        "softwareVersion": "1.1.0",
-        "description": "Graphical offline desktop dashboard for OpenCode token usage — a visual GUI alternative to token plugins, MCP servers and CLI counters. Reads OpenCode's local SQLite database read-only and displays totals, tools, models, agents, sessions, projects and timelines, with a draggable always-on-top desktop widget and per-session usage alerts. Rust + Tauri.",
+        "softwareVersion": "1.2.0",
+        "description": "Graphical offline desktop dashboard for OpenCode token usage — a visual GUI alternative to token plugins, MCP servers and CLI counters. Reads OpenCode's local SQLite database read-only and displays totals, tools, models, agents, sessions, projects and timelines, with a draggable always-on-top desktop widget, per-session usage alerts and a one-click desktop shortcut button. Rust + Tauri.",
         "featureList": [
           "Graphical desktop GUI dashboard (SVG charts, tables, filters, search)",
           "Per-tool and per-category token attribution including compaction, failed calls and residual overhead",
           "Models, agents, sessions, projects and daily/monthly timelines",
           "Draggable always-on-top desktop widget with scope picker (session, 7 days, today, 30 days, all time)",
           "Per-session token threshold alerts with native Windows notifications",
+          "Desktop shortcut button in the top bar — creates TokenLens.lnk on the desktop from any page of the app",
           "Persian (RTL) and English, dark and light themes",
           "100% offline, read-only SQLite, zero telemetry",
-          "Single portable Windows executable (~6.7 MB), no installer, no MCP or plugin setup, zero token cost to query"
+          "Portable Windows executable (~6.8 MB) or per-user NSIS installer (~2.7 MB) with Desktop and Start Menu shortcuts and a standard uninstall entry; no MCP or plugin setup, zero token cost to query"
         ],
         "softwareRequirements": "OpenCode 2.x (tested 2.4.1, 2.4.2, 2.6.0 desktop, 2.6.7 CLI) full support; OpenCode 1.x legacy schema (tested 1.18.30, 1.18.31, 1.19.6) supported; Windows 10/11 x64; WebView2 Runtime",
         "isAccessibleForFree": true,
@@ -323,8 +324,8 @@
           <span class="en">Monitor your OpenCode token usage <em>in full detail</em>.</span>
         </h1>
         <p class="lead">
-          <span class="fa">TokenLens پایگاه‌دادهٔ محلی OpenCode را به‌طور خودکار پیدا می‌کند، آن را به‌صورت فقط‌خواندنی می‌خواند و گزارش جامع مصرف را تولید می‌کند: مجموع توکن‌ها، تفکیک ابزارها، مدل‌ها، ایجنت‌ها، سشن‌ها، پروژه‌ها و نمودارهای روزانه و ماهانه — همراه با ویجتی کوچک برای دسکتاپ و هشدارهای مصرف برای هر سشن.</span>
-          <span class="en">TokenLens locates OpenCode's local database automatically, reads it read-only and produces a complete usage report: totals, tools, models, agents, sessions, projects and daily/monthly timelines — together with a small desktop widget and per-session usage alerts.</span>
+          <span class="fa">TokenLens پایگاه‌دادهٔ محلی OpenCode را به‌طور خودکار پیدا می‌کند، آن را به‌صورت فقط‌خواندنی می‌خواند و گزارش جامع مصرف را تولید می‌کند: مجموع توکن‌ها، تفکیک ابزارها، مدل‌ها، ایجنت‌ها، سشن‌ها، پروژه‌ها و نمودارهای روزانه و ماهانه — همراه با ویجتی کوچک برای دسکتاپ، هشدارهای مصرف برای هر سشن و دکمهٔ ساخت میانبر دسکتاپ؛ در دو نسخهٔ پرتابل و نصب‌کنندهٔ کاربر جاری.</span>
+          <span class="en">TokenLens locates OpenCode's local database automatically, reads it read-only and produces a complete usage report: totals, tools, models, agents, sessions, projects and daily/monthly timelines — together with a small desktop widget, per-session usage alerts and a one-click desktop shortcut button; available as a portable exe or a per-user installer.</span>
         </p>
         <div class="cta">
           <a class="btn primary big" href="https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens.exe">
@@ -335,7 +336,7 @@
           </a>
         </div>
         <div class="facts">
-          <span><i></i><span class="fa">حدود ۶.۷ مگابایت · پرتابل</span><span class="en">~6.7 MB · portable</span></span>
+          <span><i></i><span class="fa">حدود ۶.۸ مگابایت · پرتابل یا نصب‌کننده</span><span class="en">~6.8 MB · portable or installer</span></span>
           <span><i></i><span class="fa">بدون اینترنت</span><span class="en">No internet</span></span>
           <span><i></i><span class="fa">فقط‌خواندنی</span><span class="en">Read-only</span></span>
           <span><i></i><span>Rust + Tauri 2 · MIT</span></span>
@@ -343,7 +344,7 @@
       </div>
 
       <div class="stats">
-        <div class="stat"><b>6.7 MB</b><span class="fa">یک فایل پرتابل بدون نیاز به نصب</span><span class="en">single portable exe</span></div>
+        <div class="stat"><b>6.8 MB</b><span class="fa">فایل پرتابل — یا نصب‌کنندهٔ ۲.۷ مگابایتی</span><span class="en">portable exe — or a 2.7 MB installer</span></div>
         <div class="stat"><b>0</b><span class="fa">درخواست شبکه</span><span class="en">network requests</span></div>
         <div class="stat"><b>100%</b><span class="fa">فقط‌خواندنی روی پایگاه‌داده</span><span class="en">read-only database</span></div>
         <div class="stat"><b>MIT</b><span class="fa">رایگان و متن‌باز</span><span class="en">free &amp; open source</span></div>
@@ -408,7 +409,7 @@
             <tr>
               <td><span class="fa">راه‌اندازی</span><span class="en">Setup</span></td>
               <td><span class="fa">فایل تنظیمات، ثبت MCP، رانتایم</span><span class="en">Config files, MCP registration, a runtime</span></td>
-              <td><span class="fa"><b>یک فایل پرتابل <code>.exe</code> — اجرا با دوبار کلیک</b></span><span class="en"><b>One portable <code>.exe</code> — launched with a double-click</b></span></td>
+              <td><span class="fa"><b>یک فایل پرتابل <code>.exe</code> — اجرا با دوبار کلیک — یا نصب‌کنندهٔ کاربر جاری</b></span><span class="en"><b>One portable <code>.exe</code> — double-click to run — or a per-user setup installer</b></span></td>
             </tr>
             <tr>
               <td><span class="fa">زبان و پوسته</span><span class="en">Language &amp; theme</span></td>
@@ -458,6 +459,11 @@
           <h3><span class="fa">هشدار مصرف هر سشن</span><span class="en">Per-session usage alerts</span><span class="badge-new">1.1</span></h3>
           <p><span class="fa">برای هر سشن یک آستانهٔ توکن تعیین کنید؛ وقتی مصرف از آن عبور کرد، اعلان ویندوز و پیام داخل برنامه نمایش داده می‌شود. با کاهش مصرف، هشدار مجدداً فعال می‌شود.</span><span class="en">Set a token threshold for any session; when its usage crosses the line, a Windows notification and an in-app message appear. If usage drops below the threshold, the alert re-arms.</span></p>
         </div>
+        <div class="card new">
+          <span class="ico">🖥</span>
+          <h3><span class="fa">دکمهٔ میانبر دسکتاپ</span><span class="en">Desktop shortcut button</span><span class="badge-new">1.2</span></h3>
+          <p><span class="fa">دکمهٔ <b>میانبر دسکتاپ</b> در نوار بالا از هر صفحه‌ای در دسترس است: با یک کلیک فایل <code>TokenLens.lnk</code> روی دسکتاپ ساخته می‌شود و به فایل اجرایی در حال اجرا اشاره می‌کند؛ نتیجه با پیام داخل برنامه تأیید می‌شود.</span><span class="en">The <b>Desktop shortcut</b> button in the top bar is reachable from any page: one click writes <code>TokenLens.lnk</code> to the Desktop pointing at the executable that is currently running, and confirms with an in-app toast.</span></p>
+        </div>
         <div class="card">
           <span class="ico">💬</span>
           <h3><span class="fa">سشن‌ها با جزئیات</span><span class="en">Sessions with details</span></h3>
@@ -502,24 +508,29 @@
       <div class="sec-head">
         <span class="sec-tag">Download</span>
         <h2><span class="fa">دانلود و شروع به کار</span><span class="en">Download &amp; get started</span></h2>
-        <p><span class="fa">پرتابل، بدون نیاز به نصب، بدون دسترسی Administrator و بدون سرویس پس‌زمینه.</span><span class="en">Portable, no installer, no Administrator rights and no background service.</span></p>
+        <p><span class="fa">دو نسخه: فایل پرتابل بدون نیاز به نصب، یا نصب‌کنندهٔ کاربر جاری با میانبر دسکتاپ و منوی شروع — هر دو بدون دسترسی Administrator و بدون سرویس پس‌زمینه.</span><span class="en">Two editions: a portable executable that installs nothing, or a per-user setup installer with Desktop and Start Menu shortcuts — neither needs Administrator rights or a background service.</span></p>
       </div>
       <div class="dl-grid">
         <div class="dl-card">
           <h3><span class="fa">فایل‌های انتشار</span><span class="en">Release files</span></h3>
           <div class="asset">
             <span class="ext">EXE</span>
-            <div><b>TokenLens.exe</b><small><span class="fa">فقط خود برنامه — حدود ۶.۷ مگابایت</span><span class="en">Standalone executable — ~6.7 MB</span></small></div>
+            <div><b>TokenLens.exe</b><small><span class="fa">پرتابل — فقط خود برنامه، حدود ۶.۸ مگابایت</span><span class="en">Portable — standalone executable, ~6.8 MB</span></small></div>
             <a href="https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens.exe"><span class="fa">دانلود</span><span class="en">Download</span></a>
           </div>
           <div class="asset">
+            <span class="ext">EXE</span>
+            <div><b>TokenLens-v1.2.0-windows-x64-setup.exe</b><small><span class="fa">نصب‌کنندهٔ کاربر جاری — حدود ۲.۷ مگابایت</span><span class="en">Per-user setup installer — ~2.7 MB</span></small></div>
+            <a href="https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.2.0-windows-x64-setup.exe"><span class="fa">دانلود</span><span class="en">Download</span></a>
+          </div>
+          <div class="asset">
             <span class="ext">ZIP</span>
-            <div><b>TokenLens-v1.1.0-windows-x64.zip</b><small><span class="fa">سورس کامل + فایل اجرایی</span><span class="en">Full source tree + executable</span></small></div>
-            <a href="https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.1.0-windows-x64.zip"><span class="fa">دانلود</span><span class="en">Download</span></a>
+            <div><b>TokenLens-v1.2.0-windows-x64.zip</b><small><span class="fa">سورس کامل + فایل اجرایی</span><span class="en">Full source tree + executable</span></small></div>
+            <a href="https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.2.0-windows-x64.zip"><span class="fa">دانلود</span><span class="en">Download</span></a>
           </div>
           <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">
-            <span class="fa">فایل اجرایی در خود مخزن نیز قرار دارد: <code>dist/TokenLens.exe</code> و همهٔ انتشارها در <a href="https://github.com/MohammadSQ2/tokenlens/releases" target="_blank" rel="noopener" style="color:var(--amber)">صفحهٔ Releases</a> در دسترس هستند.</span>
-            <span class="en">The binary also lives in the repository at <code>dist/TokenLens.exe</code>; every release is available on the <a href="https://github.com/MohammadSQ2/tokenlens/releases" target="_blank" rel="noopener" style="color:var(--amber)">Releases page</a>.</span>
+            <span class="fa">هر دو فایل اجرایی در خود مخزن نیز قرار دارند: <code>dist/TokenLens.exe</code> و <code>dist/TokenLens-v1.2.0-windows-x64-setup.exe</code>؛ همهٔ انتشارها در <a href="https://github.com/MohammadSQ2/tokenlens/releases" target="_blank" rel="noopener" style="color:var(--amber)">صفحهٔ Releases</a> در دسترس هستند.</span>
+            <span class="en">Both binaries also live in the repository at <code>dist/TokenLens.exe</code> and <code>dist/TokenLens-v1.2.0-windows-x64-setup.exe</code>; every release is available on the <a href="https://github.com/MohammadSQ2/tokenlens/releases" target="_blank" rel="noopener" style="color:var(--amber)">Releases page</a>.</span>
           </p>
           <p style="margin:16px 0 0;color:var(--muted);font-size:13.5px">
             <span class="fa"><b style="color:var(--text)">پیش‌نیازها:</b> ویندوز ۱۰ یا ۱۱ ۶۴ بیتی، WebView2 Runtime (به‌طور پیش‌فرض نصب است) و یک نصب OpenCode با پایگاه‌دادهٔ محلی.</span>
@@ -529,11 +540,12 @@
         <div class="dl-card">
           <h3><span class="fa">شروع سریع</span><span class="en">Quick start</span></h3>
           <ol class="steps">
-            <li><span class="fa"><b>TokenLens.exe</b> را دانلود و اجرا کنید.</span><span class="en">Download <b>TokenLens.exe</b> and run it.</span></li>
+            <li><span class="fa"><b>TokenLens.exe</b> (پرتابل) را دانلود و اجرا کنید، یا نصب‌کنندهٔ <b>TokenLens-v1.2.0-windows-x64-setup.exe</b> را اجرا کنید تا برنامه در <code>%LOCALAPPDATA%\TokenLens</code> نصب شود و میانبر دسکتاپ و منوی شروع ساخته شود.</span><span class="en">Download and run <b>TokenLens.exe</b> (portable), or run the <b>TokenLens-v1.2.0-windows-x64-setup.exe</b> installer to install under <code>%LOCALAPPDATA%\TokenLens</code> with Desktop and Start Menu shortcuts.</span></li>
             <li><span class="fa">برنامه فایل <code>opencode.db</code> را به‌طور خودکار پیدا می‌کند، آن را فقط‌خواندنی می‌خواند و داشبورد را باز می‌کند.</span><span class="en">It finds <code>opencode.db</code> automatically, reads it read-only and opens the dashboard.</span></li>
             <li><span class="fa">بازهٔ نمایش را از نوار کناری انتخاب کنید؛ در بخش سشن‌ها جست‌وجو کنید و با دکمهٔ زنگ، هشدار مصرف تعیین کنید.</span><span class="en">Pick a display range from the sidebar; search sessions and use the bell button to set a usage alert.</span></li>
             <li><span class="fa">با دکمهٔ <b>ویجت</b> در نوار بالا، ویجت دسکتاپ را فعال کنید و سشن یا بازهٔ موردنظر را برای آن انتخاب کنید.</span><span class="en">Use the <b>Widget</b> button in the top bar to enable the desktop widget and choose the session or range it shows.</span></li>
-            <li><span class="fa">از خط فرمان نیز پشتیبانی می‌شود:</span><span class="en">Headless use is supported too:</span><br><code dir="ltr">TokenLens.exe --report-json "range=7d"</code></li>
+            <li><span class="fa">برای ساخت میانبر روی دسکتاپ، از هر صفحه‌ای از برنامه دکمهٔ <b>میانبر دسکتاپ</b> در نوار بالا را انتخاب کنید.</span><span class="en">To put a shortcut on the Desktop, click the <b>Desktop shortcut</b> button in the top bar from any page of the app.</span></li>
+            <li><span class="fa">از خط فرمان نیز پشتیبانی می‌شود:</span><span class="en">Headless use is supported too:</span><br><code dir="ltr">TokenLens.exe --report-json "range=7d"</code><br><code dir="ltr">TokenLens.exe --create-shortcut</code></li>
           </ol>
         </div>
       </div>
@@ -584,7 +596,7 @@
             <tr>
               <th><span class="fa">نسخهٔ OpenCode / پایگاه‌داده</span><span class="en">OpenCode version / database</span></th>
               <th><span class="fa">جدول‌ها</span><span class="en">Tables read</span></th>
-              <th><span class="fa">پشتیبانی در TokenLens 1.1.0</span><span class="en">Support in TokenLens 1.1.0</span></th>
+              <th><span class="fa">پشتیبانی در TokenLens 1.2.0</span><span class="en">Support in TokenLens 1.2.0</span></th>
             </tr>
           </thead>
           <tbody>
@@ -623,7 +635,7 @@
       <div class="sec-head">
         <span class="sec-tag">Build from source</span>
         <h2><span class="fa">ساخت از روی سورس</span><span class="en">Build from source</span></h2>
-        <p><span class="fa">بدون Node.js و بدون <code>tauri-cli</code>؛ رابط کاربری هنگام کامپایل داخل فایل اجرایی قرار می‌گیرد.</span><span class="en">No Node.js and no <code>tauri-cli</code> — the UI is embedded into the binary at compile time.</span></p>
+        <p><span class="fa">برای نسخهٔ پرتابل فقط Cargo لازم است؛ رابط کاربری هنگام کامپایل داخل فایل اجرایی قرار می‌گیرد. ساخت نصب‌کنندهٔ NSIS به Tauri CLI نسخهٔ ۲ نیاز دارد.</span><span class="en">The portable build needs only Cargo — the UI is embedded into the binary at compile time. Building the NSIS installer additionally needs the Tauri CLI 2.x.</span></p>
       </div>
       <div class="build-grid">
         <pre class="code"># requirements:
@@ -631,11 +643,16 @@
 #   VS Build Tools with the C++ workload
 #   WebView2 Runtime
 
+# portable exe:
 cd src-tauri
 cargo build --release
 
 # or one-shot build (copies to dist):
-cmd /c build.cmd</pre>
+cmd /c build.cmd
+
+# per-user NSIS installer (needs Tauri CLI 2.x):
+#   cargo install tauri-cli --version "^2"
+cmd /c build-setup.cmd</pre>
         <div class="card">
           <h3><span class="fa">ساختار پروژه</span><span class="en">Project layout</span></h3>
           <p style="margin-bottom:10px"><span class="fa">رابط اصلی و ویجت هر کدام در یک فایل HTML هستند و موتور Rust از چهار ماژول تشکیل شده است:</span><span class="en">The main UI and the widget are each one HTML file, and the Rust engine consists of four modules:</span></p>
@@ -643,13 +660,16 @@ cmd /c build.cmd</pre>
 ui/widget.html       draggable always-on-top token widget
 ui/fonts/            bundled Vazirmatn + Geist fonts
 src-tauri/
-  tauri.conf.json    main + widget windows, app metadata
+  tauri.conf.json    main + widget windows, app metadata, NSIS config
   capabilities/default.json  window + notification permissions
   src/
-    main.rs          Tauri commands: report(query), ping(), widget_set_visible(visible)
+    main.rs          Tauri commands: report(query), ping(),
+                     widget_set_visible(visible), create_desktop_shortcut()
     options.rs       query string → options, local dates
     ledger.rs        DB discovery, read-only load, residuals
-    view.rs          filtering + aggregation → view JSON</pre>
+    view.rs          filtering + aggregation → view JSON
+build.cmd            portable release build → dist/TokenLens.exe
+build-setup.cmd      NSIS per-user installer → dist/*-setup.exe</pre>
           <p style="margin:12px 0 0;color:var(--muted);font-size:13.5px">
             <span class="fa">سورس کامل و توضیحات بیشتر در <a href="https://github.com/MohammadSQ2/tokenlens" target="_blank" rel="noopener" style="color:var(--amber)">README مخزن</a> موجود است.</span>
             <span class="en">Full source and further details are in the <a href="https://github.com/MohammadSQ2/tokenlens" target="_blank" rel="noopener" style="color:var(--amber)">repository README</a>.</span>
@@ -659,9 +679,9 @@ src-tauri/
 
       <div class="kw">
         <b><span class="fa">کلمات کلیدی</span><span class="en">Keywords</span></b>
-        <span class="fa">TokenLens · مصرف توکن OpenCode · شمارنده توکن · داشبورد OpenCode · رابط گرافیکی OpenCode · جایگزین گرافیکی پلاگین و MCP · دفتر توکن · ردیابی مصرف LLM · تفکیک مصرف ابزارها · نرخ کش · مصرف هر مدل و ایجنت · گزارش سشن‌ها · ویجت دسکتاپ · هشدار مصرف سشن · اعلان عبور از آستانه · برنامهٔ دسکتاپ آفلاین · نمایشگر SQLite فقط‌خواندنی · فایل اجرایی پرتابل · Rust · Tauri 2 · ویندوز · متن‌باز</span>
-        <span class="en">TokenLens · OpenCode token usage · OpenCode token counter · OpenCode dashboard · OpenCode GUI · GUI alternative to OpenCode token plugins and MCP servers · LLM token tracker · AI token analytics · per-tool token usage · cache hit rate · token cost breakdown · session token usage · desktop widget · per-session usage alert · threshold notification · local-first desktop app · read-only SQLite viewer · portable exe · Rust · Tauri 2 · Windows · open source</span>
-        <div class="tags">#opencode #token_usage #token_counter #llm_usage #ai_tokens #llm_cost #usage_analytics #desktop_widget #usage_alerts #developer_tools #rust #tauri #sqlite #windows #desktop_app #portable_app #local_first #privacy #offline #open_source #dashboard #analytics</div>
+        <span class="fa">TokenLens · مصرف توکن OpenCode · شمارنده توکن · داشبورد OpenCode · رابط گرافیکی OpenCode · جایگزین گرافیکی پلاگین و MCP · دفتر توکن · ردیابی مصرف LLM · تفکیک مصرف ابزارها · نرخ کش · مصرف هر مدل و ایجنت · گزارش سشن‌ها · ویجت دسکتاپ · هشدار مصرف سشن · اعلان عبور از آستانه · دکمهٔ میانبر دسکتاپ · نصب‌کنندهٔ کاربر جاری · نصب‌کنندهٔ NSIS · برنامهٔ دسکتاپ آفلاین · نمایشگر SQLite فقط‌خواندنی · فایل اجرایی پرتابل · Rust · Tauri 2 · ویندوز · متن‌باز</span>
+        <span class="en">TokenLens · OpenCode token usage · OpenCode token counter · OpenCode dashboard · OpenCode GUI · GUI alternative to OpenCode token plugins and MCP servers · LLM token tracker · AI token analytics · per-tool token usage · cache hit rate · token cost breakdown · session token usage · desktop widget · per-session usage alert · threshold notification · desktop shortcut button · per-user setup installer · NSIS installer · local-first desktop app · read-only SQLite viewer · portable exe · Rust · Tauri 2 · Windows · open source</span>
+        <div class="tags">#opencode #token_usage #token_counter #llm_usage #ai_tokens #llm_cost #usage_analytics #desktop_widget #usage_alerts #desktop_shortcut #installer #developer_tools #rust #tauri #sqlite #windows #desktop_app #portable_app #local_first #privacy #offline #open_source #dashboard #analytics</div>
       </div>
     </div>
   </section>
