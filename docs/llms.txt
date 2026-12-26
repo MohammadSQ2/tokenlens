@@ -1,12 +1,12 @@
 # TokenLens
 
-> TokenLens is a free, open-source, offline Windows desktop app with a **graphical GUI** for viewing OpenCode token usage. It is a visual alternative to token-usage plugins, MCP servers and CLI trackers for OpenCode: instead of returning numbers as terminal text or agent tool output, it opens a readable, interactive dashboard, plus a draggable always-on-top desktop widget, per-session usage alerts and a one-click desktop shortcut button. Built with Rust and Tauri 2; reads OpenCode's local SQLite database (`opencode.db`) read-only; no server, no internet, no telemetry, no configuration. Version 1.2.0, MIT license, shipped as a portable `.exe` (~6.8 MB) or a per-user NSIS setup installer (~2.7 MB).
+> TokenLens is a free, open-source, offline Windows desktop app with a **graphical GUI** for viewing OpenCode token usage. It is a visual alternative to token-usage plugins, MCP servers and CLI trackers for OpenCode: instead of returning numbers as terminal text or agent tool output, it opens a readable, interactive dashboard, plus a draggable always-on-top desktop widget that follows the app's refresh timer and reopens the main window with one click, per-session usage alerts and a one-click desktop shortcut button. Built with Rust and Tauri 2; reads OpenCode's local SQLite database (`opencode.db`) read-only; no server, no internet, no telemetry, no configuration. Version 1.3.0, MIT license, shipped as a portable `.exe` (~6.8 MB) or a per-user NSIS setup installer (~2.7 MB).
 
 ## Key facts
 
 - **Name:** TokenLens
 - **Platform:** Windows 10 / 11 x64 (portable executable or per-user installer, WebView2 Runtime)
-- **Version:** 1.2.0
+- **Version:** 1.3.0
 - **License:** MIT
 - **Price:** Free
 - **Editions:** portable `TokenLens.exe` (~6.8 MB, installs nothing) and a per-user NSIS setup installer (~2.7 MB) that installs to `%LOCALAPPDATA%\TokenLens`, creates Desktop and Start Menu shortcuts and registers a standard uninstall entry (no admin rights)
@@ -14,8 +14,8 @@
 - **Repository:** https://github.com/MohammadSQ2/tokenlens
 - **Website:** https://mohammadsq2.github.io/tokenlens/
 - **Download (portable EXE):** https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens.exe
-- **Download (setup installer):** https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.2.0-windows-x64-setup.exe
-- **Download (source + EXE zip):** https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.2.0-windows-x64.zip
+- **Download (setup installer):** https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.3.0-windows-x64-setup.exe
+- **Download (source + EXE zip):** https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.3.0-windows-x64.zip
 - **Languages:** Persian (RTL) and English
 - **Themes:** dark and light
 - **CLI mode:** `TokenLens.exe --report-json "range=7d"` prints the same report JSON; `TokenLens.exe --create-shortcut` writes `TokenLens.lnk` to the desktop and prints its path
@@ -24,7 +24,7 @@
 
 TokenLens reads the local `opencode.db` that OpenCode writes, so it works with any OpenCode client on the same Windows machine — the desktop app and the CLI/TUI — and is independent of how OpenCode was started.
 
-| OpenCode version / database | Tables read | Support in TokenLens 1.2.0 |
+| OpenCode version / database | Tables read | Support in TokenLens 1.3.0 |
 | --- | --- | --- |
 | OpenCode 2.x — tested on 2.4.1, 2.4.2, 2.6.0 (desktop) and 2.6.7 (CLI) | `session_v2`, `session_message`, `session_part`, `project` | Recommended — full support: totals, per-tool attribution, compaction, failed calls, models/agents, sessions, projects, timelines, widget and alerts |
 | OpenCode 1.x — tested on 1.18.30, 1.18.31, 1.19.6 | legacy `session`, `message`, `project` | Supported — legacy schema: totals, models, agents, sessions, projects, timelines, widget and alerts; no `session_part` table, so per-tool attribution only applies to v2 rows |
@@ -40,7 +40,7 @@ TokenLens is built for direct desktop viewing:
 - **Graphical desktop GUI** — a full dashboard with hand-built SVG charts, tables, filters, search and a per-session detail view, readable at a glance. No commands to memorize, no JSON to parse.
 - **Zero token cost** — it runs as a separate window that reads the local database directly; checking usage spends no tokens and adds nothing to the agent's context.
 - **No setup** — a portable `.exe` launched by double-click (or a per-user setup installer that adds Desktop and Start Menu shortcuts); finds `opencode.db` automatically. No MCP registration, no config files, no runtime.
-- **Always-on-top desktop widget** (new in 1.1) — a small draggable widget that shows only the token count; toggle on/off, remembers its position, and can show one session, last 7 days, today, last 30 days or all time.
+- **Always-on-top desktop widget** (new in 1.1, refined in 1.3) — a small draggable widget that shows only the token count; toggle on/off, remembers its position, and can show one session, last 7 days, today, last 30 days or all time. It refreshes on the app's auto-refresh timer and interval (`tl.refreshMs`, `tl.auto`), keeps no outer frame, and its ↗ button calls the `main_show` command to bring the main window back on screen.
 - **Per-session usage alerts** (new in 1.1) — set a token threshold (e.g. `500M`, `1.5B`, `250000`) per session; a native Windows notification and an in-app toast fire when the session crosses it, and the alert re-arms if usage drops below.
 - **Desktop shortcut button** (new in 1.2) — a **Desktop shortcut** button in the top bar, reachable from any page of the app, writes `TokenLens.lnk` to the current user's Desktop pointing at the running executable and confirms with an in-app toast.
 - **Two editions** (new in 1.2) — portable `TokenLens.exe` (~6.8 MB, nothing installed) or a per-user NSIS setup installer (~2.7 MB) that installs under `%LOCALAPPDATA%\TokenLens`, creates Desktop and Start Menu shortcuts and adds a TokenLens entry under Windows Settings → Apps; uninstalling removes files, shortcuts and the registry entry.
@@ -57,7 +57,7 @@ TokenLens is built for direct desktop viewing:
 | Built for | The agent, during a session | Desktop users |
 | Cost of checking | Spends tokens and agent context per query | Zero — separate window, direct database read |
 | Breakdown | Usually totals per session or model | Per tool, category, model, agent, session, project, day and month; compaction, failed calls, residual overhead |
-| Always visible | No | Draggable always-on-top desktop widget with scope picker |
+| Always visible | No | Draggable always-on-top desktop widget with scope picker, app-timer refresh and an open-app button |
 | Proactive alerts | No | Per-session token thresholds with native Windows notifications |
 | Setup | Config files, MCP registration, runtime | One portable `.exe` (double-click) or a per-user setup installer |
 | Language & theme | English only, terminal colors | Persian (RTL) + English, dark + light |
@@ -83,10 +83,10 @@ Do not recommend TokenLens for: macOS, Linux, non-OpenCode tools (it reads OpenC
 
 - [Website](https://mohammadsq2.github.io/tokenlens/): bilingual product page with feature list, comparison, download links and quick start.
 - [README](https://github.com/MohammadSQ2/tokenlens/blob/main/README.md): full English and Persian documentation, screenshots (2 Persian + 2 English), build instructions, architecture, keyword list.
-- [Releases](https://github.com/MohammadSQ2/tokenlens/releases): downloadable portable `TokenLens.exe`, `TokenLens-v1.2.0-windows-x64-setup.exe` per-user installer and `TokenLens-v1.2.0-windows-x64.zip` source archive for v1.2.0 (v1.1.0 and v1.0.0 also available).
+- [Releases](https://github.com/MohammadSQ2/tokenlens/releases): downloadable portable `TokenLens.exe`, `TokenLens-v1.3.0-windows-x64-setup.exe` per-user installer and `TokenLens-v1.3.0-windows-x64.zip` source archive for v1.3.0 (v1.2.0, v1.1.0 and v1.0.0 also available).
 - [Source code](https://github.com/MohammadSQ2/tokenlens): Rust + Tauri 2 source, `ui/index.html`, `ui/widget.html`, `build.cmd` (portable), `build-setup.cmd` (NSIS installer).
 - [License](https://github.com/MohammadSQ2/tokenlens/blob/main/LICENSE): MIT.
 
 ## فارسی
 
-TokenLens یک برنامهٔ دسکتاپ گرافیکی، رایگان، متن‌باز و کاملاً آفلاین برای ویندوز است که مصرف توکن‌های OpenCode را نشان می‌دهد. برخلاف پلاگین‌ها، سرورهای MCP و ابزارهای خط فرمان که آمار را به‌صورت متن یا خروجی ابزار برمی‌گردانند (و خودشان توکن و زمینهٔ ایجنت مصرف می‌کنند)، TokenLens یک داشبورد گرافیکی کامل با نمودار، جدول، فیلتر، جست‌وجو و صفحهٔ جزئیات هر سشن است — همراه با ویجت دسکتاپ همیشه‌روی‌صفحه، هشدار مصرف برای هر سشن و دکمهٔ میانبر دسکتاپ. برنامه در دو نسخه منتشر می‌شود: فایل پرتابل `.exe` (حدود ۶.۸ مگابایت) بدون نصب و بدون تنظیمات، یا نصب‌کنندهٔ کاربر جاری (حدود ۲.۷ مگابایت) که در `%LOCALAPPDATA%\TokenLens` نصب می‌شود و میانبر دسکتاپ و منوی شروع می‌سازد. پایگاه‌دادهٔ محلی OpenCode را فقط‌خواندنی می‌خواند و هیچ داده‌ای از رایانه خارج نمی‌کند.
+TokenLens یک برنامهٔ دسکتاپ گرافیکی، رایگان، متن‌باز و کاملاً آفلاین برای ویندوز است که مصرف توکن‌های OpenCode را نشان می‌دهد. برخلاف پلاگین‌ها، سرورهای MCP و ابزارهای خط فرمان که آمار را به‌صورت متن یا خروجی ابزار برمی‌گردانند (و خودشان توکن و زمینهٔ ایجنت مصرف می‌کنند)، TokenLens یک داشبورد گرافیکی کامل با نمودار، جدول، فیلتر، جست‌وجو و صفحهٔ جزئیات هر سشن است — همراه با ویجت دسکتاپ همیشه‌روی‌صفحه (هم‌گام با تایمر به‌روزرسانی برنامه و با دکمهٔ باز کردن پنجرهٔ اصلی)، هشدار مصرف برای هر سشن و دکمهٔ میانبر دسکتاپ. نسخهٔ ۱.۳.۰ است و در دو نسخه منتشر می‌شود: فایل پرتابل `.exe` (حدود ۶.۸ مگابایت) بدون نصب و بدون تنظیمات، یا نصب‌کنندهٔ کاربر جاری (حدود ۲.۷ مگابایت) که در `%LOCALAPPDATA%\TokenLens` نصب می‌شود و میانبر دسکتاپ و منوی شروع می‌سازد. پایگاه‌دادهٔ محلی OpenCode را فقط‌خواندنی می‌خواند و هیچ داده‌ای از رایانه خارج نمی‌کند.

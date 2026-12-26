@@ -8,7 +8,7 @@ use serde_json::{json, Value};
 use std::time::Instant;
 
 const APP_ID: &str = "tokenlens";
-const VERSION: &str = "1.2.0";
+const VERSION: &str = "1.3.0";
 
 fn err_value(e: &options::AppError) -> Value {
     json!({
@@ -139,6 +139,34 @@ fn widget_set_visible(app: tauri::AppHandle, visible: bool) -> Result<bool, Stri
     Ok(visible)
 }
 
+// Brings the main window back on screen from the widget's open button: un-minimizes or
+// shows the existing window, or rebuilds it from tauri.conf.json if it was closed while
+// the widget stayed alive, then focuses it.
+#[tauri::command]
+fn main_show(app: tauri::AppHandle) -> Result<(), String> {
+    use tauri::Manager;
+    if let Some(win) = app.get_webview_window("main") {
+        let _ = win.unminimize();
+        win.show().map_err(|e| e.to_string())?;
+        let _ = win.set_focus();
+        return Ok(());
+    }
+    let cfg = app
+        .config()
+        .app
+        .windows
+        .iter()
+        .find(|w| w.label == "main")
+        .cloned()
+        .ok_or_else(|| "main window config not found".to_string())?;
+    let win = tauri::WebviewWindowBuilder::from_config(&app, &cfg)
+        .map_err(|e| e.to_string())?
+        .build()
+        .map_err(|e| e.to_string())?;
+    let _ = win.set_focus();
+    Ok(())
+}
+
 fn main() {
     // Headless mode for diagnostics and CI parity checks:
     //   TokenLens.exe --report-json "range=7d&session=ses_..."  -> JSON on stdout
@@ -172,6 +200,7 @@ fn main() {
             report,
             ping,
             widget_set_visible,
+            main_show,
             create_desktop_shortcut
         ])
         .run(tauri::generate_context!())

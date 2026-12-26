@@ -4,7 +4,7 @@
 
 # TokenLens
 
-**The graphical desktop dashboard for OpenCode token usage — see totals, tools, models, agents, sessions, projects and timelines in a real GUI, with a draggable desktop widget, per-session usage alerts and a one-click desktop shortcut button, in one small offline app available as a portable exe or a per-user installer.**
+**The graphical desktop dashboard for OpenCode token usage — see totals, tools, models, agents, sessions, projects and timelines in a real GUI, with a draggable desktop widget that follows the app's refresh timer and reopens the window with one click, per-session usage alerts and a one-click desktop shortcut button, in one small offline app available as a portable exe or a per-user installer.**
 
 [![Rust](https://img.shields.io/badge/Rust-1.100%2B-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Tauri](https://img.shields.io/badge/Tauri-2.13-24C8DB?logo=tauri&logoColor=white)](https://tauri.app/)
@@ -12,7 +12,7 @@
 [![UI](https://img.shields.io/badge/UI-HTML%20%C2%B7%20CSS%20%C2%B7%20SVG-0ea5e9)](#project-structure)
 [![License](https://img.shields.io/badge/License-MIT-22c55e)](LICENSE)
 [![Size](https://img.shields.io/badge/exe-6.8%20MB-8b5cf6)](#download)
-[![Version](https://img.shields.io/badge/release-v1.2.0-22c55e)](https://github.com/MohammadSQ2/tokenlens/releases/latest)
+[![Version](https://img.shields.io/badge/release-v1.3.0-22c55e)](https://github.com/MohammadSQ2/tokenlens/releases/latest)
 
 [**English**](#english) · [**فارسی**](#فارسی) · [**Website**](https://mohammadsq2.github.io/tokenlens/)
 
@@ -51,7 +51,7 @@ Built in **Rust** with **Tauri 2** — the interface is plain HTML/CSS/JS with h
 | **Built for** | The agent, in the middle of a session | **Desktop users** — readable at a glance, no commands to memorize |
 | **Cost of checking** | Each query spends tokens and agent context | **Zero** — a separate window that reads the database directly |
 | **Breakdown** | Usually totals per session or model | **Per tool, category, model, agent, session, project, day and month** — plus compaction, failed calls and residual reconciliation |
-| **Always in sight** | Nothing | **Draggable always-on-top desktop widget** — one session, 7 days, today, 30 days or all time |
+| **Always in sight** | Nothing | **Draggable always-on-top desktop widget** — one session, 7 days, today, 30 days or all time; follows the app's refresh timer and has an open-app button |
 | **Proactive alerts** | Nothing | **Per-session token thresholds** with native Windows notifications |
 | **Setup** | Config files, MCP registration, a runtime | **One portable `.exe` — double-click to run — or a per-user setup installer** |
 | **Language & theme** | English only, terminal colors | **Persian (RTL) + English, dark + light** |
@@ -64,7 +64,7 @@ Built in **Rust** with **Tauri 2** — the interface is plain HTML/CSS/JS with h
 - **🔎 Zero configuration** — finds `opencode.db` automatically on the machine, opens it read-only and builds the report in one snapshot.
 - **🧭 Usage breakdown** — every token is attributed to **tool calls**, **text replies**, **history compaction**, **failed calls** or **unattributed overhead**, with donut / bar / lollipop views and a full destinations table.
 - **📊 Usage summary** — total tokens, prompt / completion / uncached, cache-read share, and the exact mix of input, cache read, cache write, output and reasoning.
-- **📌 Desktop widget** *(new in 1.1)* — a small always-on-top widget that shows only the token count. Drag it anywhere; its position is remembered. Turn it on or off from the **Widget** button in the top bar, and choose what it shows: the last 7 days, today, the last 30 days, all time, or one specific session. Its close button hides the widget and turns it off.
+- **📌 Desktop widget** *(new in 1.1, refined in 1.3)* — a small always-on-top widget that shows only the token count. Drag it anywhere; its position is remembered. Turn it on or off from the **Widget** button in the top bar, and choose what it shows: the last 7 days, today, the last 30 days, all time, or one specific session. It refreshes on the app's own auto-refresh timer and interval (and pauses when auto-refresh is off), and its **↗** button brings the main window back on screen. Its close button hides the widget and turns it off.
 - **🔔 Per-session usage alerts** *(new in 1.1)* — click the bell button next to any session and set a token threshold. When that session's all-time usage crosses the line, a Windows notification and an in-app message are shown once; if usage later drops below the threshold, the alert re-arms.
 - **🖥 Desktop shortcut button** *(new in 1.2)* — the **Desktop shortcut** button in the top bar is reachable from any page of the app: one click writes `TokenLens.lnk` to the current user's Desktop pointing at the running executable and confirms with a toast.
 - **💬 Sessions** — top sessions chart, search, and a detail drawer for any session broken down by tool, model, agent and day.
@@ -83,15 +83,15 @@ Every release ships two editions:
 
 | File | What it is |
 | --- | --- |
-| `TokenLens.exe` | **Portable** — one standalone executable (about 6.8 MB); double-click to run, nothing is installed (v1.2.0) |
-| `TokenLens-v1.2.0-windows-x64-setup.exe` | **Installer** — per-user setup (about 2.7 MB); installs to `%LOCALAPPDATA%\TokenLens`, creates Desktop and Start Menu shortcuts and adds a TokenLens entry to *Settings → Apps* for uninstalling (no admin rights) |
-| `TokenLens-v1.2.0-windows-x64.zip` | **Source archive** — full source tree + `dist/TokenLens.exe` |
+| `TokenLens.exe` | **Portable** — one standalone executable (about 6.8 MB); double-click to run, nothing is installed (v1.3.0) |
+| `TokenLens-v1.3.0-windows-x64-setup.exe` | **Installer** — per-user setup (about 2.7 MB); installs to `%LOCALAPPDATA%\TokenLens`, creates Desktop and Start Menu shortcuts and adds a TokenLens entry to *Settings → Apps* for uninstalling (no admin rights) |
+| `TokenLens-v1.3.0-windows-x64.zip` | **Source archive** — full source tree + `dist/TokenLens.exe` |
 
 Both editions are also kept in the repository under `dist/`:
 
 ```
 dist/TokenLens.exe
-dist/TokenLens-v1.2.0-windows-x64-setup.exe
+dist/TokenLens-v1.3.0-windows-x64-setup.exe
 ```
 
 <a id="requirements"></a>
@@ -104,11 +104,11 @@ dist/TokenLens-v1.2.0-windows-x64-setup.exe
 
 ### 🚀 Quick start
 
-1. Download `TokenLens.exe` (portable) or `TokenLens-v1.2.0-windows-x64-setup.exe` (installer) — or build them below.
+1. Download `TokenLens.exe` (portable) or `TokenLens-v1.3.0-windows-x64-setup.exe` (installer) — or build them below.
 2. Portable: double-click `TokenLens.exe`. Installer: run the setup and follow the wizard — it installs under `%LOCALAPPDATA%\TokenLens` and adds a Desktop and Start Menu shortcut. Either way, TokenLens finds `opencode.db`, reads it and opens the dashboard automatically.
 3. Use the range buttons (All / Today / Last 7 days / custom dates) or the session search to narrow down.
 4. Select a session's **Details** to open its drawer with the full per-tool, per-model and per-day breakdown.
-5. **Widget:** open the **Widget** button in the top bar, tick “Show widget on desktop”, pick the data it should show (or a specific session) — a small always-on-top card appears that you can drag anywhere. Untick the box or press × on the widget to turn it off.
+5. **Widget:** open the **Widget** button in the top bar, tick “Show widget on desktop”, pick the data it should show (or a specific session) — a small always-on-top card appears that you can drag anywhere. It updates on the auto-refresh interval set in the top bar, and its **↗** button brings the main window back. Untick the box or press × on the widget to turn it off.
 6. **Alerts:** in the sessions table, click the bell button on a row, enter a threshold such as `500M`, `1.5B` or `250000` (or pick a preset chip), and save. When the session's total usage reaches the threshold, a Windows notification and an in-app message appear.
 7. **Desktop shortcut:** click the **Desktop shortcut** button in the top bar from any page of the app — `TokenLens.lnk` is written to your Desktop, pointing at the executable that is currently running, and a toast confirms it.
 8. Press **English** to switch language, the sun/moon button to switch theme.
@@ -161,7 +161,7 @@ cd src-tauri
 cargo tauri build --bundles nsis
 ```
 
-The setup is written to `src-tauri\target\release\bundle\nsis\TokenLens_1.2.0_x64-setup.exe`, and `build-setup.cmd` copies it to `dist\TokenLens-v1.2.0-windows-x64-setup.exe`. The first bundle run downloads NSIS into the Tauri cache.
+The setup is written to `src-tauri\target\release\bundle\nsis\TokenLens_1.3.0_x64-setup.exe`, and `build-setup.cmd` copies it to `dist\TokenLens-v1.3.0-windows-x64-setup.exe`. The first bundle run downloads NSIS into the Tauri cache.
 
 ### 🔍 How it works
 
@@ -169,7 +169,7 @@ The setup is written to `src-tauri\target\release\bundle\nsis\TokenLens_1.2.0_x6
 2. **Read it once, read-only** — the database is opened with `SQLITE_OPEN_READ_ONLY` inside a single read transaction: `project`, `session_v2`, legacy `session`, `session_message` (assistant and compaction rows), legacy `message`, and `session_part` (tool calls). Nothing is ever written back.
 3. **Attribute every token** — session totals come from OpenCode's authoritative session counters. Stored message rows are attributed to each tool by its call count, to compactions, to failed calls (`finish = error`) or to plain replies. Whatever the session counter still has beyond the stored rows is reconciled as **residual** usage: attached to tokenless assistant rows as failed calls, or reported as **unattributed overhead**. A balance check confirms ledger totals match session totals.
 4. **Draw it in place** — the page asks for `/api/report` and `/api/ping`; a thin bridge forwards them to the Rust commands `report` / `ping` and returns the JSON. Every chart is hand-built SVG — no chart library, no framework.
-5. **Widget and alerts** — the desktop widget is a second Tauri window (`widget.html`) in the same process. It reads its settings from local storage (`tl.widget`), asks the `report` command for its scope every ~10 seconds, drags itself through the window API and saves its position in `tl.widget.pos`. The main window shows or hides it through the `widget_set_visible` command. Alert settings live in `tl.alerts`; the main window checks them after every refresh against the all-time report and sends the notification through `tauri-plugin-notification`. All of this stays on the machine.
+5. **Widget and alerts** — the desktop widget is a second Tauri window (`widget.html`) in the same process. It reads its settings from local storage (`tl.widget`), asks the `report` command for its scope on the main window's auto-refresh timer (`tl.refreshMs`, default 15000 ms, and `tl.auto`; the widget reschedules live when either changes), drags itself through the window API and saves its position in `tl.widget.pos`. Its **↗** button calls the `main_show` command, which un-minimizes and focuses the main window, or rebuilds it from `tauri.conf.json` if it was closed while the widget stayed on screen. The main window shows or hides the widget through the `widget_set_visible` command. Alert settings live in `tl.alerts`; the main window checks them after every refresh against the all-time report and sends the notification through `tauri-plugin-notification`. All of this stays on the machine.
 6. **Desktop shortcut** — the **Desktop shortcut** button calls the Rust command `create_desktop_shortcut`, which runs a hidden PowerShell process using `WScript.Shell` to write `TokenLens.lnk` to the folder Windows reports for the current user's Desktop (so OneDrive-redirected desktops are covered too). The same routine is available headlessly as `TokenLens.exe --create-shortcut`. The setup installer's own Desktop and Start Menu shortcuts are created by the NSIS bundle and removed by the uninstaller.
 
 **What the report counts**
@@ -186,7 +186,7 @@ The setup is written to `src-tauri\target\release\bundle\nsis\TokenLens_1.2.0_x6
 
 TokenLens reads the local SQLite database (`opencode.db`) that OpenCode writes, so it works with **any OpenCode client on the same Windows machine** — the desktop app and the CLI/TUI — regardless of how OpenCode was started.
 
-| OpenCode version / database | Tables read | Support in TokenLens 1.2.0 |
+| OpenCode version / database | Tables read | Support in TokenLens 1.3.0 |
 | --- | --- | --- |
 | **OpenCode 2.x** — tested on **2.4.1, 2.4.2, 2.6.0 (desktop) and 2.6.7 (CLI)** | `session_v2`, `session_message`, `session_part`, `project` | **Recommended — full support.** Totals, per-tool attribution (from `session_part`), compaction, failed calls, models/agents, sessions, projects, timelines, widget and alerts. |
 | **OpenCode 1.x** — tested on **1.18.30, 1.18.31, 1.19.6** | legacy `session`, `message`, `project` | **Supported — legacy schema.** Totals, models, agents, sessions, projects, timelines, widget and alerts work. The 1.x schema has no `session_part` table, so per-tool attribution is available only for v2 rows. |
@@ -203,7 +203,7 @@ tokenlens/
 │  └─ fonts/              # Vazirmatn + Geist (bundled locally)
 ├─ src-tauri/
 │  ├─ src/
-│  │  ├─ main.rs          # Tauri commands: report(query), ping(), widget_set_visible(visible), create_desktop_shortcut(); --report-json / --create-shortcut CLI
+│  │  ├─ main.rs          # Tauri commands: report(query), ping(), widget_set_visible(visible), main_show(), create_desktop_shortcut(); --report-json / --create-shortcut CLI
 │  │  ├─ options.rs       # query string → options, local date/time parsing
 │  │  ├─ ledger.rs        # database discovery, read-only load, residual reconciliation
 │  │  └─ view.rs          # filtering + aggregation into the view JSON
@@ -212,7 +212,7 @@ tokenlens/
 │  ├─ build.rs
 │  ├─ Cargo.toml / Cargo.lock
 │  └─ tauri.conf.json     # main + widget windows, product metadata, frontendDist, NSIS installer config
-├─ dist/                  # prebuilt portable TokenLens.exe (v1.2.0) + TokenLens-v1.2.0-windows-x64-setup.exe
+├─ dist/                  # prebuilt portable TokenLens.exe (v1.3.0) + TokenLens-v1.3.0-windows-x64-setup.exe
 ├─ docs/                  # website, screenshots, icon, robots, sitemap
 ├─ build.cmd              # one-shot portable build script
 ├─ build-setup.cmd        # per-user NSIS installer build script (needs Tauri CLI 2.x)
@@ -251,7 +251,7 @@ Supported query parameters: `range` (`all`, `today`, `yesterday`, `24h`, `Nd`, `
 - **Read-only by design** — TokenLens opens the OpenCode database read-only and makes no network requests.
 - **Two editions** — the portable exe installs nothing; the setup installer installs per-user under `%LOCALAPPDATA%\TokenLens`, creates a Desktop and a Start Menu shortcut and writes the standard per-user uninstall entry. Uninstalling removes the files, both shortcuts and the registry entry.
 - **Desktop shortcut** — the in-app **Desktop shortcut** button always points at the executable that is currently running (portable copy or installed copy) and overwrites an existing `TokenLens.lnk` on the Desktop.
-- **Local settings** — widget configuration (`tl.widget`), widget position (`tl.widget.pos`) and alert thresholds (`tl.alerts`) are stored in the app's local storage; nothing leaves the machine.
+- **Local settings** — widget configuration (`tl.widget`), widget position (`tl.widget.pos`), the auto-refresh interval and switch (`tl.refreshMs`, `tl.auto`) and alert thresholds (`tl.alerts`) are stored in the app's local storage; nothing leaves the machine.
 - **Notifications** — the first alert asks Windows for notification permission; if permission is denied, alerts still appear as in-app messages while the window is open.
 - **Totals are OpenCode's own counters**; the category breakdown is derived from message and tool rows, and residual usage is an estimate by construction (anything that cannot be tied to a stored row is shown as failed or unattributed overhead).
 - **Cost** shows what OpenCode stored on its messages and sessions; if OpenCode did not record a cost, TokenLens shows `$0.00`.
@@ -302,7 +302,7 @@ TokenLens · OpenCode token usage · OpenCode token counter · OpenCode dashboar
 | **ساخته‌شده برای** | ایجنت، در میانهٔ سشن | **کاربر دسکتاپ** — در یک نگاه خوانا، بدون دستور حفظ‌کردنی |
 | **هزینهٔ هر بررسی** | هر پرس‌وجو توکن و زمینهٔ ایجنت مصرف می‌کند | **صفر** — پنجره‌ای جدا که مستقیم پایگاه‌داده را می‌خواند |
 | **تفکیک** | معمولاً جمع هر سشن یا مدل | **ابزار، دسته، مدل، ایجنت، سشن، پروژه، روز و ماه** — به‌همراه فشرده‌سازی، خطاها و تراز باقی‌مانده |
-| **همیشه در دید** | چیزی ندارد | **ویجت دسکتاپ همیشه‌روی‌صفحه و قابل جابه‌جایی** — یک سشن، ۷ روز، امروز، ۳۰ روز یا کل تاریخچه |
+| **همیشه در دید** | چیزی ندارد | **ویجت دسکتاپ همیشه‌روی‌صفحه و قابل جابه‌جایی** — یک سشن، ۷ روز، امروز، ۳۰ روز یا کل تاریخچه؛ با تایمر برنامه به‌روز می‌شود و دکمهٔ باز کردن برنامه را دارد |
 | **هشدار پیش‌دستانه** | چیزی ندارد | **آستانهٔ توکن برای هر سشن** با اعلان بومی ویندوز |
 | **راه‌اندازی** | فایل تنظیمات، ثبت MCP، رانتایم | **یک فایل پرتابل `.exe` — اجرا با دوبار کلیک — یا نصب‌کنندهٔ کاربر جاری** |
 | **زبان و پوسته** | فقط انگلیسی، رنگ‌های ترمینال | **فارسی (راست‌به‌چپ) + انگلیسی، تیره + روشن** |
@@ -315,7 +315,7 @@ TokenLens · OpenCode token usage · OpenCode token counter · OpenCode dashboar
 - **🔎 بدون تنظیمات** — فایل `opencode.db` را به‌طور خودکار روی سیستم پیدا می‌کند، فقط‌خواندنی باز می‌کند و گزارش را به‌سرعت تولید می‌کند.
 - **🧭 تفکیک مصرف** — هر توکن به یکی از این دسته‌ها نسبت داده می‌شود: **فراخوانی ابزارها**، **پاسخ‌های متنی**، **فشرده‌سازی تاریخچه**، **فراخوانی‌های خطاخورده** یا **هزینهٔ نامشخص**؛ با نمای دونات، میله‌ای و لالی‌پاپ و جدول کامل مقصدها.
 - **📊 خلاصهٔ مصرف** — مجموع توکن‌ها، Prompt / Completion / Uncached، سهم کش‌خوانده‌شده و ترکیب دقیق ورودی، کش خوانده‌شده، کش نوشته‌شده، خروجی و استدلال.
-- **📌 ویجت دسکتاپ** *(جدید در ۱.۱)* — ویجتی کوچک و همیشه‌روی‌صفحه که فقط تعداد توکن را نشان می‌دهد. با کشیدن به هر نقطه از صفحه جابه‌جا می‌شود و موقعیت آن به خاطر سپرده می‌شود. از دکمهٔ **ویجت** در نوار بالا فعال یا غیرفعال می‌شود و دادهٔ نمایش‌داده‌شدهٔ آن قابل انتخاب است: ۷ روز اخیر، امروز، ۳۰ روز اخیر، کل تاریخچه یا یک سشن مشخص. دکمهٔ بستن ویجت، آن را پنهان و غیرفعال می‌کند.
+- **📌 ویجت دسکتاپ** *(جدید در ۱.۱، بازبینی‌شده در ۱.۳)* — ویجتی کوچک و همیشه‌روی‌صفحه که فقط تعداد توکن را نشان می‌دهد. با کشیدن به هر نقطه از صفحه جابه‌جا می‌شود و موقعیت آن به خاطر سپرده می‌شود. از دکمهٔ **ویجت** در نوار بالا فعال یا غیرفعال می‌شود و دادهٔ نمایش‌داده‌شدهٔ آن قابل انتخاب است: ۷ روز اخیر، امروز، ۳۰ روز اخیر، کل تاریخچه یا یک سشن مشخص. ویجت با همان تایمر و فاصلهٔ به‌روزرسانی خودکار برنامه به‌روز می‌شود (و با خاموش‌بودن به‌روزرسانی خودکار متوقف می‌ماند) و دکمهٔ **↗** آن پنجرهٔ اصلی برنامه را دوباره روی صفحه می‌آورد. دکمهٔ بستن ویجت، آن را پنهان و غیرفعال می‌کند.
 - **🔔 هشدار مصرف هر سشن** *(جدید در ۱.۱)* — در کنار هر سشن دکمهٔ زنگ قرار دارد که با آن می‌توان آستانهٔ توکن را تعیین کرد. وقتی مصرف کل آن سشن از آستانه عبور کند، یک اعلان ویندوز و یک پیام داخل برنامه نمایش داده می‌شود؛ اگر مصرف بعداً به زیر آستانه برگردد، هشدار مجدداً فعال می‌شود.
 - **🖥 دکمهٔ میانبر دسکتاپ** *(جدید در ۱.۲)* — دکمهٔ **میانبر دسکتاپ** در نوار بالای برنامه از هر صفحه‌ای در دسترس است: با یک کلیک فایل `TokenLens.lnk` روی دسکتاپ کاربر جاری ساخته می‌شود و به فایل اجرایی در حال اجرا اشاره می‌کند؛ نتیجه با یک پیام داخل برنامه تأیید می‌شود.
 - **💬 سشن‌ها** — نمودار سشن‌های پرمصرف، جست‌وجو و پنجرهٔ جزئیات هر سشن به تفکیک ابزار، مدل، ایجنت و روز.
@@ -334,15 +334,15 @@ TokenLens · OpenCode token usage · OpenCode token counter · OpenCode dashboar
 
 | فایل | توضیح |
 | --- | --- |
-| `TokenLens.exe` | **پرتابل** — یک فایل اجرایی مستقل (حدود ۶.۸ مگابایت)؛ با دوبار کلیک اجرا می‌شود و چیزی نصب نمی‌کند (نسخهٔ ۱.۲.۰) |
-| `TokenLens-v1.2.0-windows-x64-setup.exe` | **نصب‌کننده** — نصب کاربر جاری (حدود ۲.۷ مگابایت)؛ در `%LOCALAPPDATA%\TokenLens` نصب می‌شود، میانبر دسکتاپ و منوی شروع می‌سازد و برای حذف در *تنظیمات → برنامه‌ها* ثبت می‌شود (بدون دسترسی Administrator) |
-| `TokenLens-v1.2.0-windows-x64.zip` | **بستهٔ سورس** — سورس کامل + `dist/TokenLens.exe` |
+| `TokenLens.exe` | **پرتابل** — یک فایل اجرایی مستقل (حدود ۶.۸ مگابایت)؛ با دوبار کلیک اجرا می‌شود و چیزی نصب نمی‌کند (نسخهٔ ۱.۳.۰) |
+| `TokenLens-v1.3.0-windows-x64-setup.exe` | **نصب‌کننده** — نصب کاربر جاری (حدود ۲.۷ مگابایت)؛ در `%LOCALAPPDATA%\TokenLens` نصب می‌شود، میانبر دسکتاپ و منوی شروع می‌سازد و برای حذف در *تنظیمات → برنامه‌ها* ثبت می‌شود (بدون دسترسی Administrator) |
+| `TokenLens-v1.3.0-windows-x64.zip` | **بستهٔ سورس** — سورس کامل + `dist/TokenLens.exe` |
 
 هر دو نسخه در مخزن هم زیر پوشهٔ `dist/` نگهداری می‌شوند:
 
 ```
 dist/TokenLens.exe
-dist/TokenLens-v1.2.0-windows-x64-setup.exe
+dist/TokenLens-v1.3.0-windows-x64-setup.exe
 ```
 
 **پیش‌نیازها**
@@ -353,11 +353,11 @@ dist/TokenLens-v1.2.0-windows-x64-setup.exe
 
 ### 🚀 شروع سریع
 
-۱. فایل `TokenLens.exe` (پرتابل) یا نصب‌کنندهٔ `TokenLens-v1.2.0-windows-x64-setup.exe` را دانلود کنید (یا آن‌ها را از روی سورس بسازید؛ در ادامه توضیح داده شده است).  
+۱. فایل `TokenLens.exe` (پرتابل) یا نصب‌کنندهٔ `TokenLens-v1.3.0-windows-x64-setup.exe` را دانلود کنید (یا آن‌ها را از روی سورس بسازید؛ در ادامه توضیح داده شده است).  
 ۲. پرتابل: روی `TokenLens.exe` دوبار کلیک کنید. نصب‌کننده: فایل setup را اجرا کنید و مراحل نصب را ادامه دهید — برنامه در `%LOCALAPPDATA%\TokenLens` نصب می‌شود و میانبر دسکتاپ و منوی شروع ساخته می‌شود. در هر دو حالت TokenLens به‌طور خودکار `opencode.db` را پیدا می‌کند، آن را می‌خواند و داشبورد را باز می‌کند.  
 ۳. گزارش را با دکمه‌های بازه (همه / امروز / ۷ روز اخیر / تاریخ دلخواه) یا جست‌وجوی سشن محدود کنید.  
 ۴. دکمهٔ **جزئیات** هر سشن را انتخاب کنید تا پنجرهٔ آن با تفکیک ابزار، مدل و روز باز شود.  
-۵. **ویجت:** دکمهٔ **ویجت** را در نوار بالا انتخاب کنید، گزینهٔ «نمایش ویجت روی دسکتاپ» را علامت بزنید و دادهٔ نمایش‌داده‌شده (یا یک سشن مشخص) را انتخاب کنید؛ کارت کوچک همیشه‌روی‌صفحه ظاهر می‌شود و با کشیدن جابه‌جا می‌شود. برای غیرفعال‌کردن، تیک را بردارید یا دکمهٔ × ویجت را انتخاب کنید.  
+۵. **ویجت:** دکمهٔ **ویجت** را در نوار بالا انتخاب کنید، گزینهٔ «نمایش ویجت روی دسکتاپ» را علامت بزنید و دادهٔ نمایش‌داده‌شده (یا یک سشن مشخص) را انتخاب کنید؛ کارت کوچک همیشه‌روی‌صفحه ظاهر می‌شود و با کشیدن جابه‌جا می‌شود. ویجت با فاصلهٔ به‌روزرسانی خودکار تعیین‌شده در نوار بالا به‌روز می‌شود و دکمهٔ **↗** آن پنجرهٔ اصلی را برمی‌گرداند. برای غیرفعال‌کردن، تیک را بردارید یا دکمهٔ × ویجت را انتخاب کنید.  
 ۶. **هشدار:** در جدول سشن‌ها، دکمهٔ زنگ هر ردیف را انتخاب کنید، آستانه‌ای مانند `500M`، `1.5B` یا `250000` وارد کنید (یا یکی از دکمه‌های آماده را انتخاب کنید) و ذخیره کنید. وقتی مصرف کل آن سشن به آستانه برسد، اعلان ویندوز و پیام داخل برنامه نمایش داده می‌شود.  
 ۷. **میانبر دسکتاپ:** در هر لحظه و از هر صفحه‌ای از برنامه، دکمهٔ **میانبر دسکتاپ** در نوار بالا را انتخاب کنید — فایل `TokenLens.lnk` روی دسکتاپ ساخته می‌شود و به فایل اجرایی در حال اجرا اشاره می‌کند؛ نتیجه با یک پیام داخل برنامه تأیید می‌شود.  
 ۸. با دکمهٔ **English** زبان را عوض کنید و با دکمهٔ خورشید/ماه پوسته را تغییر دهید.
@@ -430,7 +430,7 @@ cargo tauri build --bundles nsis
 
 </div>
 
-فایل نصب در `src-tauri\target\release\bundle\nsis\TokenLens_1.2.0_x64-setup.exe` ساخته می‌شود و `build-setup.cmd` آن را در `dist\TokenLens-v1.2.0-windows-x64-setup.exe` کپی می‌کند. اولین ساخت نصب‌کننده، ابزار NSIS را در حافظهٔ نهان Tauri دانلود می‌کند.
+فایل نصب در `src-tauri\target\release\bundle\nsis\TokenLens_1.3.0_x64-setup.exe` ساخته می‌شود و `build-setup.cmd` آن را در `dist\TokenLens-v1.3.0-windows-x64-setup.exe` کپی می‌کند. اولین ساخت نصب‌کننده، ابزار NSIS را در حافظهٔ نهان Tauri دانلود می‌کند.
 
 ### 🔍 برنامه چگونه کار می‌کند؟
 
@@ -438,7 +438,7 @@ cargo tauri build --bundles nsis
 ۲. **یک بار خواندن، فقط‌خواندنی** — پایگاه‌داده با `SQLITE_OPEN_READ_ONLY` و داخل یک تراکنش خواندنی باز می‌شود: `project`، `session_v2`، `session` قدیمی، `session_message` (ردیف‌های assistant و compaction)، `message` قدیمی و `session_part` (فراخوانی ابزارها). هیچ چیزی در پایگاه‌داده نوشته نمی‌شود.
 ۳. **نسبت‌دادن هر توکن** — جمع کل از شمارنده‌های رسمی سشن‌های OpenCode می‌آید. ردیف‌های ذخیره‌شده به هر ابزار به نسبت تعداد فراخوانی، به فشرده‌سازی تاریخچه، به فراخوانی‌های خطاخورده (`finish = error`) یا به پاسخ‌های متنی نسبت داده می‌شوند. هر چیزی که از شمارندهٔ سشن باقی بماند به‌عنوان مصرف **باقی‌مانده** محاسبه می‌شود: اگر ردیف assistant بدون توکنی باشد به آن (به‌عنوان فراخوانی خطاخورده) می‌چسبد، وگرنه به‌عنوان **هزینهٔ نامشخص** گزارش می‌شود. یک بررسی تراز هم تأیید می‌کند جمع دفتر با جمع سشن‌ها برابر است.
 ۴. **رسم در همان‌جا** — صفحه برای `/api/report` و `/api/ping` درخواست می‌دهد؛ یک پل نازک این درخواست‌ها را به دستورهای Rust یعنی `report` و `ping` می‌رساند و JSON را برمی‌گرداند. همهٔ نمودارها SVG دست‌ساز هستند؛ بدون کتابخانهٔ نمودار و بدون فریم‌ورک.
-۵. **ویجت و هشدارها** — ویجت دسکتاپ پنجرهٔ دوم Tauri (`widget.html`) در همان پردازش است. تنظیمات خود را از حافظهٔ محلی (`tl.widget`) می‌خواند، هر حدود ۱۰ ثانیه دادهٔ بازهٔ انتخابی را با دستور `report` می‌گیرد، با API پنجره جابه‌جا می‌شود و موقعیت خود را در `tl.widget.pos` ذخیره می‌کند. پنجرهٔ اصلی ویجت را با دستور `widget_set_visible` نمایش می‌دهد یا پنهان می‌کند. تنظیمات هشدار در `tl.alerts` ذخیره می‌شود؛ پنجرهٔ اصلی پس از هر به‌روزرسانی آن‌ها را با گزارش کل تاریخچه می‌سنجد و اعلان را با `tauri-plugin-notification` ارسال می‌کند. همهٔ این‌ها روی همان رایانه باقی می‌ماند.
+۵. **ویجت و هشدارها** — ویجت دسکتاپ پنجرهٔ دوم Tauri (`widget.html`) در همان پردازش است. تنظیمات خود را از حافظهٔ محلی (`tl.widget`) می‌خواند، دادهٔ بازهٔ انتخابی را با دستور `report` روی همان تایمر به‌روزرسانی خودکار پنجرهٔ اصلی (`tl.refreshMs`، پیش‌فرض ۱۵۰۰۰ میلی‌ثانیه، و `tl.auto`) می‌گیرد و با تغییر هر کدام بی‌درنگ زمان‌بندی را عوض می‌کند، با API پنجره جابه‌جا می‌شود و موقعیت خود را در `tl.widget.pos` ذخیره می‌کند. دکمهٔ **↗** ویجت دستور `main_show` را صدا می‌زند که پنجرهٔ اصلی را از حالت کمینه درمی‌آورد و روی آن تمرکز می‌کند (و اگر هنگام باز بودن ویجت بسته شده باشد، دوباره می‌سازد). پنجرهٔ اصلی ویجت را با دستور `widget_set_visible` نمایش می‌دهد یا پنهان می‌کند. تنظیمات هشدار در `tl.alerts` ذخیره می‌شود؛ پنجرهٔ اصلی پس از هر به‌روزرسانی آن‌ها را با گزارش کل تاریخچه می‌سنجد و اعلان را با `tauri-plugin-notification` ارسال می‌کند. همهٔ این‌ها روی همان رایانه باقی می‌ماند.
 ۶. **میانبر دسکتاپ** — دکمهٔ **میانبر دسکتاپ** دستور Rust یعنی `create_desktop_shortcut` را صدا می‌زند که یک پردازهٔ مخفی PowerShell را با `WScript.Shell` اجرا می‌کند تا فایل `TokenLens.lnk` را در پوشهٔ دسکتاپ کاربر جاری (همان مسیری که ویندوز گزارش می‌دهد؛ دسکتاپ منتقل‌شده به OneDrive هم پوشش داده می‌شود) بسازد. همین عملیات به‌صورت خط فرمان با `TokenLens.exe --create-shortcut` هم در دسترس است. میانبرهای دسکتاپ و منوی شروع خود نصب‌کننده توسط بستهٔ NSIS ساخته می‌شوند و حذف‌کننده آن‌ها را پاک می‌کند.
 
 **گزارش چه چیزهایی را می‌شمارد**
@@ -455,7 +455,7 @@ cargo tauri build --bundles nsis
 
 TokenLens پایگاه‌دادهٔ SQLite محلی (`opencode.db`) را که خود OpenCode می‌نویسد می‌خواند؛ بنابراین با **هر نوع کلاینت OpenCode روی همان رایانهٔ ویندوزی** کار می‌کند — چه برنامهٔ دسکتاپ، چه CLI/TUI — و به نحوهٔ اجرای OpenCode وابسته نیست.
 
-| نسخهٔ OpenCode / پایگاه‌داده | جدول‌های خوانده‌شده | پشتیبانی در TokenLens 1.2.0 |
+| نسخهٔ OpenCode / پایگاه‌داده | جدول‌های خوانده‌شده | پشتیبانی در TokenLens 1.3.0 |
 | --- | --- | --- |
 | **OpenCode 2.x** — تست‌شده روی **2.4.1، 2.4.2، 2.6.0 (دسکتاپ) و 2.6.7 (CLI)** | `session_v2`، `session_message`، `session_part`، `project` | **توصیه‌شده — پشتیبانی کامل.** جمع کل، تفکیک هر ابزار (از `session_part`)، فشرده‌سازی، فراخوانی‌های خطاخورده، مدل‌ها و ایجنت‌ها، سشن‌ها، پروژه‌ها، نمودارهای زمانی، ویجت و هشدارها. |
 | **OpenCode 1.x** — تست‌شده روی **1.18.30، 1.18.31، 1.19.6** | `session` و `message` قدیمی + `project` | **پشتیبانی‌شده — ساختار قدیمی.** جمع کل، مدل‌ها، ایجنت‌ها، سشن‌ها، پروژه‌ها، نمودارهای زمانی، ویجت و هشدارها کار می‌کنند. ساختار 1.x جدول `session_part` ندارد؛ بنابراین تفکیک هر ابزار فقط برای ردیف‌های v2 در دسترس است. |
@@ -472,7 +472,7 @@ tokenlens/
 │  └─ fonts/              # وزیرمتن و گایست (محلی)
 ├─ src-tauri/
 │  ├─ src/
-│  │  ├─ main.rs          # دستورهای Tauri: report(query)، ping()، widget_set_visible(visible)، create_desktop_shortcut()؛ حالت --report-json / --create-shortcut
+│  │  ├─ main.rs          # دستورهای Tauri: report(query)، ping()، widget_set_visible(visible)، main_show()، create_desktop_shortcut()؛ حالت --report-json / --create-shortcut
 │  │  ├─ options.rs       # تبدیل query string به تنظیمات و پارس تاریخ/ساعت محلی
 │  │  ├─ ledger.rs        # پیدا کردن پایگاه‌داده، خواندن فقط‌خواندنی، تطبیق باقی‌مانده‌ها
 │  │  └─ view.rs          # فیلتر و تجمیع و ساخت JSON نهایی
@@ -481,7 +481,7 @@ tokenlens/
 │  ├─ build.rs
 │  ├─ Cargo.toml / Cargo.lock
 │  └─ tauri.conf.json     # پنجره‌های اصلی و ویجت، اطلاعات محصول، frontendDist، تنظیمات نصب‌کنندهٔ NSIS
-├─ dist/                  # فایل پرتابل آمادهٔ TokenLens.exe (نسخهٔ ۱.۲.۰) + TokenLens-v1.2.0-windows-x64-setup.exe
+├─ dist/                  # فایل پرتابل آمادهٔ TokenLens.exe (نسخهٔ ۱.۳.۰) + TokenLens-v1.3.0-windows-x64-setup.exe
 ├─ docs/                  # وب‌سایت، تصاویر، آیکن، robots، sitemap
 ├─ build.cmd              # اسکریپت ساخت نسخهٔ پرتابل
 ├─ build-setup.cmd        # اسکریپت ساخت نصب‌کنندهٔ NSIS کاربر جاری (نیازمند Tauri CLI 2.x)
@@ -524,7 +524,7 @@ TokenLens.exe --create-shortcut
 - **فقط‌خواندنی** — TokenLens پایگاه‌دادهٔ OpenCode را فقط‌خواندنی باز می‌کند و هیچ درخواست شبکه‌ای ندارد.
 - **دو نسخه** — فایل پرتابل چیزی نصب نمی‌کند؛ نصب‌کننده برنامه را برای کاربر جاری در `%LOCALAPPDATA%\TokenLens` نصب می‌کند، میانبر دسکتاپ و منوی شروع می‌سازد و ردیف استاندارد حذف برنامه را در رجیستری می‌نویسد. حذف برنامه، فایل‌ها، هر دو میانبر و ردیف رجیستری را پاک می‌کند.
 - **میانبر دسکتاپ** — دکمهٔ **میانبر دسکتاپ** داخل برنامه همیشه به فایل اجرایی در حال اجرا (نسخهٔ پرتابل یا نسخهٔ نصب‌شده) اشاره می‌کند و فایل `TokenLens.lnk` موجود روی دسکتاپ را بازنویسی می‌کند.
-- **تنظیمات محلی** — تنظیمات ویجت (`tl.widget`)، موقعیت ویجت (`tl.widget.pos`) و آستانه‌های هشدار (`tl.alerts`) در حافظهٔ محلی برنامه ذخیره می‌شوند و هیچ چیزی از رایانه خارج نمی‌شود.
+- **تنظیمات محلی** — تنظیمات ویجت (`tl.widget`)، موقعیت ویجت (`tl.widget.pos`)، فاصله و کلید به‌روزرسانی خودکار (`tl.refreshMs`، `tl.auto`) و آستانه‌های هشدار (`tl.alerts`) در حافظهٔ محلی برنامه ذخیره می‌شوند و هیچ چیزی از رایانه خارج نمی‌شود.
 - **اعلان‌ها** — نخستین هشدار از ویندوز اجازهٔ نمایش اعلان می‌خواهد؛ اگر این اجازه رد شود، هشدارها همچنان به‌صورت پیام داخل برنامه (تا زمانی که پنجره باز است) نمایش داده می‌شوند.
 - **جمع کل از شمارنده‌های خود OpenCode** می‌آید؛ تفکیک دسته‌ها از روی ردیف‌های پیام و ابزار ساخته می‌شود و مصرف باقی‌مانده بنا به ماهیتش تخمینی است (هر چیزی که به ردیف ذخیره‌شده‌ای وصل نشود، به‌صورت خطاخورده یا هزینهٔ نامشخص نشان داده می‌شود).
 - **هزینه** همان چیزی است که OpenCode روی پیام‌ها و سشن‌ها ذخیره کرده؛ اگر OpenCode هزینه‌ای ثبت نکرده باشد، TokenLens `$0.00` نشان می‌دهد.

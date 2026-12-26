@@ -12,20 +12,20 @@
 :root{
   color-scheme:dark;
   --bg:#101216; --border:#2a2f3a; --text:#f2f2f0; --muted:#9aa0ac; --dim:#7f8796; --accent:#f5a524;
-  --shadow:0 14px 34px rgba(0,0,0,.55);
 }
 html[data-theme="light"]{
   color-scheme:light;
   --bg:#ffffff; --border:#d3d8e0; --text:#111418; --muted:#566070; --dim:#6b7482; --accent:#b45309;
-  --shadow:0 14px 30px rgba(15,23,42,.22);
 }
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
 body{font-family:"Vazirmatn","Segoe UI",Tahoma,sans-serif;color:var(--text);user-select:none;-webkit-user-select:none}
+/* The card fills the whole transparent window: no inset margin and no shadow, so no
+   rectangular halo gets clipped against the window edges. Rounded corners stay clear. */
 .card{
-  position:absolute;inset:4px;display:flex;flex-direction:column;justify-content:space-between;
-  padding:8px 11px 9px;border-radius:14px;background:var(--bg);border:1px solid var(--border);
-  box-shadow:var(--shadow);cursor:grab;overflow:hidden;
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+  padding:7px 10px 8px;border-radius:14px;background:var(--bg);border:1px solid var(--border);
+  cursor:grab;overflow:hidden;
 }
 .card:active{cursor:grabbing}
 .card::before{
@@ -36,11 +36,12 @@ html[dir="ltr"] .card::before{border-radius:3px 0 0 3px}
 .top{display:flex;align-items:center;gap:6px;min-width:0;font-size:10.5px;line-height:1.2;color:var(--muted)}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 8px var(--accent)}
 .lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
-.close{
+.top-btn{
   flex:none;width:18px;height:18px;border:none;border-radius:6px;background:transparent;color:var(--dim);
   font-size:13px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;
 }
-.close:hover{background:rgba(128,128,128,.18);color:var(--text)}
+.top-btn:hover{background:rgba(128,128,128,.18);color:var(--text)}
+.open-app{font-size:12px}
 .val{display:flex;align-items:baseline;gap:6px;direction:ltr;unicode-bidi:isolate;min-width:0}
 .num{font-family:"Geist","Vazirmatn","Segoe UI",sans-serif;font-size:27px;font-weight:700;line-height:1;letter-spacing:-.6px;color:var(--text)}
 .unit{font-size:10.5px;color:var(--muted);white-space:nowrap}
@@ -53,7 +54,8 @@ html[dir="rtl"] .exact{text-align:right}
   <div class="top">
     <span class="dot" aria-hidden="true"></span>
     <span class="lbl" id="lbl" dir="auto">TokenLens</span>
-    <button class="close" id="closeBtn" type="button" title="Close widget">×</button>
+    <button class="top-btn open-app" id="openBtn" type="button" title="Open TokenLens" aria-label="Open TokenLens">↗</button>
+    <button class="top-btn" id="closeBtn" type="button" title="Close widget" aria-label="Close widget">×</button>
   </div>
   <div class="val"><span class="num" id="num">—</span><span class="unit" id="unit">tokens</span></div>
   <div class="exact" id="exact"></div>
@@ -68,6 +70,7 @@ html[dir="rtl"] .exact{text-align:right}
   const T = {
     fa: {
       unit: "توکن",
+      open: "باز کردن برنامه",
       close: "بستن ویجت",
       loading: "در حال خواندن…",
       empty: "داده‌ای ثبت نشده",
@@ -76,6 +79,7 @@ html[dir="rtl"] .exact{text-align:right}
     },
     en: {
       unit: "tokens",
+      open: "Open TokenLens",
       close: "Hide widget",
       loading: "Loading…",
       empty: "No data yet",
@@ -133,6 +137,8 @@ html[dir="rtl"] .exact{text-align:right}
     root.lang = l;
     root.dir = l === "fa" ? "rtl" : "ltr";
     root.dataset.theme = theme();
+    $("openBtn").title = t("open");
+    $("openBtn").setAttribute("aria-label", t("open"));
     $("closeBtn").title = t("close");
     $("closeBtn").setAttribute("aria-label", t("close"));
   }
@@ -148,6 +154,18 @@ html[dir="rtl"] .exact{text-align:right}
   let timer = null;
   let lastFetch = 0;
 
+  // The widget ticks on the same auto-refresh timer as the main window: the interval and
+  // the on/off switch live in localStorage under the keys the main window writes
+  // ("tl.refreshMs", "tl.auto"), and storage events below reschedule when they change.
+  const REFRESH_MIN_MS = 1000;
+  const REFRESH_MAX_MS = 3600000;
+  function refreshSettings() {
+    let ms = Number(localStorage.getItem("tl.refreshMs"));
+    if (!Number.isFinite(ms) || ms <= 0) ms = 15000;
+    ms = Math.min(REFRESH_MAX_MS, Math.max(REFRESH_MIN_MS, Math.round(ms)));
+    return { ms, auto: localStorage.getItem("tl.auto") !== "0" };
+  }
+
   async function refresh(force) {
     applyChrome();
     const cfg = readCfg();
@@ -159,7 +177,7 @@ html[dir="rtl"] .exact{text-align:right}
       return;
     }
     const now = Date.now();
-    if (!force && now - lastFetch < 4000) return;
+    if (!force && now - lastFetch < Math.min(4000, refreshSettings().ms)) return;
     lastFetch = now;
     const mySeq = ++seq;
     let query = "range=" + encodeURIComponent(cfg.scope === "session" ? "all" : cfg.scope);
@@ -185,14 +203,27 @@ html[dir="rtl"] .exact{text-align:right}
 
   function schedule() {
     if (timer) clearInterval(timer);
+    timer = null;
+    const s = refreshSettings();
+    if (!s.auto) return;
     timer = setInterval(() => {
       if (!document.hidden) refresh(false);
-    }, 10000);
+    }, s.ms);
   }
 
   function win() {
     try { return window.__TAURI__ && window.__TAURI__.window ? window.__TAURI__.window.getCurrentWindow() : null; } catch (e) { return null; }
   }
+
+  // Brings the main window back: un-minimizes or re-creates it if it was closed while the
+  // widget stayed on screen, then focuses it.
+  $("openBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    try {
+      const core = window.__TAURI__ && window.__TAURI__.core;
+      if (core && core.invoke) core.invoke("main_show").catch(() => {});
+    } catch (err) {}
+  });
 
   $("closeBtn").addEventListener("click", (e) => {
     e.stopPropagation();
@@ -207,7 +238,7 @@ html[dir="rtl"] .exact{text-align:right}
     } catch (err) {}
   });
 
-  // Drag anywhere on the card except the close button.
+  // Drag anywhere on the card except the top-right buttons.
   $("card").addEventListener("mousedown", (e) => {
     if (e.button !== 0 || (e.target.closest && e.target.closest("button"))) return;
     const w = win();
@@ -248,10 +279,15 @@ html[dir="rtl"] .exact{text-align:right}
 
   window.addEventListener("storage", (e) => {
     if (!e || !e.key) return;
+    if (e.key === "tl.refreshMs" || e.key === "tl.auto") {
+      schedule();
+      refresh(true);
+      return;
+    }
     if (e.key === "tl.widget" || e.key === "tl.lang" || e.key === "tl.theme") refresh(true);
   });
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) refresh(true);
+    if (!document.hidden) { schedule(); refresh(true); }
   });
   applyChrome();
   refresh(true);

@@ -48,13 +48,13 @@
         "name": "TokenLens",
         "operatingSystem": "Windows 10, Windows 11",
         "applicationCategory": "DeveloperApplication",
-        "softwareVersion": "1.2.0",
+        "softwareVersion": "1.3.0",
         "description": "Graphical offline desktop dashboard for OpenCode token usage — a visual GUI alternative to token plugins, MCP servers and CLI counters. Reads OpenCode's local SQLite database read-only and displays totals, tools, models, agents, sessions, projects and timelines, with a draggable always-on-top desktop widget, per-session usage alerts and a one-click desktop shortcut button. Rust + Tauri.",
         "featureList": [
           "Graphical desktop GUI dashboard (SVG charts, tables, filters, search)",
           "Per-tool and per-category token attribution including compaction, failed calls and residual overhead",
           "Models, agents, sessions, projects and daily/monthly timelines",
-          "Draggable always-on-top desktop widget with scope picker (session, 7 days, today, 30 days, all time)",
+          "Draggable always-on-top desktop widget with scope picker (session, 7 days, today, 30 days, all time), app-timer refresh and an open-app button",
           "Per-session token threshold alerts with native Windows notifications",
           "Desktop shortcut button in the top bar — creates TokenLens.lnk on the desktop from any page of the app",
           "Persian (RTL) and English, dark and light themes",
@@ -399,7 +399,7 @@
             <tr>
               <td><span class="fa">همیشه در دید</span><span class="en">Always in sight</span></td>
               <td><span class="fa">چیزی ندارد</span><span class="en">Nothing</span></td>
-              <td><span class="fa"><b>ویجت دسکتاپ همیشه‌روی‌صفحه و قابل جابه‌جایی</b> — یک سشن، ۷ روز، امروز، ۳۰ روز یا کل تاریخچه</span><span class="en"><b>Draggable always-on-top desktop widget</b> — one session, 7 days, today, 30 days or all time</span></td>
+              <td><span class="fa"><b>ویجت دسکتاپ همیشه‌روی‌صفحه و قابل جابه‌جایی</b> — یک سشن، ۷ روز، امروز، ۳۰ روز یا کل تاریخچه؛ هم‌گام با تایمر به‌روزرسانی برنامه و با دکمهٔ باز کردن پنجرهٔ اصلی</span><span class="en"><b>Draggable always-on-top desktop widget</b> — one session, 7 days, today, 30 days or all time; follows the app's refresh timer and opens the main window with one click</span></td>
             </tr>
             <tr>
               <td><span class="fa">هشدار پیش‌دستانه</span><span class="en">Proactive alerts</span></td>
@@ -451,8 +451,8 @@
         </div>
         <div class="card new">
           <span class="ico">📌</span>
-          <h3><span class="fa">ویجت دسکتاپ</span><span class="en">Desktop widget</span><span class="badge-new">1.1</span></h3>
-          <p><span class="fa">ویجت کوچک و همیشه‌روی‌صفحه که فقط تعداد توکن را نشان می‌دهد؛ قابل جابه‌جایی با کشیدن، با دکمهٔ فعال و غیرفعال و انتخاب سشن مشخص، ۷ روز اخیر، امروز، ۳۰ روز اخیر یا کل تاریخچه.</span><span class="en">A small always-on-top widget that shows only the token count. Drag it anywhere, toggle it on or off, and point it at a specific session, the last 7 days, today, the last 30 days or all time.</span></p>
+          <h3><span class="fa">ویجت دسکتاپ</span><span class="en">Desktop widget</span><span class="badge-new">1.3</span></h3>
+          <p><span class="fa">ویجت کوچک و همیشه‌روی‌صفحه که فقط تعداد توکن را نشان می‌دهد؛ بدون کادر اضافه، قابل جابه‌جایی با کشیدن، با انتخاب سشن مشخص، ۷ روز اخیر، امروز، ۳۰ روز اخیر یا کل تاریخچه. ویجت با همان تایمر به‌روزرسانی خودکار برنامه به‌روز می‌شود و دکمهٔ ↗ آن پنجرهٔ اصلی را دوباره روی صفحه می‌آورد.</span><span class="en">A small always-on-top widget that shows only the token count — no outer frame, drag it anywhere, and point it at a specific session, the last 7 days, today, the last 30 days or all time. It refreshes on the app's own auto-refresh timer, and its ↗ button brings the main window back on screen.</span></p>
         </div>
         <div class="card new">
           <span class="ico">🔔</span>
@@ -520,17 +520,17 @@
           </div>
           <div class="asset">
             <span class="ext">EXE</span>
-            <div><b>TokenLens-v1.2.0-windows-x64-setup.exe</b><small><span class="fa">نصب‌کنندهٔ کاربر جاری — حدود ۲.۷ مگابایت</span><span class="en">Per-user setup installer — ~2.7 MB</span></small></div>
-            <a href="https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.2.0-windows-x64-setup.exe"><span class="fa">دانلود</span><span class="en">Download</span></a>
+            <div><b>TokenLens-v1.3.0-windows-x64-setup.exe</b><small><span class="fa">نصب‌کنندهٔ کاربر جاری — حدود ۲.۷ مگابایت</span><span class="en">Per-user setup installer — ~2.7 MB</span></small></div>
+            <a href="https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.3.0-windows-x64-setup.exe"><span class="fa">دانلود</span><span class="en">Download</span></a>
           </div>
           <div class="asset">
             <span class="ext">ZIP</span>
-            <div><b>TokenLens-v1.2.0-windows-x64.zip</b><small><span class="fa">سورس کامل + فایل اجرایی</span><span class="en">Full source tree + executable</span></small></div>
-            <a href="https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.2.0-windows-x64.zip"><span class="fa">دانلود</span><span class="en">Download</span></a>
+            <div><b>TokenLens-v1.3.0-windows-x64.zip</b><small><span class="fa">سورس کامل + فایل اجرایی</span><span class="en">Full source tree + executable</span></small></div>
+            <a href="https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.3.0-windows-x64.zip"><span class="fa">دانلود</span><span class="en">Download</span></a>
           </div>
           <p style="margin:14px 0 0;color:var(--muted);font-size:13.5px">
-            <span class="fa">هر دو فایل اجرایی در خود مخزن نیز قرار دارند: <code>dist/TokenLens.exe</code> و <code>dist/TokenLens-v1.2.0-windows-x64-setup.exe</code>؛ همهٔ انتشارها در <a href="https://github.com/MohammadSQ2/tokenlens/releases" target="_blank" rel="noopener" style="color:var(--amber)">صفحهٔ Releases</a> در دسترس هستند.</span>
-            <span class="en">Both binaries also live in the repository at <code>dist/TokenLens.exe</code> and <code>dist/TokenLens-v1.2.0-windows-x64-setup.exe</code>; every release is available on the <a href="https://github.com/MohammadSQ2/tokenlens/releases" target="_blank" rel="noopener" style="color:var(--amber)">Releases page</a>.</span>
+            <span class="fa">هر دو فایل اجرایی در خود مخزن نیز قرار دارند: <code>dist/TokenLens.exe</code> و <code>dist/TokenLens-v1.3.0-windows-x64-setup.exe</code>؛ همهٔ انتشارها در <a href="https://github.com/MohammadSQ2/tokenlens/releases" target="_blank" rel="noopener" style="color:var(--amber)">صفحهٔ Releases</a> در دسترس هستند.</span>
+            <span class="en">Both binaries also live in the repository at <code>dist/TokenLens.exe</code> and <code>dist/TokenLens-v1.3.0-windows-x64-setup.exe</code>; every release is available on the <a href="https://github.com/MohammadSQ2/tokenlens/releases" target="_blank" rel="noopener" style="color:var(--amber)">Releases page</a>.</span>
           </p>
           <p style="margin:16px 0 0;color:var(--muted);font-size:13.5px">
             <span class="fa"><b style="color:var(--text)">پیش‌نیازها:</b> ویندوز ۱۰ یا ۱۱ ۶۴ بیتی، WebView2 Runtime (به‌طور پیش‌فرض نصب است) و یک نصب OpenCode با پایگاه‌دادهٔ محلی.</span>
@@ -540,10 +540,10 @@
         <div class="dl-card">
           <h3><span class="fa">شروع سریع</span><span class="en">Quick start</span></h3>
           <ol class="steps">
-            <li><span class="fa"><b>TokenLens.exe</b> (پرتابل) را دانلود و اجرا کنید، یا نصب‌کنندهٔ <b>TokenLens-v1.2.0-windows-x64-setup.exe</b> را اجرا کنید تا برنامه در <code>%LOCALAPPDATA%\TokenLens</code> نصب شود و میانبر دسکتاپ و منوی شروع ساخته شود.</span><span class="en">Download and run <b>TokenLens.exe</b> (portable), or run the <b>TokenLens-v1.2.0-windows-x64-setup.exe</b> installer to install under <code>%LOCALAPPDATA%\TokenLens</code> with Desktop and Start Menu shortcuts.</span></li>
+            <li><span class="fa"><b>TokenLens.exe</b> (پرتابل) را دانلود و اجرا کنید، یا نصب‌کنندهٔ <b>TokenLens-v1.3.0-windows-x64-setup.exe</b> را اجرا کنید تا برنامه در <code>%LOCALAPPDATA%\TokenLens</code> نصب شود و میانبر دسکتاپ و منوی شروع ساخته شود.</span><span class="en">Download and run <b>TokenLens.exe</b> (portable), or run the <b>TokenLens-v1.3.0-windows-x64-setup.exe</b> installer to install under <code>%LOCALAPPDATA%\TokenLens</code> with Desktop and Start Menu shortcuts.</span></li>
             <li><span class="fa">برنامه فایل <code>opencode.db</code> را به‌طور خودکار پیدا می‌کند، آن را فقط‌خواندنی می‌خواند و داشبورد را باز می‌کند.</span><span class="en">It finds <code>opencode.db</code> automatically, reads it read-only and opens the dashboard.</span></li>
             <li><span class="fa">بازهٔ نمایش را از نوار کناری انتخاب کنید؛ در بخش سشن‌ها جست‌وجو کنید و با دکمهٔ زنگ، هشدار مصرف تعیین کنید.</span><span class="en">Pick a display range from the sidebar; search sessions and use the bell button to set a usage alert.</span></li>
-            <li><span class="fa">با دکمهٔ <b>ویجت</b> در نوار بالا، ویجت دسکتاپ را فعال کنید و سشن یا بازهٔ موردنظر را برای آن انتخاب کنید.</span><span class="en">Use the <b>Widget</b> button in the top bar to enable the desktop widget and choose the session or range it shows.</span></li>
+            <li><span class="fa">با دکمهٔ <b>ویجت</b> در نوار بالا، ویجت دسکتاپ را فعال کنید و سشن یا بازهٔ موردنظر را برای آن انتخاب کنید؛ ویجت با همان تایمر به‌روزرسانی خودکار به‌روز می‌شود و دکمهٔ ↗ آن پنجرهٔ برنامه را باز می‌کند.</span><span class="en">Use the <b>Widget</b> button in the top bar to enable the desktop widget and choose the session or range it shows; it refreshes on the same auto-refresh timer and its ↗ button reopens the app window.</span></li>
             <li><span class="fa">برای ساخت میانبر روی دسکتاپ، از هر صفحه‌ای از برنامه دکمهٔ <b>میانبر دسکتاپ</b> در نوار بالا را انتخاب کنید.</span><span class="en">To put a shortcut on the Desktop, click the <b>Desktop shortcut</b> button in the top bar from any page of the app.</span></li>
             <li><span class="fa">از خط فرمان نیز پشتیبانی می‌شود:</span><span class="en">Headless use is supported too:</span><br><code dir="ltr">TokenLens.exe --report-json "range=7d"</code><br><code dir="ltr">TokenLens.exe --create-shortcut</code></li>
           </ol>
@@ -596,7 +596,7 @@
             <tr>
               <th><span class="fa">نسخهٔ OpenCode / پایگاه‌داده</span><span class="en">OpenCode version / database</span></th>
               <th><span class="fa">جدول‌ها</span><span class="en">Tables read</span></th>
-              <th><span class="fa">پشتیبانی در TokenLens 1.2.0</span><span class="en">Support in TokenLens 1.2.0</span></th>
+              <th><span class="fa">پشتیبانی در TokenLens 1.3.0</span><span class="en">Support in TokenLens 1.3.0</span></th>
             </tr>
           </thead>
           <tbody>
@@ -664,7 +664,8 @@ src-tauri/
   capabilities/default.json  window + notification permissions
   src/
     main.rs          Tauri commands: report(query), ping(),
-                     widget_set_visible(visible), create_desktop_shortcut()
+                     widget_set_visible(visible), main_show(),
+                     create_desktop_shortcut()
     options.rs       query string → options, local dates
     ledger.rs        DB discovery, read-only load, residuals
     view.rs          filtering + aggregation → view JSON

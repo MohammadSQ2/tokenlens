@@ -833,7 +833,7 @@ html[dir="ltr"] .alert-cell{text-align:center}
                 <label class="pop-label" for="widgetSession" data-i18n="widget.sessionLabel">انتخاب سشن</label>
                 <select class="pop-select" id="widgetSession"></select>
               </div>
-              <p class="pop-hint" data-i18n="widget.hint">ویجت کوچک و همیشه‌روی‌صفحه است؛ با کشیدن جابه‌جا می‌شود و فقط تعداد توکن را نشان می‌دهد.</p>
+              <p class="pop-hint" data-i18n="widget.hint">ویجت کوچک و همیشه‌روی‌صفحه است؛ با کشیدن جابه‌جا می‌شود، تعداد توکن را نشان می‌دهد و با همان تایمر بروزرسانی خودکار برنامه به‌روز می‌شود. دکمهٔ ↗ پنجرهٔ برنامه را باز می‌کند.</p>
             </div>
           </div>
           <button type="button" class="ghost-btn" id="shortcutBtn" data-i18n-aria="shortcut.aria"><span aria-hidden="true">↗</span><span id="shortcutBtnLabel" data-i18n="shortcut.btn">میانبر دسکتاپ</span></button>
@@ -914,7 +914,7 @@ html[dir="ltr"] .alert-cell{text-align:center}
         <span class="about-role" data-i18n="about.role">سازندهٔ TokenLens</span>
       </div>
     </div>
-    <span class="about-ver" dir="ltr">v1.2.0</span>
+    <span class="about-ver" dir="ltr">v1.3.0</span>
   </footer>
 </div>
 
@@ -1214,7 +1214,7 @@ html[dir="ltr"] .alert-cell{text-align:center}
       "widget.scope.all": "کل تاریخچه",
       "widget.scope.session": "یک سشن مشخص",
       "widget.sessionLabel": "انتخاب سشن",
-      "widget.hint": "ویجت کوچک و همیشه‌روی‌صفحه است؛ با کشیدن جابه‌جا می‌شود و فقط تعداد توکن را نشان می‌دهد.",
+      "widget.hint": "ویجت کوچک و همیشه‌روی‌صفحه است؛ با کشیدن جابه‌جا می‌شود، تعداد توکن را نشان می‌دهد و با همان تایمر بروزرسانی خودکار برنامه به‌روز می‌شود. دکمهٔ ↗ پنجرهٔ برنامه را باز می‌کند.",
       "widget.noSessions": "سشنی برای انتخاب نیست",
       "shortcut.btn": "میانبر دسکتاپ",
       "shortcut.aria": "ساخت میانبر TokenLens روی دسکتاپ",
@@ -1492,7 +1492,7 @@ html[dir="ltr"] .alert-cell{text-align:center}
       "widget.scope.all": "All time",
       "widget.scope.session": "A specific session",
       "widget.sessionLabel": "Session",
-      "widget.hint": "The widget is small and always on top; drag it anywhere. It shows only the token count.",
+      "widget.hint": "The widget is small and always on top; drag it anywhere. It shows the token count, refreshes on the app's auto-refresh timer, and its ↗ button brings the app window back.",
       "widget.noSessions": "No sessions to choose",
       "shortcut.btn": "Desktop shortcut",
       "shortcut.aria": "Create a TokenLens shortcut on the desktop",
@@ -1608,7 +1608,7 @@ html[dir="ltr"] .alert-cell{text-align:center}
     from: "",
     until: "",
     search: "",
-    auto: true,
+    auto: store.get("tl.auto", "1") !== "0",
     refreshMs: loadRefreshMs(),
     refreshPhase: "idle",
     autoTimer: null,
@@ -2941,6 +2941,8 @@ function renderDrawer(view) {
   }
 
   function syncRefreshUI() {
+    const autoEl = $("#autoRefresh");
+    if (autoEl) autoEl.checked = state.auto;
     const sec = Math.round(state.refreshMs / 1000);
     const chips = $$("#intervalChips button");
     let presetHit = false;
@@ -3489,6 +3491,7 @@ function renderDrawer(view) {
     const autoEl = $("#autoRefresh");
     if (autoEl) autoEl.addEventListener("change", () => {
       state.auto = !!autoEl.checked;
+      store.set("tl.auto", state.auto ? "1" : "0");
       if (state.auto && Date.now() - state.lastLoaded >= state.refreshMs) loadReport();
       rescheduleAuto();
       applyRefreshPhase();
