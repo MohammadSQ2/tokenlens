@@ -86,8 +86,6 @@ dist/TokenLens.exe
 
 **Or download the packaged release** (executable + full source in one archive):
 
-[![Download](https://img.shields.io/badge/Download-TokenLens-v1.1.0-22c55e?style=for-the-badge&logo=github)](https://github.com/MohammadSQ2/tokenlens/releases/latest)
-
 - `TokenLens.exe` — the standalone portable executable (v1.1.0)
 - `TokenLens-v1.1.0-windows-x64.zip` — full source tree + `dist/TokenLens.exe`
 
@@ -301,8 +299,6 @@ dist/TokenLens.exe
 ```
 
 **یا دانلود بستهٔ انتشار** (برنامه + سورس کامل در یک زیپ):
-
-[![Download](https://img.shields.io/badge/Download-TokenLens-v1.1.0-22c55e?style=for-the-badge&logo=github)](https://github.com/MohammadSQ2/tokenlens/releases/latest)
 
 | فایل | توضیح |
 | --- | --- |
