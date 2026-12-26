@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>TokenLens — نمایشگر آفلاین مصرف توکن OpenCode برای ویندوز</title>
   <meta name="description" content="TokenLens یک برنامهٔ دسکتاپ گرافیکی، رایگان، پرتابل و آفلاین برای ویندوز است که مصرف توکن OpenCode را نشان می‌دهد — داشبورد بصری با نمودار، تفکیک ابزارها و مدل‌ها، سشن‌ها، پروژه‌ها، ویجت دسکتاپ همیشه‌روی‌صفحه و هشدار مصرف هر سشن. جایگزین گرافیکی پلاگین‌ها، سرورهای MCP و ابزارهای خط فرمان؛ بدون مصرف توکن و بدون تنظیمات." />
-  <meta name="keywords" content="opencode token usage, opencode token counter, opencode dashboard, opencode GUI, opencode token GUI, opencode 2.x, opencode 1.x legacy schema, GUI alternative to opencode token plugin, opencode MCP token usage alternative, opencode token usage viewer, opencode desktop app, token usage tracker, LLM token usage, AI token analytics, usage analytics, cache hit rate, read-only sqlite, local-first, offline desktop app, desktop widget, usage alert, token threshold notification, rust, tauri 2, windows, portable exe, open source, TokenLens, مصرف توکن, توکن OpenCode, شمارنده توکن, داشبورد OpenCode, رابط گرافیکی OpenCode, جایگزین گرافیکی پلاگین و MCP, ویجت دسکتاپ, هشدار مصرف, برنامه دسکتاپ, ویندوز, راست, تاوری" />
+  <meta name="keywords" content="opencode token usage, opencode token counter, opencode dashboard, opencode GUI, opencode token GUI, opencode 2.x, opencode 1.x legacy schema, GUI alternative to opencode token plugin, opencode MCP token usage alternative, opencode token usage viewer, opencode desktop app, token usage tracker, LLM token usage, AI token analytics, usage analytics, cache hit rate, read-only sqlite, local-first, offline desktop app, desktop widget, usage alert, token threshold notification, rust, tauri 2, windows, portable exe, open source, TokenLens, مصرف توکن, توکن OpenCode, شمارنده توکن, داشبورد OpenCode, رابط گرافیکی OpenCode, جایگزین گرافیکی پلاگین و MCP, ویجت دسکتاپ, هشدار مصرف, برنامه دسکتاپ, ویندوز" />
   <meta name="author" content="MohammadSQ2" />
   <meta name="robots" content="index, follow" />
   <meta name="color-scheme" content="dark light" />
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="TokenLens" />
   <meta property="og:title" content="TokenLens — نمایشگر آفلاین مصرف توکن OpenCode برای ویندوز" />
-  <meta property="og:description" content="مصرف توکن‌های OpenCode را با جزئیات کامل ببینید: ابزارها، مدل‌ها، ایجنت‌ها، سشن‌ها، پروژه‌ها و روزها؛ همراه با ویجت دسکتاپ و هشدار مصرف هر سشن. رایگان، پرتابل، آفلاین و متن‌باز." />
+  <meta property="og:description" content="مصرف توکن‌های OpenCode را با جزئیات کامل مشاهده کنید: ابزارها، مدل‌ها، ایجنت‌ها، سشن‌ها، پروژه‌ها و روزها؛ همراه با ویجت دسکتاپ و هشدار مصرف هر سشن. رایگان، پرتابل، آفلاین و متن‌باز." />
   <meta property="og:url" content="https://mohammadsq2.github.io/tokenlens/" />
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:locale:alternate" content="en_US" />
@@ -102,6 +102,7 @@
     a { color: inherit; text-decoration: none; }
     code, pre { font-family: "Cascadia Code", "Consolas", ui-monospace, monospace; direction: ltr; unicode-bidi: isolate; }
     .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+    .cards > *, .how > *, .dl-grid > *, .build-grid > *, .stats > * { min-width: 0; }
     html[lang="fa"] .en { display: none !important; }
     html[lang="en"] .fa { display: none !important; }
 
@@ -274,6 +275,12 @@
     @media (max-width: 600px) {
       .cards, .how { grid-template-columns: 1fr; }
       .hero { padding-top: 44px; }
+      .wrap { padding: 0 16px; }
+      .nav-in { gap: 8px; }
+      .nav-ctl { gap: 6px; }
+      .nav-ctl .btn.icon { padding: 7px 9px; font-size: 13px; }
+      .brand { font-size: 16px; gap: 7px; }
+      .brand-mark { width: 26px; height: 26px; }
       .asset { flex-wrap: wrap; }
       .asset a { margin-inline-start: 0; }
     }
@@ -312,12 +319,12 @@
       <div class="hero-inner">
         <span class="kicker">OpenCode · Local Token Meter</span>
         <h1>
-          <span class="fa">مصرف توکن‌های OpenCode را <em>دقیق و شفاف</em> ببینید.</span>
-          <span class="en">See your OpenCode token usage <em>in full detail</em>.</span>
+          <span class="fa">مصرف توکن‌های OpenCode را با جزئیات <em>دقیق و شفاف</em> مشاهده کنید.</span>
+          <span class="en">Monitor your OpenCode token usage <em>in full detail</em>.</span>
         </h1>
         <p class="lead">
-          <span class="fa">TokenLens پایگاه‌دادهٔ محلی OpenCode را به‌طور خودکار پیدا می‌کند، آن را فقط‌خواندنی می‌خواند و دفتر کامل مصرف را می‌سازد: مجموع توکن‌ها، تفکیک ابزارها، مدل‌ها، ایجنت‌ها، سشن‌ها، پروژه‌ها و نمودارهای روزانه و ماهانه — همراه با یک ویجت دسکتاپ کوچک و هشدار مصرف برای هر سشن.</span>
-          <span class="en">TokenLens locates OpenCode's local database automatically, reads it read-only and builds a complete usage ledger: totals, tools, models, agents, sessions, projects and daily/monthly timelines — together with a small desktop widget and per-session usage alerts.</span>
+          <span class="fa">TokenLens پایگاه‌دادهٔ محلی OpenCode را به‌طور خودکار پیدا می‌کند، آن را به‌صورت فقط‌خواندنی می‌خواند و گزارش جامع مصرف را تولید می‌کند: مجموع توکن‌ها، تفکیک ابزارها، مدل‌ها، ایجنت‌ها، سشن‌ها، پروژه‌ها و نمودارهای روزانه و ماهانه — همراه با ویجتی کوچک برای دسکتاپ و هشدارهای مصرف برای هر سشن.</span>
+          <span class="en">TokenLens locates OpenCode's local database automatically, reads it read-only and produces a complete usage report: totals, tools, models, agents, sessions, projects and daily/monthly timelines — together with a small desktop widget and per-session usage alerts.</span>
         </p>
         <div class="cta">
           <a class="btn primary big" href="https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens.exe">
@@ -336,7 +343,7 @@
       </div>
 
       <div class="stats">
-        <div class="stat"><b>6.7 MB</b><span class="fa">یک فایل exe بدون نیاز به نصب</span><span class="en">single portable exe</span></div>
+        <div class="stat"><b>6.7 MB</b><span class="fa">یک فایل پرتابل بدون نیاز به نصب</span><span class="en">single portable exe</span></div>
         <div class="stat"><b>0</b><span class="fa">درخواست شبکه</span><span class="en">network requests</span></div>
         <div class="stat"><b>100%</b><span class="fa">فقط‌خواندنی روی پایگاه‌داده</span><span class="en">read-only database</span></div>
         <div class="stat"><b>MIT</b><span class="fa">رایگان و متن‌باز</span><span class="en">free &amp; open source</span></div>
@@ -355,8 +362,8 @@
         <span class="en"><b>Most token tools for OpenCode are built for the agent, not for you.</b> Plugins, MCP servers and CLI trackers hand numbers back as terminal text, JSON or tool output. Reading them takes commands, config files and a tool call — and that call itself spends tokens and fills the agent's context window.</span>
       </p>
       <p class="why-lead">
-        <span class="fa"><b>TokenLens دقیقاً نقطهٔ مقابل گرافیکی همین است: یک برنامهٔ دسکتاپ کامل برای انسان.</b> یک فایل را باز می‌کنید و داشبوردی خوانا و تعاملی می‌بینید — نمودار، جدول، فیلتر، جست‌وجو و صفحهٔ جزئیات هر سشن. کنار ایجنت می‌نشیند، نه داخل آن: صفر توکن، صفر زمینه، صفر تنظیمات.</span>
-        <span class="en"><b>TokenLens is the graphical opposite: a complete desktop app made for the human.</b> Open one file and get a readable, interactive dashboard — charts, tables, filters, search and a detail view for every session. It sits beside the agent, not inside it: zero tokens, zero context, zero configuration.</span>
+        <span class="fa"><b>TokenLens نقطهٔ مقابل گرافیکی همین رویکرد است: یک برنامهٔ دسکتاپ کامل برای انسان.</b> یک فایل اجرا می‌کنید و داشبوردی خوانا و تعاملی در اختیار دارید — نمودار، جدول، فیلتر، جست‌وجو و صفحهٔ جزئیات هر سشن. TokenLens کنار ایجنت قرار می‌گیرد، نه داخل آن: صفر توکن، صفر زمینه، صفر تنظیمات.</span>
+        <span class="en"><b>TokenLens is the opposite: a complete graphical desktop app made for the human.</b> Run one file and get a readable, interactive dashboard — charts, tables, filters, search and a detail view for every session. It sits beside the agent, not inside it: zero tokens, zero context, zero configuration.</span>
       </p>
       <div class="cmp-wrap">
         <table class="cmp">
@@ -401,7 +408,7 @@
             <tr>
               <td><span class="fa">راه‌اندازی</span><span class="en">Setup</span></td>
               <td><span class="fa">فایل تنظیمات، ثبت MCP، رانتایم</span><span class="en">Config files, MCP registration, a runtime</span></td>
-              <td><span class="fa"><b>یک فایل پرتابل <code>.exe</code> — دوبار کلیک و تمام</b></span><span class="en"><b>One portable <code>.exe</code> — double-click and go</b></span></td>
+              <td><span class="fa"><b>یک فایل پرتابل <code>.exe</code> — اجرا با دوبار کلیک</b></span><span class="en"><b>One portable <code>.exe</code> — launched with a double-click</b></span></td>
             </tr>
             <tr>
               <td><span class="fa">زبان و پوسته</span><span class="en">Language &amp; theme</span></td>
@@ -428,7 +435,7 @@
       <div class="sec-head">
         <span class="sec-tag">Features</span>
         <h2><span class="fa">همهٔ جزئیات مصرف توکن، در یک برنامه</span><span class="en">Every detail of your token usage, in one app</span></h2>
-        <p><span class="fa">یک برنامهٔ دسکتاپ بومی با موتور Rust که گزارش کامل مصرف را از پایگاه‌دادهٔ محلی OpenCode می‌سازد.</span><span class="en">A native desktop app with a Rust engine that builds a complete usage report from OpenCode's local database.</span></p>
+        <p><span class="fa">یک برنامهٔ دسکتاپ بومی با موتور Rust که گزارش کامل مصرف را از پایگاه‌دادهٔ محلی OpenCode تولید می‌کند.</span><span class="en">A native desktop app with a Rust engine that builds a complete usage report from OpenCode's local database.</span></p>
       </div>
       <div class="cards">
         <div class="card">
@@ -449,12 +456,12 @@
         <div class="card new">
           <span class="ico">🔔</span>
           <h3><span class="fa">هشدار مصرف هر سشن</span><span class="en">Per-session usage alerts</span><span class="badge-new">1.1</span></h3>
-          <p><span class="fa">برای هر سشن یک آستانهٔ توکن تعیین کنید؛ وقتی مصرف از آن عبور کرد، اعلان ویندوز و پیام داخل برنامه نمایش داده می‌شود. با کاهش مصرف، هشدار دوباره مسلح می‌شود.</span><span class="en">Set a token threshold for any session; when its usage crosses the line, a Windows notification and an in-app message appear. If usage drops below the threshold, the alert re-arms.</span></p>
+          <p><span class="fa">برای هر سشن یک آستانهٔ توکن تعیین کنید؛ وقتی مصرف از آن عبور کرد، اعلان ویندوز و پیام داخل برنامه نمایش داده می‌شود. با کاهش مصرف، هشدار مجدداً فعال می‌شود.</span><span class="en">Set a token threshold for any session; when its usage crosses the line, a Windows notification and an in-app message appear. If usage drops below the threshold, the alert re-arms.</span></p>
         </div>
         <div class="card">
           <span class="ico">💬</span>
           <h3><span class="fa">سشن‌ها با جزئیات</span><span class="en">Sessions with details</span></h3>
-          <p><span class="fa">پرترین سشن‌ها، جست‌وجو در عنوان، ایجنت، پروژه و شناسه، و پنجرهٔ جزئیات هر سشن به تفکیک ابزار، مدل و روز.</span><span class="en">Top sessions, search by title, agent, project or ID, and a detail drawer for any session broken down by tool, model and day.</span></p>
+          <p><span class="fa">سشن‌های پرمصرف، جست‌وجو در عنوان، ایجنت، پروژه و شناسه، و پنجرهٔ جزئیات هر سشن به تفکیک ابزار، مدل و روز.</span><span class="en">Top sessions, search by title, agent, project or ID, and a detail drawer for any session broken down by tool, model and day.</span></p>
         </div>
         <div class="card">
           <span class="ico">🤖</span>
@@ -464,7 +471,7 @@
         <div class="card">
           <span class="ico">📅</span>
           <h3><span class="fa">روزانه و ماهانه</span><span class="en">Daily &amp; monthly</span></h3>
-          <p><span class="fa">روزهای فعال، ستون‌های ماهانه، پرترافیک‌ترین روز و ماه، اوج مصرف و میانگین هر بازه.</span><span class="en">Active days, monthly columns, busiest day and month, peak and average per period.</span></p>
+          <p><span class="fa">روزهای فعال، ستون‌های ماهانه، روز و ماه پرمصرف، اوج مصرف و میانگین هر بازه.</span><span class="en">Active days, monthly columns, busiest day and month, peak and average per period.</span></p>
         </div>
         <div class="card">
           <span class="ico">⚖️</span>
@@ -474,7 +481,7 @@
         <div class="card">
           <span class="ico">🎛</span>
           <h3><span class="fa">بازه‌های زمانی</span><span class="en">Time ranges</span></h3>
-          <p><span class="fa">همه، امروز، دیروز، ۷ روز اخیر، ۳۰ روز اخیر، ۹۰ روز اخیر و بازهٔ دلخواه، همراه با بروزرسانی خودکار با فاصلهٔ قابل تنظیم.</span><span class="en">All, today, yesterday, last 7 days, last 30 days, last 90 days and a custom range, plus auto-refresh with a configurable interval.</span></p>
+          <p><span class="fa">همه، امروز، دیروز، ۷ روز اخیر، ۳۰ روز اخیر، ۹۰ روز اخیر و بازهٔ دلخواه، همراه با به‌روزرسانی خودکار با فاصلهٔ قابل تنظیم.</span><span class="en">All, today, yesterday, last 7 days, last 30 days, last 90 days and a custom range, plus auto-refresh with a configurable interval.</span></p>
         </div>
         <div class="card">
           <span class="ico">🌐</span>
@@ -557,7 +564,7 @@
         </div>
         <div class="card">
           <span class="num">04</span>
-          <h3><span class="fa">نمایش در همان‌جا</span><span class="en">Render it in place</span></h3>
+          <h3><span class="fa">نمایش درجا</span><span class="en">Render in place</span></h3>
           <p><span class="fa">رابط کاربری از پل نازک Tauri استفاده می‌کند؛ ویجت دسکتاپ پنجرهٔ دوم همان برنامه است و اعلان‌ها با افزونهٔ رسمی Tauri نمایش داده می‌شوند. همهٔ نمودارها SVG دست‌ساز هستند.</span><span class="en">The UI runs on a thin Tauri bridge; the desktop widget is a second window of the same app and notifications use Tauri's official plugin. Every chart is hand-built SVG.</span></p>
         </div>
       </div>
@@ -605,7 +612,7 @@
         </table>
       </div>
       <p class="compat-note">
-        <span class="fa"><b>نکته:</b> در یک پایگاه‌دادهٔ ارتقایافته، سشن‌های قدیمی 1.x و سشن‌های جدید 2.x کنار هم در یک فایل دیده می‌شوند و TokenLens هر دو را در گزارش می‌آورد.</span>
+        <span class="fa"><b>نکته:</b> در یک پایگاه‌دادهٔ ارتقایافته، سشن‌های قدیمی 1.x و سشن‌های جدید 2.x در یک فایل قرار دارند و TokenLens هر دو را در گزارش لحاظ می‌کند.</span>
         <span class="en"><b>Note:</b> in an upgraded database, old 1.x sessions and new 2.x sessions live side by side in the same file, and TokenLens reports both.</span>
       </p>
     </div>
@@ -664,7 +671,7 @@ src-tauri/
 <footer>
   <div class="wrap foot">
     <div>
-      <span class="fa">ساخته‌شده با Rust و Tauri · رابط کاربری با HTML/CSS/SVG خالص · همهٔ داده‌ها روی رایانهٔ شما باقی می‌ماند.</span>
+      <span class="fa">ساخته‌شده با Rust و Tauri · رابط کاربری با HTML/CSS/SVG خالص · همهٔ داده‌ها روی رایانهٔ شما باقی می‌مانند.</span>
       <span class="en">Built with Rust and Tauri · UI in plain HTML/CSS/SVG · all data stays on your machine.</span>
       <div style="margin-top:6px;font-size:12.5px">MIT © 2026 Mohammad Sajjadi</div>
     </div>
