@@ -1,0 +1,3158 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#090a0c">
+<title>TokenLens</title>
+<script>
+(() => { try {
+  const s = localStorage;
+  if (s.getItem("tl.theme") === "light") document.documentElement.dataset.theme = "light";
+  if (s.getItem("tl.lang") === "en") { document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; }
+} catch (e) {} })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5a524'/%3E%3Crect x='7' y='17' width='4' height='8' rx='1' fill='%23101216'/%3E%3Crect x='14' y='10' width='4' height='15' rx='1' fill='%23101216'/%3E%3Crect x='21' y='14' width='4' height='11' rx='1' fill='%23101216'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Vazirmatn";src:url("/fonts/Vazirmatn-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("/fonts/Vazirmatn-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("/fonts/Vazirmatn-SemiBold.ttf") format("truetype");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("/fonts/Vazirmatn-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("/fonts/Vazirmatn-ExtraBold.ttf") format("truetype");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("/fonts/Vazirmatn-Black.ttf") format("truetype");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url("/fonts/Geist-Variable.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("/fonts/GeistMono-Variable.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+:root{
+  color-scheme:dark;
+  --bg:#090a0c; --panel:#111216; --panel2:#15171c; --border:#23262f; --border-soft:#1c1f27;
+  --border-strong:#343947; --hair:#1b1e26;
+  --text:#f2f2f0; --muted:#9aa0ac; --dim:#7f8796; --text-strong:#ffffff;
+  --ink-1:#eef0f4; --ink-2:#cbd0da; --ink-3:#aab0bc;
+  --table-head-ink:#8f96a4; --chart-label:#8b93a2; --placeholder:#5e6572;
+  --accent:#f5a524; --accent-fill:#f5a524; --accent-fill-2:#ffcd6b; --accent-ink:#ffd083;
+  --accent-soft:rgba(245,165,36,.12);
+  --accent-border:rgba(245,165,36,.55); --accent-border-soft:rgba(245,165,36,.32);
+  --accent-border-mid:rgba(245,165,36,.26); --accent-a40:rgba(245,165,36,.4);
+  --accent-a20:rgba(245,165,36,.2); --accent-a10:rgba(245,165,36,.08);
+  --accent-a075:rgba(245,165,36,.075); --accent-a045:rgba(245,165,36,.45);
+  --accent-a025:rgba(245,165,36,.25); --accent-a013:rgba(245,165,36,.13);
+  --ok:#34d399; --ok-ink:#86efac; --ok-border:rgba(52,211,153,.25); --ok-bg:rgba(52,211,153,.045);
+  --ok-border-2:rgba(52,211,153,.32); --ok-bg-2:rgba(52,211,153,.07);
+  --warn:#fb7185; --warn-ink:#fecdd3; --warn-border:rgba(251,113,133,.4); --warn-bg:rgba(251,113,133,.1);
+  --warn-border-soft:rgba(251,113,133,.3); --warn-bg-soft:rgba(251,113,133,.075);
+  --warn-border-2:rgba(251,113,133,.35); --warn-bg-3:rgba(251,113,133,.06);
+  --sidebar-bg:#0c0d10; --card-a:#121419; --card-b:#0f1115; --surface-1:#0d0f13; --surface-table:#0c0e12;
+  --control-bg:#12141a; --input-bg:#0f1116; --btn-bg:#12151b; --btn-hover:#1a1e26; --btn-hover-2:#171a21; --nav-active:#151821;
+  --track:#1a1d24; --mini-track:#1c2028; --table-head-bg:#111319; --row-line:#191c23; --row-hover:#11141a; --row-focus:#141820;
+  --chip-bg:#181b22; --chip-border:#262a35; --tag-bg:#171b23; --tag-border:#2a303c; --code-bg:#14171d; --code-border:#242833;
+  --scroll-thumb:#252933; --scroll-border:#0b0c0f; --scroll-thumb-hover:#343947;
+  --card-shadow:0 22px 56px -38px rgba(0,0,0,.95);
+  --drawer-overlay:rgba(3,4,6,.68); --drawer-shadow:30px 0 90px rgba(0,0,0,.65);
+  --track-line:inset 0 0 0 1px rgba(255,255,255,.045);
+  --bar-track-a:rgba(255,255,255,.032); --bar-track-b:rgba(255,255,255,.012);
+  --radius:14px;
+  --mono:"Geist Mono","Cascadia Mono","Cascadia Code",Consolas,"SFMono-Regular",monospace;
+  --num:"Geist","Vazirmatn","Segoe UI",Tahoma,sans-serif;
+  --sans:"Vazirmatn","Segoe UI",Tahoma,sans-serif;
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f3f4f6; --panel:#ffffff; --panel2:#f7f8fa; --border:#d9dee5; --border-soft:#e5e9ee;
+  --border-strong:#c3cad4; --hair:#e8ebef;
+  --text:#111418; --muted:#55606e; --dim:#667080; --text-strong:#0a0d12;
+  --ink-1:#161a20; --ink-2:#2a313a; --ink-3:#454e5a;
+  --table-head-ink:#5a6472; --chart-label:#5a6472; --placeholder:#8a93a0;
+  --accent:#b45309; --accent-fill:#f5a524; --accent-fill-2:#ffcd6b; --accent-ink:#8a3d00;
+  --accent-soft:rgba(245,165,36,.14);
+  --accent-border:rgba(180,83,9,.55); --accent-border-soft:rgba(180,83,9,.32);
+  --accent-border-mid:rgba(180,83,9,.28); --accent-a40:rgba(180,83,9,.45);
+  --accent-a20:rgba(245,165,36,.22); --accent-a10:rgba(180,83,9,.08);
+  --accent-a075:rgba(245,165,36,.1); --accent-a045:rgba(180,83,9,.5);
+  --accent-a025:rgba(245,165,36,.3); --accent-a013:rgba(245,165,36,.14);
+  --ok:#059669; --ok-ink:#047857; --ok-border:rgba(5,150,105,.3); --ok-bg:rgba(5,150,105,.06);
+  --ok-border-2:rgba(5,150,105,.35); --ok-bg-2:rgba(5,150,105,.08);
+  --warn:#e11d48; --warn-ink:#a1123a; --warn-border:rgba(225,29,72,.38); --warn-bg:rgba(225,29,72,.06);
+  --warn-border-soft:rgba(225,29,72,.3); --warn-bg-soft:rgba(225,29,72,.05);
+  --warn-border-2:rgba(225,29,72,.35); --warn-bg-3:rgba(225,29,72,.05);
+  --sidebar-bg:#ffffff; --card-a:#ffffff; --card-b:#ffffff; --surface-1:#f7f8fa; --surface-table:#ffffff;
+  --control-bg:#f7f8fa; --input-bg:#ffffff; --btn-bg:#ffffff; --btn-hover:#f1f3f6; --btn-hover-2:#f1f3f6; --nav-active:#eef2f7;
+  --track:#e7eaef; --mini-track:#e7eaef; --table-head-bg:#f4f6f8; --row-line:#eceef2; --row-hover:#f6f8fb; --row-focus:#eff4fb;
+  --chip-bg:#f1f3f6; --chip-border:#d9dee5; --tag-bg:#f1f3f6; --tag-border:#d9dee5; --code-bg:#f1f3f6; --code-border:#d9dee5;
+  --scroll-thumb:#c7ced8; --scroll-border:#ffffff; --scroll-thumb-hover:#aab3c0;
+  --card-shadow:0 18px 44px -34px rgba(15,23,42,.28);
+  --drawer-overlay:rgba(15,23,42,.38); --drawer-shadow:30px 0 90px rgba(15,23,42,.18);
+  --track-line:inset 0 0 0 1px rgba(15,23,42,.08);
+  --bar-track-a:rgba(15,23,42,.05); --bar-track-b:rgba(15,23,42,.02);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55;overflow:hidden}
+button,input{font-family:inherit}
+a{color:inherit}
+.ltr{direction:ltr;unicode-bidi:isolate}
+[hidden]{display:none !important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html.drawer-open .main{overflow:hidden}
+::selection{background:var(--accent-a025)}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:99px;border:2px solid var(--scroll-border)}
+::-webkit-scrollbar-thumb:hover{background:var(--scroll-thumb-hover)}
+#app{display:flex;height:100vh;width:100%;direction:inherit}
+.sidebar{width:258px;flex:none;height:100vh;overflow-y:auto;background:var(--sidebar-bg);border-left:1px solid var(--border-soft);padding:20px 16px 16px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 4px}
+.brand-mark{width:38px;height:38px;border-radius:11px;flex:none;background:linear-gradient(145deg,#ffc45c,#f59e0b 55%,#ea580c);color:#14110a;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 10px 26px -12px rgba(245,165,36,.7)}
+.brand-mark svg{width:22px;height:22px}
+.brand-name{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.03em;line-height:1.3}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.side-block{display:flex;flex-direction:column;gap:9px}
+.side-cap{font-size:11.5px;letter-spacing:.1em;color:var(--dim);font-weight:600}
+.range-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.range-grid button{appearance:none;border:1px solid var(--border-soft);background:var(--control-bg);color:var(--ink-2);border-radius:9px;padding:8px 6px;font-size:12px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.range-grid button:hover{border-color:var(--border-strong);color:var(--text-strong)}
+.range-grid button.on{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-ink);font-weight:600}
+.custom-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:3px}
+.custom-dates label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:11.5px;color:var(--muted)}
+.custom-dates input[type=date]{width:100%;min-width:0;background:var(--input-bg);border:1px solid var(--border-soft);border-radius:8px;color:var(--ink-1);padding:6px 7px;font-size:11.5px;outline:none}
+.custom-dates input[type=date]:focus{border-color:var(--accent-border)}
+.mini-btn{appearance:none;border:1px solid var(--accent-a40);background:var(--accent-soft);color:var(--accent-ink);border-radius:8px;padding:7px 10px;font-size:11.5px;font-weight:600;cursor:pointer;transition:background .15s}
+.mini-btn:hover{background:var(--accent-a20)}
+.custom-dates .mini-btn{grid-column:1/-1}
+.link-btn{grid-column:1/-1;appearance:none;border:0;background:none;color:var(--dim);font-size:11.5px;cursor:pointer;padding:2px;text-align:right}
+.link-btn:hover{color:var(--ink-2)}
+.side-hint{font-size:11px;color:var(--dim);line-height:1.75;margin:0}
+.side-nav{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--border-soft);padding-top:12px}
+.side-nav a{color:var(--ink-3);text-decoration:none;font-size:12.5px;padding:8px 10px;border-radius:8px;display:flex;align-items:center;gap:8px;transition:background .15s,color .15s}
+.side-nav a::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--border-strong);flex:none}
+.side-nav a:hover{background:var(--control-bg);color:var(--text-strong)}
+.side-nav a.active{background:var(--nav-active);color:var(--text-strong)}
+.side-nav a.active::before{background:var(--accent);box-shadow:0 0 9px rgba(245,165,36,.85)}
+.side-foot{margin-top:auto;border-top:1px solid var(--border-soft);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);cursor:pointer;user-select:none}
+.toggle input{accent-color:var(--accent)}
+.snap{font-size:11.5px;color:var(--dim);line-height:1.7}
+.main{flex:1;min-width:0;height:100vh;overflow-y:auto;position:relative;padding:0 28px 44px;background:radial-gradient(1100px 420px at 78% -12%,var(--accent-a075),transparent 62%),var(--bg)}
+#loading{position:sticky;top:0;height:2px;z-index:60;overflow:hidden;background:transparent;margin-bottom:-2px}
+#loading::after{content:"";display:block;height:2px;width:35%;background:linear-gradient(90deg,transparent,var(--accent-fill),transparent);transform:translateX(-130%);opacity:0}
+#loading.on::after{opacity:1;animation:loadslide 1s linear infinite}
+@keyframes loadslide{to{transform:translateX(390%)}}
+.content{max-width:1280px;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:26px 0 16px;flex-wrap:wrap}
+.topbar-main{min-width:0}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--accent);font-weight:600;margin-bottom:6px;direction:ltr;text-align:right;text-transform:uppercase}
+h1{margin:0;font-size:24px;font-weight:680;letter-spacing:-.01em;line-height:1.35}
+.page-sub{margin-top:5px;color:var(--muted);font-size:12.5px;line-height:1.75;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ghost-btn{appearance:none;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--card-a);color:var(--ink-2);border-radius:8px;padding:7px 12px;font-size:11.5px;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.ghost-btn:hover{border-color:var(--border-strong);color:var(--text-strong);background:var(--btn-hover-2)}
+.fade{animation:fade .28s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.section{margin-top:26px;scroll-margin-top:16px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:11px;flex-wrap:wrap}
+.section-head h2{margin:0;font-size:18px;font-weight:660;line-height:1.4}
+.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.card{min-width:0;background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--border-soft);border-radius:var(--radius);padding:18px;box-shadow:var(--card-shadow)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.card-head h3{margin:0;font-size:13.5px;font-weight:650;color:var(--ink-1)}
+.hint{font-size:11.5px;color:var(--dim)}
+.hero-card{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:0 26px;padding:22px 24px;margin-top:4px;position:relative;overflow:hidden}
+.hero-card::after{content:"";position:absolute;inset:0;background:radial-gradient(620px 220px at 92% -10%,var(--accent-a013),transparent 68%);pointer-events:none}
+.hero-main,.hero-side{position:relative;z-index:1;min-width:0}
+.hero-total{display:flex;align-items:baseline;gap:9px;margin:2px 0 3px;line-height:1.12}
+.hero-number{font-family:var(--num);font-weight:650;font-size:clamp(32px,4.2vw,50px);letter-spacing:-.025em;color:var(--text-strong);direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.hero-unit{font-size:13px;color:var(--muted);font-weight:500}
+.hero-range{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:12px;line-height:1.8}
+.range-tag{border:1px solid var(--accent-border-soft);background:var(--accent-a10);color:var(--accent-ink);border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.stack{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--track);margin:16px 0 13px;box-shadow:var(--track-line);gap:1px}
+.stack i{display:block;height:100%;min-width:0;transition:width .35s ease;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25)}
+.stack.thin{height:8px;margin:1px 0 12px}
+.stack-empty{display:block;height:100%;width:100%;background:var(--track)}
+.legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.legend-item{display:flex;align-items:flex-start;gap:8px;background:var(--surface-1);border:1px solid var(--hair);border-radius:10px;padding:9px 10px;min-width:0}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none;margin-top:4px}
+.legend-item > .dot{margin-top:6px}
+.legend-text{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.legend-label{font-size:11.5px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend-val-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0}
+.legend-val{font-family:var(--num);font-size:14.5px;font-weight:600;color:var(--ink-1);direction:ltr;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.legend-pct{font-family:var(--num);font-size:11.5px;font-weight:500;color:var(--dim);white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+.hero-side{display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--border-soft);padding-right:22px}
+.mini-stat{background:var(--surface-1);border:1px solid var(--hair);border-radius:11px;padding:6px 11px;display:flex;flex-direction:column;gap:0}
+.mini-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;line-height:1.45;color:var(--ink-2)}
+.mini-top em{font-style:normal;font-size:11px;color:var(--dim);white-space:nowrap}
+.mini-stat b{font-family:var(--num);font-size:18px;line-height:1.3;color:var(--text-strong);font-weight:650;direction:ltr;text-align:right;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.mini-stat small{font-size:11.5px;line-height:1.35;color:var(--dim);font-family:var(--num);font-weight:500;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.hero-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;grid-column:1/-1;margin-top:15px;padding-top:11px;border-top:1px solid var(--border-soft);font-size:11.5px;color:var(--dim);line-height:1.7}
+.hero-foot b{color:var(--ink-3);font-weight:600}
+.category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.cat-card{background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--border-soft);border-radius:12px;padding:11px 12px;position:relative;overflow:hidden;min-width:0}
+.cat-card::before{content:"";position:absolute;right:0;top:0;bottom:0;width:2px;background:var(--kc);opacity:.85}
+.cat-top{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-top .dot{background:var(--kc);margin-top:0}
+.cat-val{font-family:var(--num);font-size:20px;font-weight:650;margin-top:6px;color:var(--text-strong);direction:ltr;text-align:right;white-space:nowrap;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.cat-sub{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.7}
+.cat-note{font-size:11px;color:var(--dim);margin-top:5px;line-height:1.6}
+.purpose-stack{margin-bottom:12px}
+.table-scroll{overflow-x:auto;border:1px solid var(--border-soft);border-radius:10px;background:var(--surface-table)}
+.scroll-y{overflow-y:auto}
+.purpose-scroll{max-height:452px}
+.data-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+.data-table thead th{position:sticky;top:0;z-index:2;background:var(--table-head-bg);color:var(--table-head-ink);font-weight:600;font-size:11px;text-align:right;padding:10px;border-bottom:1px solid var(--border-soft);white-space:nowrap}
+.data-table tbody td{padding:9px 10px;border-bottom:1px solid var(--row-line);vertical-align:middle;text-align:right;color:var(--ink-2)}
+.data-table tbody tr:last-child td{border-bottom:0}
+.data-table tbody tr:hover td{background:var(--row-hover)}
+.num{font-family:var(--num);font-weight:500;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate;text-align:right}
+.strong{color:var(--text-strong)!important;font-weight:600}
+.muted{color:var(--muted)!important}
+.share-cell{padding-right:6px}
+.share-wrap{display:flex;align-items:center;gap:7px;min-width:102px}
+.mini-bar{flex:1;height:6px;background:var(--mini-track);border-radius:99px;overflow:hidden;min-width:44px}
+.mini-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-fill),var(--accent-fill-2));min-width:2px}
+.pct-text{font-family:var(--num);font-weight:500;font-size:11px;color:var(--muted);min-width:45px;flex:none;white-space:nowrap;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.p-cell{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.p-cell .dot{margin-top:0}
+.p-name{font-weight:600;color:var(--ink-1);font-family:var(--mono);font-size:11.5px;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--ink-3);background:var(--tag-bg);border:1px solid var(--tag-border);border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate;flex:none}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--chip-bg);border:1px solid var(--chip-border);border-radius:99px;padding:3px 9px;font-size:11.5px;color:var(--ink-2);white-space:nowrap;font-family:var(--mono);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip.strong-chip{color:var(--accent-ink);border-color:var(--accent-border-mid);background:var(--accent-a075)}
+.chips-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:11px;font-size:11.5px;color:var(--muted)}
+.sessions-scroll{max-height:540px;overflow-y:auto}
+.sessions-table{min-width:900px}
+.sessions-table th:last-child,.sessions-table td:last-child{width:54px}
+tr.clickable{cursor:pointer;outline:none}
+tr.clickable:hover .arrow-cell{color:var(--accent-ink)}
+tr.clickable:focus-visible td{background:var(--row-focus);box-shadow:inset 0 0 0 1px var(--accent-a045)}
+.sess-title{font-weight:600;color:var(--ink-1);max-width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sess-id{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:2px;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
+.proj-cell{color:var(--muted);font-size:12px;max-width:155px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arrow-cell{color:var(--dim);font-size:11px;white-space:nowrap}
+.model-name{font-family:var(--mono);font-size:11.5px;color:var(--ink-1);direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
+.model-table{min-width:540px}
+.min-w-0{min-width:0}
+.section-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search-input{background:var(--input-bg);border:1px solid var(--border);border-radius:9px;color:var(--ink-1);padding:9px 12px;font-size:12.5px;width:min(310px,72vw);outline:none;transition:border-color .15s,box-shadow .15s}
+.search-input:focus{border-color:var(--accent-border);box-shadow:0 0 0 3px var(--accent-a10)}
+.search-input::placeholder{color:var(--placeholder)}
+.count{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-asym{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px}
+.bar-chart{display:flex;align-items:flex-end;gap:4px;min-height:196px;padding:5px 2px 0;overflow-x:auto}
+.bar-col{flex:1 1 0;min-width:32px;max-width:110px;display:flex;flex-direction:column;align-items:center;gap:4px;height:184px;justify-content:flex-end}
+.bar-val{font-family:var(--num);font-weight:500;font-size:11.5px;color:var(--ink-3);direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar-track{width:100%;max-width:46px;height:148px;display:flex;align-items:flex-end;background:linear-gradient(180deg,var(--bar-track-a),var(--bar-track-b));border-radius:5px;padding:2px;box-sizing:border-box}
+.bar-fill{width:100%;border-radius:4px;background:var(--bar-color,var(--accent-fill));min-height:2px;transition:height .3s ease}
+.bar-col:hover .bar-fill{filter:brightness(1.22)}
+.bar-label{font-family:var(--mono);font-size:11px;color:var(--chart-label);direction:ltr;white-space:nowrap}
+.empty{padding:28px 14px;text-align:center;color:var(--muted);font-size:12.5px}
+.quality-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.q-item{background:var(--surface-1);border:1px solid var(--hair);border-radius:10px;padding:10px 12px;min-width:0}
+.q-label{font-size:11.5px;color:var(--dim);margin-bottom:3px}
+.q-val{font-family:var(--num);font-size:15.5px;color:var(--text-strong);font-weight:650;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.q-val.persian{direction:rtl;font-family:var(--sans);font-size:14px;text-align:right}
+.q-note{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.65}
+.q-item.ok{border-color:var(--ok-border);background:var(--ok-bg)}
+.q-item.ok .q-val{color:var(--ok-ink)}
+.q-item.warn{border-color:var(--warn-border-2);background:var(--warn-bg-3)}
+.q-item.warn .q-val{color:var(--warn-ink)}
+.quality-note{font-size:12px;color:var(--muted);margin:13px 0 0;line-height:1.9}
+.inline-code{font-family:var(--mono);font-size:11px;color:var(--ink-2);background:var(--code-bg);border:1px solid var(--code-border);border-radius:5px;padding:1px 5px;direction:ltr;unicode-bidi:embed}
+.warn-box{margin-top:10px;background:var(--warn-bg-soft);border:1px solid var(--warn-border-soft);border-radius:9px;padding:9px 12px;color:var(--warn-ink);font-size:11.5px;line-height:1.8}
+.error-box{margin-top:12px;background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-ink);border-radius:10px;padding:10px 13px;font-size:12.5px}
+.drawer-overlay{position:fixed;inset:0;background:var(--drawer-overlay);backdrop-filter:blur(3px);z-index:90;opacity:0;transition:opacity .18s ease}
+.drawer-overlay.show{opacity:1}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(610px,95vw);background:var(--surface-table);border-right:1px solid var(--border);z-index:100;transform:translateX(-102%);transition:transform .2s ease;display:flex;flex-direction:column;box-shadow:var(--drawer-shadow)}
+.drawer.show{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:20px 20px 14px;border-bottom:1px solid var(--border-soft);flex:none}
+.drawer-head-main{min-width:0;flex:1}
+.drawer-head h2{margin:0;font-size:17px;font-weight:650;line-height:1.5;overflow-wrap:anywhere}
+.drawer-sub{margin-top:5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);line-height:1.7}
+.drawer-sub .sess-id{max-width:230px;text-align:right;margin:0}
+.icon-btn{appearance:none;border:1px solid var(--border);background:var(--btn-bg);color:var(--ink-2);width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:17px;line-height:1;display:grid;place-items:center;flex:none;transition:background .15s,border-color .15s,color .15s}
+.icon-btn:hover{background:var(--btn-hover);border-color:var(--border-strong);color:var(--text-strong)}
+.drawer-body{padding:16px 20px 32px;overflow-y:auto;flex:1}
+  .drawer .data-table{min-width:0;font-size:11.5px}
+  .drawer .data-table thead th, .drawer .data-table tbody td{padding:8px 4px}
+  .drawer .data-table th:first-child, .drawer .data-table td:first-child{display:none}
+  .drawer .p-name{max-width:150px}
+  .drawer .share-wrap{min-width:86px;gap:5px}
+  .drawer .pct-text{min-width:40px}
+.drawer-loading{padding:44px 0;text-align:center;color:var(--muted);font-size:12.5px}
+.drawer-error{margin-top:12px;background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-ink);border-radius:10px;padding:10px 13px;font-size:12.5px}
+.drawer-rangebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.drawer-rangebar .mini-btn{padding:4px 9px;font-size:11.5px}
+.drawer-summary{margin-bottom:17px}
+.drawer-total{display:flex;align-items:baseline;gap:8px;line-height:1.15}
+.drawer-total > span{font-family:var(--num);font-size:34px;font-weight:650;color:var(--text-strong);letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.drawer-total small{font-size:13px;color:var(--muted)}
+.drawer-subline{font-size:11.5px;color:var(--dim);margin-top:4px;line-height:1.8}
+.drawer-summary .stack{margin:13px 0 11px}
+.drawer-summary .legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+.drawer-summary .legend .legend-item:last-child:nth-child(odd){grid-column:1/-1}
+.drawer-block{margin-top:17px}
+.drawer-block h3{font-size:13px;margin:0 0 8px;color:var(--ink-1);font-weight:650}
+.drawer-block .purpose-scroll{max-height:none}
+.drawer-block .data-table{min-width:0}
+.drawer-block .bar-chart{min-height:126px;gap:5px}
+.drawer-block .bar-col{height:118px;min-width:30px}
+.drawer-block .bar-track{height:86px}
+.drawer-block .bar-label{font-size:11px}
+.drawer-block .bar-val{font-size:11.5px}
+.drawer-block .model-name{max-width:230px}
+@media (max-width:1180px){
+  .hero-card{grid-template-columns:minmax(0,1fr);gap:16px}
+  .hero-side{border-right:0;border-top:1px solid var(--border-soft);padding:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .hero-foot{grid-column:1/-1;margin-top:13px}
+  .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-asym{grid-template-columns:minmax(0,1fr)}
+  .quality-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1040px){
+  .hero-main .legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-main .legend .legend-item:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (max-width:960px){
+  body{overflow:auto;overflow-x:hidden}
+  html.drawer-open body{overflow:hidden}
+  #app{flex-direction:column;height:auto}
+  .sidebar{width:100%;height:auto;border-left:0;border-bottom:1px solid var(--border-soft);padding:14px 16px;gap:12px}
+  .side-nav{flex-direction:row;flex-wrap:wrap;border-top:0;padding-top:0}
+  .side-nav a{padding:6px 9px;font-size:12px}
+  .side-foot{margin-top:0;border-top:1px solid var(--border-soft);flex-direction:row;align-items:center;flex-wrap:wrap}
+  .snap{flex:1;min-width:180px}
+  .main{height:auto;overflow:visible;padding:0 16px 36px}
+  #loading{position:fixed}
+  .grid-2{grid-template-columns:minmax(0,1fr)}
+  .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  h1{font-size:20px}
+  .hero-number{font-size:32px}
+  .hero-card{padding:17px 15px}
+  .hero-side{grid-template-columns:1fr}
+  .category-grid{grid-template-columns:1fr}
+  .quality-grid{grid-template-columns:1fr}
+  .drawer{width:100vw}
+  .drawer .purpose-table th:nth-child(4), .drawer .purpose-table td:nth-child(4),
+  .drawer .purpose-table th:nth-child(6), .drawer .purpose-table td:nth-child(6),
+  .drawer .purpose-table th:nth-child(7), .drawer .purpose-table td:nth-child(7),
+  .drawer .model-table th:nth-child(5), .drawer .model-table td:nth-child(5){display:none}
+  .drawer .p-name{max-width:104px}
+  .drawer .model-name{max-width:118px}
+}
+@media (max-width:380px){
+  .drawer .p-name{max-width:72px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+  .qty{display:inline-flex;align-items:baseline;gap:.1em;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:var(--num);font-variant-numeric:tabular-nums lining-nums}
+.qty-unit{font-size:max(.72em,11px);font-weight:700;color:var(--accent-ink);line-height:1;letter-spacing:0}
+  .hero-number .qty-unit{font-size:.54em}
+  .drawer-total .qty-unit{font-size:.5em}
+
+html[dir="ltr"] .eyebrow,
+html[dir="ltr"] .legend-val,
+html[dir="ltr"] .mini-stat b,
+html[dir="ltr"] .mini-stat small,
+html[dir="ltr"] .cat-val,
+html[dir="ltr"] .data-table thead th,
+html[dir="ltr"] .data-table tbody td,
+html[dir="ltr"] .num,
+html[dir="ltr"] .sess-id,
+html[dir="ltr"] .model-name,
+html[dir="ltr"] .q-val,
+html[dir="ltr"] .drawer-sub .sess-id{text-align:left}
+html[dir="ltr"] .q-val.persian{direction:ltr;text-align:left}
+html[dir="ltr"] .link-btn{text-align:left}
+html[dir="ltr"] .hero-side{border-right:0;border-left:1px solid var(--border-soft);padding-right:0;padding-left:22px}
+html[dir="ltr"] .cat-card::before{right:auto;left:0}
+html[dir="ltr"] .share-cell{padding-right:0;padding-left:6px}
+html[dir="ltr"] .sidebar{border-left:0;border-right:1px solid var(--border-soft)}
+html[dir="ltr"] .drawer{left:auto;right:0;border-right:0;border-left:1px solid var(--border);transform:translateX(102%)}
+html[dir="ltr"] .drawer.show{transform:translateX(0)}
+html[dir="ltr"]{--drawer-shadow:-30px 0 90px rgba(0,0,0,.65)}
+html[dir="ltr"][data-theme="light"]{--drawer-shadow:-30px 0 90px rgba(15,23,42,.18)}
+@media (max-width:1180px){
+  html[dir="ltr"] .hero-side{border-left:0;padding-left:0}
+}
+@media (max-width:960px){
+  html[dir="ltr"] .sidebar{border-right:0}
+}
+/* ===== bespoke charts (offline inline SVG) ===== */
+:root{
+  --chart-grid:rgba(255,255,255,.07);
+  --chart-axis:rgba(255,255,255,.16);
+  --chart-track:rgba(255,255,255,.06);
+  --chart-line:#f8fafc;
+  --chart-node-bg:#121419;
+  --chart-hover:rgba(255,255,255,.045);
+}
+[data-theme="light"]{
+  --chart-grid:rgba(15,23,42,.08);
+  --chart-axis:rgba(15,23,42,.18);
+  --chart-track:rgba(15,23,42,.07);
+  --chart-line:#0f172a;
+  --chart-node-bg:#ffffff;
+  --chart-hover:rgba(15,23,42,.045);
+}
+.chart-card{min-width:0}
+.mt14{margin-top:14px}
+.mb14{margin-bottom:14px}
+.chart-switch{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:99px;background:var(--surface-1);border:1px solid var(--border-soft);flex:none;max-width:100%}
+.chart-switch button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:11px;font-weight:600;line-height:1.6;padding:3px 10px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease}
+.chart-switch button:hover{color:var(--text-strong)}
+.chart-switch button[aria-pressed="true"]{background:var(--accent-a10);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent-border-soft)}
+.chart-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.chart-tools{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;min-width:0}
+.chart-zone{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border-soft);min-width:0}
+.chart-zone:empty{display:none}
+.chart-body{min-width:0;width:100%}
+.chart-svg{display:block;width:100%;height:auto;overflow:visible}
+.c-grid{stroke:var(--chart-grid);stroke-width:1;shape-rendering:crispEdges}
+.c-axis{stroke:var(--chart-axis);stroke-width:1;shape-rendering:crispEdges}
+.c-txt{fill:var(--chart-label);font-family:var(--num);font-size:11px;font-variant-numeric:tabular-nums;direction:ltr}
+.c-txt.mid{text-anchor:middle}
+.c-txt.end{text-anchor:end}
+.c-txt.start{text-anchor:start}
+.c-val{fill:var(--ink-2);font-family:var(--num);font-size:10.5px;font-weight:650;font-variant-numeric:tabular-nums;direction:ltr}
+.c-bar{transition:filter .15s ease}
+.c-bar:hover{filter:brightness(1.16)}
+.c-guide{stroke:var(--chart-axis);stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .12s ease}
+.c-node{fill:var(--chart-node-bg);stroke-width:2;transition:r .12s ease}
+.c-pt:hover .c-guide{opacity:1}
+.c-pt:hover .c-node{r:5.2}
+.c-line{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.c-line-legend{fill:var(--chart-label);font-family:var(--num);font-size:10.5px}
+.donut-layout{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:16px;align-items:center;min-width:0}
+.donut-wrap{position:relative;width:100%;max-width:200px;aspect-ratio:1/1;margin-inline:auto}
+.donut-wrap svg{display:block;width:100%;height:100%;overflow:visible}
+.donut-seg{transition:stroke-width .16s ease,filter .16s ease;cursor:default}
+.donut-seg:hover{stroke-width:30;filter:brightness(1.12)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;pointer-events:none;text-align:center;padding:0 27%}
+.donut-center b{font-family:var(--num);font-weight:660;font-size:clamp(16px,1.7vw,21px);line-height:1.15;color:var(--text-strong);direction:ltr;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.donut-center span{font-size:10.5px;line-height:1.5;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.donut-legend{display:flex;flex-direction:column;gap:1px;min-width:0}
+.dl-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;font-size:12px;min-width:0}
+.dl-row:hover{background:var(--chart-hover)}
+.dl-row .dot{width:8px;height:8px;margin-top:0}
+.dl-name{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dl-val{font-family:var(--num);font-weight:600;color:var(--ink-1);direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
+.dl-pct{font-family:var(--num);font-size:11px;color:var(--dim);direction:ltr;min-width:42px;text-align:end;font-variant-numeric:tabular-nums}
+.hbar-list{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hbar-row{display:grid;grid-template-columns:18px minmax(70px,150px) minmax(0,1fr) auto;align-items:center;gap:10px;padding:5px 6px;border-radius:8px;min-width:0}
+.hbar-row:hover{background:var(--chart-hover)}
+.hbar-rank{font-family:var(--num);font-size:10.5px;color:var(--dim);text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+.hbar-name{font-size:12px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hbar-track{height:14px;border-radius:7px;background:linear-gradient(180deg,var(--bar-track-a),var(--bar-track-b));box-shadow:var(--track-line);overflow:hidden;min-width:0}
+.hbar-fill{display:block;height:100%;border-radius:7px;transition:width .4s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.hbar-row:hover .hbar-fill{filter:brightness(1.14)}
+.hbar-num{display:inline-flex;align-items:baseline;gap:7px;direction:ltr;white-space:nowrap;font-family:var(--num);font-variant-numeric:tabular-nums}
+.hbar-val{font-size:12px;font-weight:600;color:var(--ink-1)}
+.hbar-pct{font-size:11px;color:var(--dim);min-width:42px;text-align:end}
+.cmp-list{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cmp-row{display:grid;grid-template-columns:minmax(88px,186px) minmax(0,1fr) auto;grid-template-areas:"name bar total";align-items:center;gap:10px 12px;min-width:0}
+.cmp-name{grid-area:name;font-size:12px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.cmp-bar{grid-area:bar;display:flex;height:14px;border-radius:7px;overflow:hidden;gap:1.5px;background:var(--chart-track);min-width:0}
+.cmp-bar i{display:block;height:100%;min-width:0;transition:width .4s ease}
+.cmp-bar i:hover{filter:brightness(1.18)}
+.cmp-total{grid-area:total;font-family:var(--num);font-size:12px;font-weight:600;color:var(--ink-1);direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cmp-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-soft);font-size:11px;color:var(--muted);line-height:1.7}
+.cmp-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cmp-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.chart-stats{display:flex;flex-wrap:wrap;gap:5px 18px;margin-top:11px;padding-top:10px;border-top:1px solid var(--border-soft);font-size:11px;color:var(--dim);line-height:1.8}
+.chart-stats b{font-family:var(--num);font-weight:600;color:var(--ink-2);direction:ltr;font-variant-numeric:tabular-nums;margin-inline-start:3px}
+.chart-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:9px;font-size:11px;color:var(--muted);line-height:1.8}
+.chart-key b{color:var(--ink-2);font-weight:650}
+.tm-wrap{width:100%}
+.tm-svg{display:block;width:100%;height:auto}
+.tm-cell{transition:filter .15s ease;cursor:default}
+.tm-cell:hover{filter:brightness(1.12)}
+.tm-name{font-family:var(--num);font-weight:650;pointer-events:none}
+.tm-pct{font-family:var(--num);font-weight:500;pointer-events:none;opacity:.85}
+
+/* hero donut in the side column */
+.hero-side{display:flex;flex-direction:column;gap:8px;border-right:1px solid var(--border-soft);padding-right:22px}
+html[dir="ltr"] .hero-side{border-right:0;border-left:1px solid var(--border-soft);padding-right:0;padding-left:22px}
+.hero-donut{display:flex;justify-content:center;min-width:0}
+.hero-donut .donut-wrap{width:100%;max-width:172px}
+.hero-minis{display:flex;flex-direction:column;gap:6px;min-width:0}
+.drawer-summary .donut-layout{margin:14px 0 4px}
+.drawer-summary .donut-layout .donut-wrap{max-width:168px}
+.drawer-viz{min-width:0}
+
+@media (max-width:1180px){
+  .hero-side{display:grid;grid-template-columns:146px minmax(0,1fr);align-items:center;gap:14px;border-right:0;border-left:0;border-top:1px solid var(--border-soft);padding:14px 0 0}
+  html[dir="ltr"] .hero-side{border-left:0;border-top:1px solid var(--border-soft);padding:14px 0 0}
+  .hero-donut .donut-wrap{max-width:140px}
+  .hero-minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+}
+@media (max-width:760px){
+  .donut-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+  .donut-layout .donut-wrap{max-width:178px}
+  .donut-layout .donut-legend{width:100%}
+}
+@media (max-width:560px){
+  .hero-side{grid-template-columns:minmax(0,1fr);gap:10px}
+  .hero-donut .donut-wrap{max-width:156px}
+  .hero-minis{grid-template-columns:minmax(0,1fr)}
+  .hbar-row{grid-template-columns:16px minmax(0,1fr) auto;grid-template-areas:"rank name num" ". track track";row-gap:4px}
+  .hbar-rank{grid-area:rank}
+  .hbar-name{grid-area:name}
+  .hbar-num{grid-area:num}
+  .hbar-track{grid-area:track}
+  .cmp-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name total" "bar bar";row-gap:5px}
+  .chart-stats{gap:3px 12px}
+  .chart-tools{max-width:100%}
+}
+
+/* ===== refresh indicator + interval scheduler ===== */
+.sync-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--card-a);color:var(--ink-2);border-radius:99px;padding:6px 12px;font-size:11.5px;font-weight:600;line-height:1.55;white-space:nowrap;transition:border-color .18s,background .18s,color .18s}
+.sync-pill .sync-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;animation:syncPulse 1.8s ease-out infinite}
+.sync-pill .sync-label{font-variant-numeric:tabular-nums}
+.sync-pill.loading{border-color:var(--accent-border);background:var(--accent-soft);color:var(--accent-ink)}
+.sync-pill.loading .sync-dot{width:12px;height:12px;background:transparent;border:2px solid var(--accent-a40);border-top-color:var(--accent);animation:syncSpin .75s linear infinite}
+.sync-pill.flash{border-color:var(--accent-border);background:var(--accent-a10);color:var(--accent-ink)}
+.sync-pill.flash .sync-dot{background:var(--ok);animation:none}
+.sync-pill.off{color:var(--dim)}
+.sync-pill.off .sync-dot{background:var(--dim);animation:none}
+@keyframes syncPulse{0%{box-shadow:0 0 0 0 var(--accent-a40)}70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes syncSpin{to{transform:rotate(360deg)}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.refresh-btn{appearance:none;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;border:1px solid var(--border);background:var(--btn-bg);color:var(--ink-2);border-radius:9px;padding:8px 10px;font-size:11.5px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.refresh-btn:hover{border-color:var(--accent-border);color:var(--text-strong);background:var(--btn-hover)}
+.refresh-btn.loading{border-color:var(--accent-border);color:var(--accent-ink)}
+.refresh-ico{display:inline-block;font-size:13px;line-height:1}
+.refresh-btn.loading .refresh-ico{animation:syncSpin .8s linear infinite}
+.refresh-box{display:flex;flex-direction:column;gap:7px;min-width:0}
+.refresh-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.refresh-every{font-family:var(--num);font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.interval-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.interval-chips button{appearance:none;border:1px solid var(--border-soft);background:var(--control-bg);color:var(--ink-3);border-radius:7px;padding:5px 4px;font-size:11px;font-weight:600;line-height:1.5;cursor:pointer;transition:border-color .15s,background .15s,color .15s;font-variant-numeric:tabular-nums;white-space:nowrap}
+.interval-chips button:hover{border-color:var(--border-strong);color:var(--text-strong)}
+.interval-chips button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-ink)}
+.refresh-box.off .interval-chips button{opacity:.62}
+.custom-interval{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dim);min-width:0}
+.custom-interval label{white-space:nowrap}
+.custom-interval input{flex:1;min-width:0;width:100%;background:var(--input-bg);border:1px solid var(--border-soft);border-radius:7px;color:var(--ink-1);padding:5px 8px;font-family:var(--num);font-size:11.5px;outline:none;font-variant-numeric:tabular-nums}
+.custom-interval input:focus{border-color:var(--accent-border)}
+.custom-interval input.custom-on{border-color:var(--accent-border);background:var(--accent-a10);color:var(--accent-ink)}
+.custom-interval button{appearance:none;border:1px solid var(--border);background:var(--btn-bg);color:var(--ink-2);border-radius:7px;padding:5px 9px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
+.custom-interval button:hover{border-color:var(--accent-border);color:var(--accent-ink)}
+
+/* ===== lollipop chart ===== */
+.lol-list{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lol-row{display:grid;grid-template-columns:18px minmax(70px,150px) minmax(0,1fr) auto;align-items:center;gap:10px;padding:5px 6px;border-radius:8px;min-width:0;transition:background .14s ease}
+.lol-row:hover{background:var(--chart-hover)}
+.lol-rank{font-family:var(--num);font-size:10.5px;color:var(--dim);text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+.lol-name{font-size:12px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lol-axis{position:relative;height:22px;min-width:0;background-image:linear-gradient(to right,var(--chart-grid) 1px,transparent 1px);background-size:25% 100%;background-position:0 0}
+html[dir="rtl"] .lol-axis{background-position:right 0}
+.lol-axis::after{content:"";position:absolute;inset-inline-start:0;inset-inline-end:0;top:50%;height:1px;background:var(--chart-grid);opacity:.55}
+.lol-stem{position:absolute;inset-inline-start:0;top:50%;height:3px;margin-top:-1.5px;border-radius:99px;transition:width .45s ease,filter .15s ease}
+.lol-dot{position:absolute;inset-inline-end:-6.5px;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;border:2px solid var(--chart-node-bg);background:inherit;box-sizing:border-box;transition:transform .14s ease}
+.lol-row:hover .lol-dot{transform:scale(1.3)}
+.lol-row:hover .lol-stem{filter:brightness(1.16)}
+.lol-num{display:inline-flex;align-items:baseline;gap:7px;direction:ltr;white-space:nowrap;font-family:var(--num);font-variant-numeric:tabular-nums}
+.lol-val{font-size:12px;font-weight:600;color:var(--ink-1)}
+.lol-pct{font-size:11px;color:var(--dim);min-width:42px;text-align:end}
+@media (max-width:960px){
+  .side-foot .refresh-box{flex:1 1 250px;max-width:330px}
+  .side-foot .refresh-btn{width:auto}
+  html.about-open body{overflow:hidden}
+}
+@media (max-width:560px){
+  .lol-row{grid-template-columns:16px minmax(0,1fr) auto;grid-template-areas:"rank name num" ". axis axis";row-gap:2px}
+  .lol-rank{grid-area:rank}
+  .lol-name{grid-area:name}
+  .lol-axis{grid-area:axis}
+  .lol-num{grid-area:num}
+  .side-foot .refresh-box{max-width:none;flex-basis:100%}
+  .sync-pill{font-size:11px;padding:5px 10px}
+}
+
+/* ===== about window ===== */
+.modal-overlay{position:fixed;inset:0;background:var(--drawer-overlay);backdrop-filter:blur(4px);z-index:120;opacity:0;transition:opacity .18s ease}
+.modal-overlay.show{opacity:1}
+.about-modal{position:fixed;z-index:121;top:50%;left:50%;transform:translate(-50%,calc(-50% + 16px)) scale(.985);opacity:0;transition:opacity .18s ease,transform .24s cubic-bezier(.2,.7,.2,1);width:min(610px,calc(100vw - 28px));max-height:min(88vh,760px);overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--border);border-radius:20px;box-shadow:var(--drawer-shadow);padding:0}
+.about-modal.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+html.about-open .main{overflow:hidden}
+.about-modal::before{content:"";position:absolute;inset:0 0 auto 0;height:170px;background:radial-gradient(120% 100% at 85% 0%,var(--accent-a10),transparent 62%);pointer-events:none}
+html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15% 0%,var(--accent-a10),transparent 62%)}
+.about-hero{position:relative;padding:22px 24px 16px;border-bottom:1px solid var(--border-soft)}
+.about-brandrow{display:flex;align-items:center;gap:13px}
+.about-mark{width:44px;height:44px;border-radius:13px;flex:none;background:linear-gradient(145deg,#ffc45c,#f59e0b 55%,#ea580c);color:#14110a;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 12px 26px -14px rgba(245,165,36,.75)}
+.about-mark svg{width:24px;height:24px}
+.about-titlebox{min-width:0;flex:1}
+.about-kicker{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+.about-kicker .about-appname{color:var(--accent);font-weight:650;letter-spacing:.12em}
+.about-dot{opacity:.5}
+.about-titlebox h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--text-strong)}
+.about-lead{margin:14px 0 0;font-size:13.5px;line-height:2.05;color:var(--ink-2);max-width:56ch}
+.about-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.about-fact{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--ink-3);background:var(--surface-1);border:1px solid var(--border-soft);border-radius:99px;padding:4px 10px;line-height:1.7}
+.about-led{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:none}
+.about-body{position:relative;padding:16px 24px 4px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.about-tile{background:var(--surface-1);border:1px solid var(--border-soft);border-radius:14px;padding:13px 14px 14px;min-width:0}
+.about-num{display:block;font-family:var(--num);font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--accent);margin-bottom:6px;direction:ltr;text-align:start}
+.about-tile h3{margin:0 0 5px;font-size:13px;font-weight:680;color:var(--text-strong)}
+.about-tile p{margin:0;font-size:12px;line-height:1.95;color:var(--muted)}
+.about-stack{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:12px;padding:10px 11px;background:var(--surface-1);border:1px solid var(--border-soft);border-radius:12px}
+.about-stack-cap{font-size:10px;color:var(--dim);margin-inline-end:2px}
+.about-chip{font-family:var(--mono);font-size:10px;direction:ltr;unicode-bidi:isolate;border:1px solid var(--border-soft);background:var(--chip-bg);color:var(--ink-3);border-radius:99px;padding:2px 8px;line-height:1.7}
+.about-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px 20px}
+.about-sign{display:flex;align-items:center;gap:10px;min-width:0}
+.about-avatar{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--accent-border);line-height:1}
+.about-sign-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.about-name{font-size:15px;font-weight:700;color:var(--text-strong);line-height:1.5}
+.about-role{font-size:11px;color:var(--dim);line-height:1.6}
+.about-ver{font-family:var(--num);font-size:10.5px;color:var(--dim);direction:ltr;font-variant-numeric:tabular-nums;border:1px solid var(--border-soft);border-radius:99px;padding:3px 9px;flex:none}
+.about-ico{display:inline-grid;place-items:center;width:15px;height:15px;border:1.5px solid currentColor;border-radius:50%;font-family:var(--num);font-size:10px;font-weight:700;line-height:1;flex:none}
+@media (max-width:560px){
+  .about-hero{padding:18px 16px 14px}
+  .about-body{padding:14px 16px 2px}
+  .about-foot{padding:14px 16px 18px}
+  .about-grid{grid-template-columns:1fr}
+  .about-titlebox h2{font-size:19px}
+  .about-mark{width:40px;height:40px;border-radius:12px}
+  .about-mark svg{width:22px;height:22px}
+  .about-lead{font-size:12.5px}
+}
+
+.custom-interval input[aria-invalid="true"]{border-color:var(--warn-ink);background:var(--warn-bg-soft);color:var(--warn-ink)}
+
+</style>
+</head>
+<body>
+<script>
+/* TokenLens desktop bridge: routes /api/report and /api/ping to the Rust backend
+   via Tauri invoke, so the original page code runs unchanged inside the app. */
+(() => {
+  "use strict";
+  const realFetch = typeof window.fetch === "function" ? window.fetch.bind(window) : null;
+  function jsonResponse(payload, status) {
+    const body = JSON.stringify(payload == null ? {} : payload);
+    return {
+      ok: status >= 200 && status < 300,
+      status,
+      statusText: status === 200 ? "OK" : "Error",
+      url: "",
+      headers: { get: (name) => (String(name || "").toLowerCase() === "content-type" ? "application/json; charset=utf-8" : null) },
+      json: () => Promise.resolve(JSON.parse(body)),
+      text: () => Promise.resolve(body),
+      clone: () => jsonResponse(JSON.parse(body), status),
+    };
+  }
+  window.fetch = function (input, init) {
+    let url = "";
+    try { url = typeof input === "string" ? input : (input && input.url) || String(input); } catch (e) { url = ""; }
+    const core = window.__TAURI__ && window.__TAURI__.core;
+    if (url.indexOf("/api/report") === 0) {
+      if (!core || typeof core.invoke !== "function") return Promise.resolve(jsonResponse({ error: "Tauri backend is not available" }, 500));
+      const qi = url.indexOf("?");
+      const query = qi >= 0 ? url.slice(qi + 1) : "";
+      return core.invoke("report", { query }).then(
+        (data) => jsonResponse(data, 200),
+        (err) => {
+          let obj = err;
+          if (typeof obj === "string") { try { obj = JSON.parse(obj); } catch (e) { obj = null; } }
+          if (obj && typeof obj === "object" && typeof obj.error === "string") {
+            return jsonResponse({ error: obj.error }, typeof obj.status === "number" ? obj.status : 500);
+          }
+          return jsonResponse({ error: String(err && err.message ? err.message : err) }, 500);
+        }
+      );
+    }
+    if (url.indexOf("/api/ping") === 0) {
+      if (!core || typeof core.invoke !== "function") return Promise.resolve(jsonResponse({ ok: false }, 503));
+      return core.invoke("ping").then(
+        (data) => jsonResponse(data, 200),
+        () => jsonResponse({ ok: false }, 503)
+      );
+    }
+    if (realFetch) return realFetch(input, init);
+    return Promise.reject(new Error("offline"));
+  };
+})();
+</script>
+<div id="app">
+  <aside class="sidebar" aria-label="کنترل‌ها" data-i18n-aria="sidebar.label">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="12" width="3.6" height="8" rx="1"/><rect x="10.2" y="7" width="3.6" height="13" rx="1"/><rect x="16.4" y="10" width="3.6" height="10" rx="1"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">TOKENLENS</div>
+        <div class="brand-sub" data-i18n="brand.sub">متر مصرف توکن OpenCode · آفلاین</div>
+      </div>
+    </div>
+
+    <div class="side-block">
+      <div class="side-cap" data-i18n="side.range">بازهٔ نمایش</div>
+      <div class="range-grid" id="rangeGrid" role="group" aria-label="بازهٔ زمانی" data-i18n-aria="range.group">
+        <button type="button" data-range="all" class="on" data-i18n="range.all">همه</button>
+        <button type="button" data-range="today" data-i18n="range.today">امروز</button>
+        <button type="button" data-range="yesterday" data-i18n="range.yesterday">دیروز</button>
+        <button type="button" data-range="7d" data-i18n="range.7d">۷ روز اخیر</button>
+        <button type="button" data-range="30d" data-i18n="range.30d">۳۰ روز اخیر</button>
+        <button type="button" data-range="90d" data-i18n="range.90d">۹۰ روز اخیر</button>
+      </div>
+      <div class="custom-dates" id="customDates">
+        <label><span data-i18n="date.from">از</span><input type="date" id="fromInput"></label>
+        <label><span data-i18n="date.to">تا</span><input type="date" id="untilInput"></label>
+        <button type="button" class="mini-btn" id="applyDates" data-i18n="date.apply">اعمال بازه</button>
+        <button type="button" class="link-btn" id="clearDates" data-i18n="date.clear">پاک کردن بازه (همه)</button>
+      </div>
+      <p class="side-hint" data-i18n="date.hint">«تا» کل آن روز را شامل می‌شود؛ «از» از ابتدای روز حساب می‌شود.</p>
+    </div>
+
+    <nav class="side-nav" id="sideNav" aria-label="بخش‌ها" data-i18n-aria="nav.label">
+      <a href="#overview" class="active" data-i18n="nav.overview">خلاصهٔ کل</a>
+      <a href="#where" data-i18n="nav.where">کجا رفت؟</a>
+      <a href="#sessions" data-i18n="nav.sessions">سشن‌ها</a>
+      <a href="#models" data-i18n="nav.models">مدل‌ها و ایجنت‌ها</a>
+      <a href="#projects" data-i18n="nav.projects">پروژه‌ها</a>
+      <a href="#timeline" data-i18n="nav.timeline">روزانه و ماهانه</a>
+      <a href="#quality" data-i18n="nav.quality">کیفیت داده و تراز</a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="refresh-box" id="refreshBox">
+        <div class="refresh-top">
+          <label class="toggle"><input type="checkbox" id="autoRefresh" checked> <span data-i18n="auto.label">بروزرسانی خودکار</span></label>
+          <span class="sync-pill" id="syncPill" aria-live="off"><span class="sync-dot" aria-hidden="true"></span><span class="sync-label" id="syncLabel">هر ۱۵ ثانیه</span></span>
+        </div>
+        <div class="interval-chips" id="intervalChips" role="group" aria-label="فاصلهٔ بروزرسانی خودکار" data-i18n-aria="refresh.intervalAria">
+          <button type="button" data-interval="3" data-i18n="interval.3">۳ ثانیه</button>
+          <button type="button" data-interval="5" data-i18n="interval.5">۵ ثانیه</button>
+          <button type="button" data-interval="10" data-i18n="interval.10">۱۰ ثانیه</button>
+          <button type="button" data-interval="15" data-i18n="interval.15">۱۵ ثانیه</button>
+          <button type="button" data-interval="30" data-i18n="interval.30">۳۰ ثانیه</button>
+          <button type="button" data-interval="60" data-i18n="interval.60">۱ دقیقه</button>
+        </div>
+        <div class="custom-interval">
+          <label for="intervalCustom" data-i18n="refresh.custom">دلخواه (ثانیه)</label>
+          <input id="intervalCustom" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="4" aria-label="فاصلهٔ دلخواه به ثانیه" data-i18n-aria="refresh.customAria" placeholder="مثلاً ۴" data-i18n-placeholder="refresh.customPh">
+          <button type="button" id="intervalApply" data-i18n="refresh.apply">اعمال</button>
+        </div>
+        <button type="button" class="refresh-btn" id="refreshBtn"><span class="refresh-ico" aria-hidden="true">↻</span><span data-i18n="refresh.btn">خواندن تازه از دیتابیس</span></button>
+      </div>
+      <span class="sr-only" id="refreshLive" aria-live="polite"></span>
+      <div class="snap" id="snapInfo" data-i18n="snap.loading">در حال آماده‌سازی…</div>
+      <div class="snap" data-i18n="foot.note">فقط‌خواندنی · بدون اینترنت · بدون مدل</div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div id="loading" aria-hidden="true"></div>
+    <div class="content">
+      <header class="topbar">
+        <div class="topbar-main">
+          <div class="eyebrow" dir="ltr">OPENCODE · LOCAL TOKEN METER</div>
+          <h1 id="pageTitle">مصرف کل توکن</h1>
+          <div class="page-sub" id="pageSub">در حال خواندن دیتابیس…</div>
+        </div>
+        <div class="top-right">
+          <button type="button" class="ghost-btn" id="aboutBtn" aria-haspopup="dialog" aria-controls="aboutModal"><span class="about-ico" aria-hidden="true">i</span><span data-i18n="about.btn">درباره</span></button>
+          <button type="button" class="ghost-btn" id="themeToggle" aria-label="تغییر تم روشن و تاریک"><span id="themeToggleIcon" aria-hidden="true">☀</span><span id="themeToggleLabel">تم روشن</span></button>
+          <button type="button" class="ghost-btn" id="langToggle" aria-label="تغییر زبان برنامه" lang="en">English</button>
+        </div>
+      </header>
+      <div class="error-box" id="errorBox" hidden></div>
+      <div id="dashboard" aria-live="polite"></div>
+    </div>
+  </main>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="جزئیات سشن" data-i18n-aria="drawer.title" hidden>
+  <div class="drawer-head">
+    <div class="drawer-head-main">
+      <div class="eyebrow" dir="ltr">SESSION DETAIL</div>
+      <h2 id="drawerTitle" data-i18n="drawer.title">جزئیات سشن</h2>
+      <div class="drawer-sub" id="drawerSub"></div>
+    </div>
+    <button type="button" class="icon-btn" id="drawerClose" aria-label="بستن" data-i18n-aria="drawer.close">×</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="modal-overlay" id="aboutOverlay" hidden></div>
+<div class="about-modal" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
+  <header class="about-hero">
+    <div class="about-brandrow">
+      <div class="about-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="12" width="3.6" height="8" rx="1"/><rect x="10.2" y="7" width="3.6" height="13" rx="1"/><rect x="16.4" y="10" width="3.6" height="10" rx="1"/></svg>
+      </div>
+      <div class="about-titlebox">
+        <div class="about-kicker"><span data-i18n="about.kicker">دربارهٔ برنامه</span><span class="about-dot" aria-hidden="true">·</span><span class="about-appname" dir="ltr">TokenLens</span></div>
+        <h2 id="aboutTitle" data-i18n="about.title">TokenLens</h2>
+      </div>
+      <button type="button" class="icon-btn about-close" id="aboutClose" aria-label="بستن" data-i18n-aria="about.close">×</button>
+    </div>
+    <p class="about-lead" data-i18n="about.lead">یه برنامهٔ دسکتاپ کوچیک و آفلاین برای دیدن مصرف توکن OpenCode؛ بدون اینترنت، بدون سرور بیرونی، بدون مدل. گزارش رو از دیتابیس محلی OpenCode می‌خونه و همون‌جا توی برنامه نشون می‌ده.</p>
+    <div class="about-facts">
+      <span class="about-fact"><i class="about-led" aria-hidden="true"></i><span data-i18n="about.factOffline">بدون اینترنت</span></span>
+      <span class="about-fact"><i class="about-led" aria-hidden="true"></i><span data-i18n="about.factLocal">دسکتاپ آفلاین</span></span>
+      <span class="about-fact"><i class="about-led" aria-hidden="true"></i><span data-i18n="about.factReadonly">فقط‌خواندنی</span></span>
+    </div>
+  </header>
+  <div class="about-body">
+    <div class="about-grid">
+      <section class="about-tile">
+        <span class="about-num" aria-hidden="true">01</span>
+        <h3 data-i18n="about.howTitle">چطور کار می‌کنه</h3>
+        <p data-i18n="about.howBody">برنامهٔ دسکتاپ با Rust و Tauri ساخته شده؛ دیتابیس OpenCode رو خودکار پیدا می‌کنه، فقط‌خواندنی از SQLite گزارش می‌سازه و همون رابط رو نشون می‌ده. همهٔ نمودارها SVG دست‌سازن، بدون کتابخونهٔ نمودار.</p>
+      </section>
+      <section class="about-tile">
+        <span class="about-num" aria-hidden="true">02</span>
+        <h3 data-i18n="about.builtTitle">با چی نوشته شده</h3>
+        <p data-i18n="about.builtBody">بک‌اند با Rust و Tauri و SQLite نوشته شده و کل رابط توی یه فایل HTML جا شده: HTML، CSS و جاوااسکریپت خالی، بدون فریم‌ورک. فونت‌ها (وزیرمتن و گایست) از پوشهٔ محلی خود برنامه لود می‌شن.</p>
+      </section>
+    </div>
+    <div class="about-stack" role="group" aria-label="ابزارهای استفاده‌شده" data-i18n-aria="about.stackAria">
+      <span class="about-stack-cap" data-i18n="about.stackCap">زیر کاپوت</span>
+      <span class="about-chip">Rust</span>
+      <span class="about-chip">Tauri</span>
+      <span class="about-chip">SQLite</span>
+      <span class="about-chip">HTML / CSS</span>
+      <span class="about-chip">Vanilla JS</span>
+      <span class="about-chip">SVG</span>
+      <span class="about-chip">Vazirmatn</span>
+      <span class="about-chip">Geist</span>
+    </div>
+  </div>
+  <footer class="about-foot">
+    <div class="about-sign">
+      <span class="about-avatar" aria-hidden="true" data-i18n="about.avatar">م</span>
+      <div class="about-sign-text">
+        <b class="about-name" data-i18n="about.name">محمد سجادی</b>
+        <span class="about-role" data-i18n="about.role">سازندهٔ TokenLens</span>
+      </div>
+    </div>
+    <span class="about-ver" dir="ltr">v1.0.0</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  const store = {
+    get(key, fallback) {
+      try { const v = localStorage.getItem(key); return v == null ? fallback : v; } catch { return fallback; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, value); } catch {}
+    },
+  };
+
+  let lang = store.get("tl.lang", "fa") === "en" ? "en" : "fa";
+  let theme = store.get("tl.theme", "dark") === "light" ? "light" : "dark";
+
+  const STR = {
+    fa: {
+      "sidebar.label": "کنترل‌ها",
+      "brand.sub": "متر مصرف توکن OpenCode · آفلاین",
+      "side.range": "بازهٔ نمایش",
+      "range.group": "بازهٔ زمانی",
+      "range.all": "همه",
+      "range.today": "امروز",
+      "range.yesterday": "دیروز",
+      "range.7d": "۷ روز اخیر",
+      "range.30d": "۳۰ روز اخیر",
+      "range.90d": "۹۰ روز اخیر",
+      "range.custom": "بازهٔ انتخابی",
+      "date.from": "از",
+      "date.to": "تا",
+      "date.apply": "اعمال بازه",
+      "date.clear": "پاک کردن بازه (همه)",
+      "date.hint": "«تا» کل آن روز را شامل می‌شود؛ «از» از ابتدای روز حساب می‌شود.",
+      "nav.label": "بخش‌ها",
+      "nav.overview": "خلاصهٔ کل",
+      "nav.where": "کجا رفت؟",
+      "nav.sessions": "سشن‌ها",
+      "nav.models": "مدل‌ها و ایجنت‌ها",
+      "nav.projects": "پروژه‌ها",
+      "nav.timeline": "روزانه و ماهانه",
+      "nav.quality": "کیفیت داده و تراز",
+      "auto.label": "بروزرسانی خودکار",
+      "refresh.btn": "خواندن تازه از دیتابیس",
+      "refresh.every": "هر {n} ثانیه",
+      "refresh.everyMin": "هر {n} دقیقه",
+      "refresh.off": "خودکار خاموش",
+      "refresh.loading": "در حال بروزرسانی…",
+      "refresh.flash": "تازه شد",
+      "refresh.intervalAria": "فاصلهٔ بروزرسانی خودکار",
+      "refresh.custom": "دلخواه (ثانیه)",
+      "refresh.customAria": "فاصلهٔ دلخواه به ثانیه",
+      "refresh.customPh": "مثلاً ۴",
+      "refresh.apply": "اعمال",
+      "interval.3": "۳ ثانیه",
+      "interval.5": "۵ ثانیه",
+      "interval.10": "۱۰ ثانیه",
+      "interval.15": "۱۵ ثانیه",
+      "interval.30": "۳۰ ثانیه",
+      "interval.60": "۱ دقیقه",
+      "about.btn": "درباره",
+      "about.kicker": "دربارهٔ برنامه",
+      "about.title": "TokenLens",
+      "about.close": "بستن پنجرهٔ درباره",
+      "about.lead": "یه برنامهٔ دسکتاپ کوچیک و آفلاین برای دیدن مصرف توکن OpenCode؛ بدون اینترنت، بدون سرور بیرونی، بدون مدل. گزارش رو از دیتابیس محلی OpenCode می‌خونه و همون‌جا توی برنامه نشون می‌ده.",
+      "about.factOffline": "بدون اینترنت",
+      "about.factLocal": "دسکتاپ آفلاین",
+      "about.factReadonly": "فقط‌خواندنی",
+      "about.howTitle": "چطور کار می‌کنه",
+      "about.howBody": "برنامهٔ دسکتاپ با Rust و Tauri ساخته شده؛ دیتابیس OpenCode رو خودکار پیدا می‌کنه، فقط‌خواندنی از SQLite گزارش می‌سازه و همون رابط رو نشون می‌ده. همهٔ نمودارها SVG دست‌سازن، بدون کتابخونهٔ نمودار.",
+      "about.builtTitle": "با چی نوشته شده",
+      "about.builtBody": "بک‌اند با Rust و Tauri و SQLite نوشته شده و کل رابط توی یه فایل HTML جا شده: HTML، CSS و جاوااسکریپت خالی، بدون فریم‌ورک. فونت‌ها (وزیرمتن و گایست) از پوشهٔ محلی خود برنامه لود می‌شن.",
+      "about.stackCap": "زیر کاپوت",
+      "about.stackAria": "ابزارهای استفاده‌شده",
+      "about.name": "محمد سجادی",
+      "about.role": "سازندهٔ TokenLens",
+      "about.avatar": "م",
+      "err.interval": "فاصلهٔ زمانی باید عددی بین ۱ تا ۳۶۰۰ ثانیه باشد.",
+      "snap.loading": "در حال آماده‌سازی…",
+      "foot.note": "فقط‌خواندنی · بدون اینترنت · بدون مدل",
+      "theme.aria": "تغییر تم روشن و تاریک",
+      "theme.toLight": "تم روشن",
+      "theme.toDark": "تم تاریک",
+      "lang.aria": "تغییر زبان برنامه",
+      "lang.switch": "English",
+      "title.all": "مصرف کل توکن",
+      "title.range": "مصرف {range}",
+      "title.custom": "مصرف بازهٔ انتخابی",
+      "sub.loading": "در حال خواندن دیتابیس…",
+      "drawer.title": "جزئیات سشن",
+      "drawer.close": "بستن",
+      "scale.1": "هزار",
+      "scale.2": "میلیون",
+      "scale.3": "میلیارد (بیلیون)",
+      "scale.4": "تریلیون",
+      "scale.5": "کوآدریلیون",
+      "scale.6": "کوینتیلیون",
+      "scale.7": "سکستیلیون",
+      "scale.8": "سپتیلیون",
+      "scale.9": "اکتیلیون",
+      "scale.10": "نونیلیون",
+      "scale.11": "دسیلیون",
+      "qty.under": "کمتر از هزار · مقدار دقیق: {exact}",
+      "qty.scale": "مقیاس: {scale} ({suffix}) · مقدار دقیق: {exact}",
+      "stack.aria": "ترکیب مصرف توکن",
+      "bucket.input": "ورودی",
+      "bucket.cacheRead": "کش خوانده‌شده",
+      "bucket.cacheWrite": "کش نوشته‌شده",
+      "bucket.output": "خروجی",
+      "bucket.reasoning": "استدلال",
+      "kind.tool.label": "فراخوانی ابزارها",
+      "kind.tool.note": "مصرف برای اجرای ابزارهای OpenCode",
+      "kind.reply.label": "پاسخ متنی",
+      "kind.reply.note": "پاسخ بدون فراخوانی ابزار",
+      "kind.compaction.label": "فشرده‌سازی تاریخچه",
+      "kind.compaction.note": "خلاصه‌سازی تاریخچهٔ سشن",
+      "kind.failed.label": "فراخوانی خطاخورده",
+      "kind.failed.note": "خطا یا قطع‌شده؛ بدون ردیف توکن",
+      "kind.overhead.label": "هزینهٔ نامشخص",
+      "kind.overhead.note": "باقیماندهٔ شمارنده بدون ردیف خطا",
+      "kind.reply.name": "پاسخ متنی (بدون ابزار)",
+      "kind.failed.name": "فراخوانی خطاخورده / قطع‌شده",
+      "kind.overhead.name": "هزینهٔ نامشخص (بدون ردیف)",
+      "th.dest": "مقصد",
+      "th.tokens": "توکن",
+      "th.share": "سهم",
+      "th.calls": "فراخوانی",
+      "th.avg": "میانگین هر فراخوانی",
+      "th.steps": "مراحل",
+      "th.model": "مدل",
+      "th.agent": "ایجنت",
+      "th.project": "پروژه",
+      "th.sessions": "سشن",
+      "th.session": "سشن",
+      "purpose.empty": "مصرفی برای نمایش در این بازه نیست.",
+      "model.empty": "مدلی در این بازه ثبت نشده است.",
+      "agent.empty": "ایجنی در این بازه ثبت نشده است.",
+      "project.empty": "پروژه‌ای در این بازه ثبت نشده است.",
+      "sessions.empty": "سشنی با این مشخصات در این بازه پیدا نشد.",
+      "session.untitled": "(بدون عنوان)",
+      "session.showAria": "نمایش جزئیات {title}",
+      "session.details": "جزئیات",
+      "chart.aria": "نمودار مصرف",
+      "chart.switchAria": "نوع نمایش نمودار",
+      "chart.mode.donut": "دونات",
+      "chart.mode.hbar": "میله‌ای",
+      "chart.mode.lol": "لالی‌پاپ",
+      "chart.mode.line": "روند",
+      "chart.mode.column": "ستونی",
+      "chart.mode.treemap": "نقشه درختی",
+      "chart.other": "سایر",
+      "chart.empty": "داده‌ای برای نمایش نیست.",
+      "chart.kindTitle": "ترکیب مصرف بر اساس دسته",
+      "chart.destMix": "ترکیب توکن مقصدهای برتر",
+      "chart.mixHint": "سهم هر نوع توکن در هر ردیف",
+      "chart.sessionsTitle": "متمرکزترین سشن‌ها",
+      "chart.sessionsHint": "سهم هر سشن از کل مصرف",
+      "chart.topN": "سهم {n} سشن اول",
+      "chart.top1": "سهم پرترافیک‌ترین سشن",
+      "chart.modelsMix": "ترکیب توکن مدل‌های برتر",
+      "chart.projectsShare": "سهم پروژه‌ها",
+      "chart.projectsMix": "ترکیب توکن پروژه‌ها",
+      "chart.peakValue": "مقدار اوج",
+      "chart.avg": "میانگین هر بازه",
+      "chart.active": "بازه‌های فعال",
+      "chart.dayPeak": "پرترافیک‌ترین روز",
+      "chart.monthPeak": "پرترافیک‌ترین ماه",
+      "chart.qualityResidual": "ترکیب توکن‌های باقی‌مانده",
+      "chart.qualityRows": "تفکیک ردیف‌های باقی‌مانده",
+      "chart.qualityRowsHint": "ردیف ناموفق در برابر ردیف بدون انتساب",
+      "chart.residualEmpty": "توکن باقی‌مانده‌ای ثبت نشده است.",
+      "chart.residualShare": "سهم از کل توکن‌ها",
+      "chart.failed": "ناموفق",
+      "chart.unattributed": "بدون انتساب",
+      "range.historyStart": "ابتدای تاریخچه",
+      "range.untilNow": "تا همین حالا",
+      "range.fromTo": "از {from} تا {until}",
+      "range.snapshot": "عکس لحظه‌ای {t}",
+      "hero.unit": "توکن",
+      "hero.promptEm": "ورودی + کش",
+      "hero.completionEm": "خروجی + استدلال",
+      "hero.uncachedEm": "ورودی + خروجی + استدلال",
+      "hero.ofTotal": "از کل",
+      "hero.cost": "هزینهٔ ثبت‌شده:",
+      "hero.counts": "{rows} ردیف · {atoms} قطعه · {sessions} سشن در این بازه",
+      "where.title": "کجا رفت؟",
+      "where.desc": "تفکیک کامل مصرف بر اساس ابزار، پاسخ متنی، فشرده‌سازی، خطا و هزینهٔ نامشخص",
+      "where.card": "همهٔ مقصدها",
+      "where.hint": "میله‌ها سهم هر مقصد از کل مصرف این بازه را نشان می‌دهند",
+      "where.aria": "ترکیب مقصدها",
+      "where.catSub": "{pct} از مصرف",
+      "where.catSubCalls": "{pct} از مصرف · {calls} فراخوانی",
+      "where.other": "سایر",
+      "sessions.title": "مصرف هر سشن",
+      "sessions.desc": "روی هر سشن کلیک کن تا تفکیک ابزار، مدل و روزهای همان سشن را ببینی.",
+      "sessions.searchAria": "جستجوی سشن‌ها",
+      "sessions.searchPlaceholder": "جستجو در عنوان، ایجنت، پروژه، شناسه…",
+      "sessions.count": "{shown} از {total} سشن",
+      "models.title": "مدل‌ها و ایجنت‌ها",
+      "models.desc": "کدام مدل و کدام ایجنت بیشترین توکن را مصرف کرده‌اند.",
+      "models.models": "مدل‌ها",
+      "models.agents": "ایجنت‌ها",
+      "models.agentsHint": "ایجنت اجراکنندهٔ هر مرحله",
+      "models.providers": "ارائه‌دهنده‌ها:",
+      "projects.title": "پروژه‌ها",
+      "projects.desc": "مصرف توکن به تفکیک پروژه/پوشهٔ کاری.",
+      "timeline.title": "روزانه و ماهانه",
+      "timeline.desc": "فعالیت مصرف در روزها و ماه‌های دارای داده در این بازه؛ ارتفاع هر میله نسبت به بیشترین مقدار همان نمودار است.",
+      "timeline.days": "روزهای فعال",
+      "timeline.daysHint": "حداکثر ۳۰ روز آخرِ دارای مصرف",
+      "timeline.months": "ماه‌ها",
+      "timeline.monthsHint": "ماه‌های دارای مصرف",
+      "timeline.daysEmpty": "در این بازه هنوز مصرفی در روزها ثبت نشده است.",
+      "timeline.monthsEmpty": "در این بازه مصرفی در ماه‌ها ثبت نشده است.",
+      "timeline.dayTitle": "{day} — {total} توکن ({pct}%)",
+      "timeline.monthTitle": "{month} — {total} توکن ({pct}%)",
+      "quality.title": "کیفیت داده و تراز حسابداری",
+      "quality.desc": "هر عدد باید یا روی یک ردیف مصرف بنشیند یا صریحاً به‌عنوان باقیمانده/هزینهٔ نامشخص گزارش شود؛ چیزی از قلم نمی‌افتد.",
+      "quality.sessions": "سشن‌ها",
+      "quality.sessionsNote": "{v2} نسخهٔ v2 + {legacy} رکورد قدیمی",
+      "quality.tokenRows": "ردیف‌های دارای توکن",
+      "quality.tokenRowsNote": "{assistant} assistant + {compaction} compaction",
+      "quality.tokenless": "ردیف‌های بدون توکن",
+      "quality.tokenlessNote": "{err} ردیف با پایان خطا؛ مصرف واقعی‌شان از اختلاف شمارندهٔ سشن بازیابی شده",
+      "quality.residual": "باقیماندهٔ تراز",
+      "quality.residualNote": "اختلاف شمارندهٔ سشن با ردیف‌ها · {input} ورودی · {cache} کش‌خوانده · {output} خروجی · {reasoning} استدلال",
+      "quality.split": "تقسیم باقیمانده",
+      "quality.splitNote": "{failed} فراخوانی خطاخورده + {unattributed} تکهٔ بدون ردیف (سرباری)",
+      "quality.toolParts": "قطعات ابزار",
+      "quality.toolPartsNote": "{parts} قطعه روی ردیف‌های بدون توکن کنار گذاشته شد",
+      "quality.orphans": "ردیف یتیم",
+      "quality.orphansNote": "ردیفی که سشن والدش پیدا نشد؛ صفر یعنی هیچ داده‌ای گم نشده",
+      "quality.balance": "تراز حسابداری",
+      "quality.balanced": "برابر ✓",
+      "quality.mismatch": "اختلاف ⚠",
+      "quality.balanceNote": "جمع اقلام این گزارش با جمع شمارنده‌های رسمی سشن‌ها مقایسه شد",
+      "quality.para": "جمع کل از شمارنده‌های رسمی جدول‌های <code class=\"inline-code\" dir=\"ltr\">session_v2</code> و <code class=\"inline-code\" dir=\"ltr\">session</code> خوانده می‌شود (شامل تماس‌های خطادیده و مصرفی که در ردیف پیام ذخیره نشده). ردیف‌های دارای توکن از <code class=\"inline-code\" dir=\"ltr\">session_message</code> و <code class=\"inline-code\" dir=\"ltr\">message</code> برای تفکیک ابزار/مدل/ایجنت می‌آیند. اختلاف این دو، ابتدا روی ردیف‌های assistant بدون توکن همان سشن (فراخوانی‌های خطاخورده) تقسیم می‌شود و باقی‌مانده به‌عنوان «هزینهٔ نامشخص» نگه داشته می‌شود. هر بار که این پنجره خوانده می‌شود، یک عکس لحظه‌ای تازه با اتصال فقط‌خواندنی <code class=\"inline-code\" dir=\"ltr\">node:sqlite</code> گرفته می‌شود؛ نه کشی هست و نه چیزی در دیتابیس نوشته می‌شود.",
+      "quality.warnings": "هشدارهای بارگذاری:",
+      "drawer.loading": "در حال خواندن جزئیات سشن…",
+      "drawer.error": "خطا در خواندن جزئیات: {msg}",
+      "drawer.rangeFull": "بازه: کل تاریخچه",
+      "drawer.rangeSel": "بازه: {range}",
+      "drawer.toggleAll": "نمایش کل تاریخچه",
+      "drawer.toggleSel": "فقط بازهٔ انتخاب‌شده",
+      "drawer.unit": "توکن",
+      "drawer.counts": "{rows} ردیف · {atoms} قطعه · {sessions} سشن در این نما",
+      "drawer.byTask": "تفکیک بر اساس کار",
+      "drawer.modelsInSession": "مدل‌ها در این سشن",
+      "drawer.daysInSession": "روزهای فعال این سشن",
+      "drawer.dayTitle": "{day} — {total} توکن",
+      "drawer.dayEmpty": "روزی ثبت نشده است.",
+      "snap.lastRead": "آخرین خواندن: {time}",
+      "snap.db": "دیتابیس: {size} · {sessions} سشن",
+      "snap.snapshot": "عکس لحظه‌ای: {time}",
+      "err.report": "خطا در خواندن گزارش: {msg}",
+      "err.dates": "تاریخ «از» نباید بعد از تاریخ «تا» باشد.",
+    },
+
+    en: {
+      "sidebar.label": "Controls",
+      "brand.sub": "OpenCode token usage meter · offline",
+      "side.range": "Display range",
+      "range.group": "Time range",
+      "range.all": "All",
+      "range.today": "Today",
+      "range.yesterday": "Yesterday",
+      "range.7d": "Last 7 days",
+      "range.30d": "Last 30 days",
+      "range.90d": "Last 90 days",
+      "range.custom": "Custom range",
+      "date.from": "From",
+      "date.to": "To",
+      "date.apply": "Apply range",
+      "date.clear": "Clear range (all)",
+      "date.hint": "“To” includes the whole day; “From” starts at the beginning of the day.",
+      "nav.label": "Sections",
+      "nav.overview": "Overview",
+      "nav.where": "Where it went",
+      "nav.sessions": "Sessions",
+      "nav.models": "Models & agents",
+      "nav.projects": "Projects",
+      "nav.timeline": "Daily & monthly",
+      "nav.quality": "Data quality & balance",
+      "auto.label": "Auto-refresh",
+      "refresh.btn": "Reload from database",
+      "refresh.every": "every {n}s",
+      "refresh.everyMin": "every {n}m",
+      "refresh.off": "Auto off",
+      "refresh.loading": "Refreshing…",
+      "refresh.flash": "Updated",
+      "refresh.intervalAria": "Auto-refresh interval",
+      "refresh.custom": "Custom (s)",
+      "refresh.customAria": "Custom interval in seconds",
+      "refresh.customPh": "e.g. 4",
+      "refresh.apply": "Apply",
+      "interval.3": "3s",
+      "interval.5": "5s",
+      "interval.10": "10s",
+      "interval.15": "15s",
+      "interval.30": "30s",
+      "interval.60": "1m",
+      "about.btn": "About",
+      "about.kicker": "About",
+      "about.title": "TokenLens",
+      "about.close": "Close about dialog",
+      "about.lead": "A small offline desktop app for watching OpenCode token usage; no internet, no outside server, no model. It reads OpenCode's local database and draws everything right here in the app.",
+      "about.factOffline": "No internet",
+      "about.factLocal": "Offline desktop",
+      "about.factReadonly": "Read-only",
+      "about.howTitle": "How it works",
+      "about.howBody": "A native desktop app built with Rust and Tauri: it finds the OpenCode database automatically, builds the report read-only from SQLite and shows it in this window. Every chart is hand-built SVG, with no chart library.",
+      "about.builtTitle": "What it is built with",
+      "about.builtBody": "The backend is Rust + Tauri with bundled SQLite, and the whole interface fits in one HTML file: HTML, CSS and plain JavaScript, no framework. The fonts (Vazirmatn and Geist) load from the app's own local folder.",
+      "about.stackCap": "Under the hood",
+      "about.stackAria": "Tools used",
+      "about.name": "Mohammad Sajjadi",
+      "about.role": "Maker of TokenLens",
+      "about.avatar": "M",
+      "err.interval": "Interval must be a number between 1 and 3600 seconds.",
+      "snap.loading": "Preparing…",
+      "foot.note": "Read-only · no internet · no model",
+      "theme.aria": "Switch light and dark theme",
+      "theme.toLight": "Light theme",
+      "theme.toDark": "Dark theme",
+      "lang.aria": "Change app language",
+      "lang.switch": "فارسی",
+      "title.all": "Total token usage",
+      "title.range": "Token usage · {range}",
+      "title.custom": "Token usage · custom range",
+      "sub.loading": "Reading database…",
+      "drawer.title": "Session details",
+      "drawer.close": "Close",
+      "scale.1": "thousand",
+      "scale.2": "million",
+      "scale.3": "billion",
+      "scale.4": "trillion",
+      "scale.5": "quadrillion",
+      "scale.6": "quintillion",
+      "scale.7": "sextillion",
+      "scale.8": "septillion",
+      "scale.9": "octillion",
+      "scale.10": "nonillion",
+      "scale.11": "decillion",
+      "qty.under": "Under 1,000 · exact: {exact}",
+      "qty.scale": "Scale: {scale} ({suffix}) · exact: {exact}",
+      "stack.aria": "Token usage composition",
+      "bucket.input": "Input",
+      "bucket.cacheRead": "Cache read",
+      "bucket.cacheWrite": "Cache write",
+      "bucket.output": "Output",
+      "bucket.reasoning": "Reasoning",
+      "kind.tool.label": "Tool calls",
+      "kind.tool.note": "Usage for running OpenCode tools",
+      "kind.reply.label": "Text replies",
+      "kind.reply.note": "Replies without tool calls",
+      "kind.compaction.label": "History compaction",
+      "kind.compaction.note": "Summarizing session history",
+      "kind.failed.label": "Failed calls",
+      "kind.failed.note": "Errored or aborted; no token row",
+      "kind.overhead.label": "Unattributed overhead",
+      "kind.overhead.note": "Counter remainder without an error row",
+      "kind.reply.name": "Text reply (no tools)",
+      "kind.failed.name": "Failed / aborted call",
+      "kind.overhead.name": "Unattributed overhead (no row)",
+      "th.dest": "Destination",
+      "th.tokens": "Tokens",
+      "th.share": "Share",
+      "th.calls": "Calls",
+      "th.avg": "Avg per call",
+      "th.steps": "Steps",
+      "th.model": "Model",
+      "th.agent": "Agent",
+      "th.project": "Project",
+      "th.sessions": "Sessions",
+      "th.session": "Session",
+      "purpose.empty": "No usage to show in this range.",
+      "model.empty": "No model recorded in this range.",
+      "agent.empty": "No agent recorded in this range.",
+      "project.empty": "No project recorded in this range.",
+      "sessions.empty": "No session matches this filter in this range.",
+      "session.untitled": "(untitled)",
+      "session.showAria": "Show details for {title}",
+      "session.details": "Details",
+      "chart.aria": "Usage chart",
+      "chart.switchAria": "Chart view type",
+      "chart.mode.donut": "Donut",
+      "chart.mode.hbar": "Bars",
+      "chart.mode.lol": "Lollipop",
+      "chart.mode.line": "Trend",
+      "chart.mode.column": "Columns",
+      "chart.mode.treemap": "Treemap",
+      "chart.other": "Other",
+      "chart.empty": "No data to display.",
+      "chart.kindTitle": "Usage split by category",
+      "chart.destMix": "Token mix of top destinations",
+      "chart.mixHint": "Share of each token type in each row",
+      "chart.sessionsTitle": "Most consuming sessions",
+      "chart.sessionsHint": "Each session’s share of total usage",
+      "chart.topN": "Top {n} sessions",
+      "chart.top1": "Top session",
+      "chart.modelsMix": "Token mix of top models",
+      "chart.projectsShare": "Project share",
+      "chart.projectsMix": "Token mix by project",
+      "chart.peakValue": "Peak value",
+      "chart.avg": "Average per period",
+      "chart.active": "Active periods",
+      "chart.dayPeak": "Busiest day",
+      "chart.monthPeak": "Busiest month",
+      "chart.qualityResidual": "Residual token composition",
+      "chart.qualityRows": "Residual rows split",
+      "chart.qualityRowsHint": "Failed rows vs unattributed rows",
+      "chart.residualEmpty": "No residual tokens recorded.",
+      "chart.residualShare": "Share of all tokens",
+      "chart.failed": "Failed",
+      "chart.unattributed": "Unattributed",
+      "range.historyStart": "start of history",
+      "range.untilNow": "now",
+      "range.fromTo": "from {from} to {until}",
+      "range.snapshot": "snapshot {t}",
+      "hero.unit": "tokens",
+      "hero.promptEm": "input + cache",
+      "hero.completionEm": "output + reasoning",
+      "hero.uncachedEm": "input + output + reasoning",
+      "hero.ofTotal": "of total",
+      "hero.cost": "Recorded cost:",
+      "hero.counts": "{rows} rows · {atoms} parts · {sessions} sessions in this range",
+      "where.title": "Where did it go?",
+      "where.desc": "Full breakdown of usage by tools, text replies, compaction, failures and unattributed overhead",
+      "where.card": "All destinations",
+      "where.hint": "Bars show each destination's share of total usage in this range",
+      "where.aria": "Destination composition",
+      "where.catSub": "{pct} of usage",
+      "where.catSubCalls": "{pct} of usage · {calls} calls",
+      "where.other": "Other",
+      "sessions.title": "Usage per session",
+      "sessions.desc": "Click any session to see its tool, model and daily breakdown.",
+      "sessions.searchAria": "Search sessions",
+      "sessions.searchPlaceholder": "Search title, agent, project, ID…",
+      "sessions.count": "{shown} of {total} sessions",
+      "models.title": "Models & agents",
+      "models.desc": "Which models and agents consumed the most tokens.",
+      "models.models": "Models",
+      "models.agents": "Agents",
+      "models.agentsHint": "Agent executing each step",
+      "models.providers": "Providers:",
+      "projects.title": "Projects",
+      "projects.desc": "Token usage by project / working folder.",
+      "timeline.title": "Daily & monthly",
+      "timeline.desc": "Usage activity across days and months with data in this range; each bar's height is relative to that chart's maximum.",
+      "timeline.days": "Active days",
+      "timeline.daysHint": "Up to the last 30 days with usage",
+      "timeline.months": "Months",
+      "timeline.monthsHint": "Months with usage",
+      "timeline.daysEmpty": "No usage has been recorded on any day in this range yet.",
+      "timeline.monthsEmpty": "No usage has been recorded in any month in this range.",
+      "timeline.dayTitle": "{day} — {total} tokens ({pct}%)",
+      "timeline.monthTitle": "{month} — {total} tokens ({pct}%)",
+      "quality.title": "Data quality & ledger balance",
+      "quality.desc": "Every number must either sit on a usage row or be reported explicitly as residual / unattributed overhead; nothing is dropped.",
+      "quality.sessions": "Sessions",
+      "quality.sessionsNote": "{v2} v2 + {legacy} legacy records",
+      "quality.tokenRows": "Rows with tokens",
+      "quality.tokenRowsNote": "{assistant} assistant + {compaction} compaction",
+      "quality.tokenless": "Rows without tokens",
+      "quality.tokenlessNote": "{err} error-ended rows; their real usage recovered from the session counter difference",
+      "quality.residual": "Ledger residual",
+      "quality.residualNote": "session counter minus rows · {input} input · {cache} cache-read · {output} output · {reasoning} reasoning",
+      "quality.split": "Residual split",
+      "quality.splitNote": "{failed} failed calls + {unattributed} unrowed parts (overhead)",
+      "quality.toolParts": "Tool parts",
+      "quality.toolPartsNote": "{parts} parts left off tokenless rows",
+      "quality.orphans": "Orphan rows",
+      "quality.orphansNote": "Rows whose parent session was not found; zero means no data was lost",
+      "quality.balance": "Ledger balance",
+      "quality.balanced": "Balanced ✓",
+      "quality.mismatch": "Mismatch ⚠",
+      "quality.balanceNote": "Sum of this report's items compared with the official session counters",
+      "quality.para": "Totals come from the official counters in the <code class=\"inline-code\" dir=\"ltr\">session_v2</code> and <code class=\"inline-code\" dir=\"ltr\">session</code> tables (including failed calls and usage not stored in message rows). Token-bearing rows come from <code class=\"inline-code\" dir=\"ltr\">session_message</code> and <code class=\"inline-code\" dir=\"ltr\">message</code> to break usage down by tool/model/agent. The difference between the two is first spread over the same session's tokenless assistant rows (failed calls), and the remainder is kept as “unattributed overhead”. Each time this window loads, a fresh snapshot is taken over a read-only <code class=\"inline-code\" dir=\"ltr\">node:sqlite</code> connection; there is no cache and nothing is written to the database.",
+      "quality.warnings": "Load warnings:",
+      "drawer.loading": "Loading session details…",
+      "drawer.error": "Error loading details: {msg}",
+      "drawer.rangeFull": "Range: full history",
+      "drawer.rangeSel": "Range: {range}",
+      "drawer.toggleAll": "Show full history",
+      "drawer.toggleSel": "Selected range only",
+      "drawer.unit": "tokens",
+      "drawer.counts": "{rows} rows · {atoms} parts · {sessions} sessions in view",
+      "drawer.byTask": "Breakdown by task",
+      "drawer.modelsInSession": "Models in this session",
+      "drawer.daysInSession": "Active days in this session",
+      "drawer.dayTitle": "{day} — {total} tokens",
+      "drawer.dayEmpty": "No days recorded.",
+      "snap.lastRead": "Last read: {time}",
+      "snap.db": "Database: {size} · {sessions} sessions",
+      "snap.snapshot": "Snapshot: {time}",
+      "err.report": "Error loading report: {msg}",
+      "err.dates": "The “From” date cannot be after the “To” date.",
+    },
+  };
+
+  function t(key, vars) {
+    const table = STR[lang] || STR.fa;
+    let out = table[key] != null ? table[key] : (STR.fa[key] != null ? STR.fa[key] : key);
+    if (vars) {
+      for (const name of Object.keys(vars)) out = out.split("{" + name + "}").join(String(vars[name]));
+    }
+    return out;
+  }
+
+
+  const BUCKETS = [
+    { key: "input", color: "#5b9dff" },
+    { key: "cacheRead", color: "#f5a524" },
+    { key: "cacheWrite", color: "#e879f9" },
+    { key: "output", color: "#34d399" },
+    { key: "reasoning", color: "#a78bfa" },
+  ];
+  const PALETTE = ["#f5a524", "#34d399", "#5b9dff", "#a78bfa", "#fb7185", "#22d3ee", "#f472b6", "#84cc16", "#fdba74", "#38bdf8", "#c084fc", "#facc15", "#2dd4bf", "#f87171", "#94a3b8", "#e879f9"];
+  const KIND_META = {
+    tool: { color: "#f5a524" },
+    reply: { color: "#34d399" },
+    compaction: { color: "#a78bfa" },
+    failed: { color: "#fb7185" },
+    overhead: { color: "#94a3b8" },
+  };
+  const RANGE_KEYS = ["all", "today", "yesterday", "7d", "30d", "90d"];
+
+  const REFRESH_MIN_MS = 1000;
+  const REFRESH_MAX_MS = 3600000;
+  const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+
+  function clampRefresh(ms) {
+    const n = Number(ms);
+    if (!Number.isFinite(n)) return 15000;
+    return Math.min(REFRESH_MAX_MS, Math.max(REFRESH_MIN_MS, Math.round(n)));
+  }
+  function loadRefreshMs() {
+    const raw = Number(store.get("tl.refreshMs", "15000"));
+    return clampRefresh(Number.isFinite(raw) && raw > 0 ? raw : 15000);
+  }
+  function saveRefreshMs() {
+    store.set("tl.refreshMs", String(state.refreshMs));
+  }
+  function locNum(value) {
+    const text = String(value);
+    return lang === "fa" ? text.replace(/\d/g, (d) => FA_DIGITS[Number(d)]) : text;
+  }
+  function fromLocDigits(value) {
+    return String(value || "")
+      .replace(/[۰-۹]/g, (d) => String(FA_DIGITS.indexOf(d)))
+      .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+  }
+
+  const state = {
+    charts: loadChartPrefs(),
+    range: "all",
+    from: "",
+    until: "",
+    search: "",
+    auto: true,
+    refreshMs: loadRefreshMs(),
+    refreshPhase: "idle",
+    autoTimer: null,
+    flashTimer: null,
+    inFlight: false,
+    aboutOpen: false,
+    data: null,
+    lastLoaded: 0,
+    reqSeq: 0,
+    drawer: null,
+    drawerAll: false,
+    drawerSeq: 0,
+    drawerTimer: null,
+    drawerData: null,
+  };
+
+  const bucketLabel = (b) => t("bucket." + b.key);
+  const kindLabel = (k) => t("kind." + k + ".label");
+  const kindNote = (k) => t("kind." + k + ".note");
+
+  const numFmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+  const fmt = (n) => numFmt.format(Math.round(Number(n) || 0));
+
+  function pct(n) {
+    n = Number(n);
+    if (!Number.isFinite(n) || n <= 0) return "0";
+    if (n >= 99.95) return "100";
+    if (n < 0.1) return n.toFixed(2);
+    return n.toFixed(1);
+  }
+
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+  const ltr = (value) => `<span class="ltr" dir="ltr">${esc(value)}</span>`;
+
+  const SCALE_UNITS = [
+    { suffix: "" },
+    { suffix: "K" },
+    { suffix: "M" },
+    { suffix: "B" },
+    { suffix: "T" },
+    { suffix: "Qa" },
+    { suffix: "Qi" },
+    { suffix: "Sx" },
+    { suffix: "Sp" },
+    { suffix: "Oc" },
+    { suffix: "No" },
+    { suffix: "Dc" },
+  ];
+
+  function compactParts(input) {
+    const n = Number(input);
+    const value = Number.isFinite(n) ? n : 0;
+    const negative = value < 0;
+    let magnitude = Math.abs(value);
+    const exact = fmt(negative ? -magnitude : magnitude);
+    if (magnitude < 1000) {
+      return { number: (negative ? "-" : "") + exact, suffix: "", scale: "", exact, tier: 0 };
+    }
+    let tier = 0;
+    while (magnitude >= 1000 && tier < SCALE_UNITS.length - 1) {
+      magnitude /= 1000;
+      tier++;
+    }
+    let digits = magnitude < 10 ? 2 : magnitude < 100 ? 1 : 0;
+    let rounded = Number(magnitude.toFixed(digits));
+    if (rounded >= 1000 && tier < SCALE_UNITS.length - 1) {
+      magnitude /= 1000;
+      tier++;
+      digits = magnitude < 10 ? 2 : magnitude < 100 ? 1 : 0;
+    }
+    let number = String(Number(magnitude.toFixed(digits)));
+    if (!number) number = "0";
+    if (negative) number = "-" + number;
+    return { number, suffix: SCALE_UNITS[tier].suffix, scale: t("scale." + tier), exact, tier };
+  }
+
+  function compactLabel(input) {
+    const p = compactParts(input);
+    return p.suffix ? `${p.number}${p.suffix}` : p.number;
+  }
+
+  function qtyTitle(input) {
+    const p = compactParts(input);
+    if (!p.suffix) return t("qty.under", { exact: p.exact });
+    return t("qty.scale", { scale: p.scale, suffix: p.suffix, exact: p.exact });
+  }
+
+  function qty(input) {
+    const p = compactParts(input);
+    const unit = p.suffix ? `<span class="qty-unit">${esc(p.suffix)}</span>` : "";
+    return `<span class="qty" title="${esc(qtyTitle(input))}"><span class="qty-val">${esc(p.number)}</span>${unit}</span>`;
+  }
+
+  function compactTitleText(input) {
+    const p = compactParts(input);
+    return p.suffix ? `${p.number}${p.suffix} (${p.scale}) — ${p.exact}` : `${p.exact}`;
+  }
+
+  function shortNum(n) {
+    return compactLabel(n);
+  }
+
+  function fmtBytes(bytes) {
+    let n = Number(bytes) || 0;
+    const units = ["B", "KB", "MB", "GB"];
+    let u = 0;
+    while (n >= 1024 && u < units.length - 1) { n /= 1024; u++; }
+    return `${n >= 100 ? Math.round(n) : n.toFixed(1)} ${units[u]}`;
+  }
+
+  const pad2 = (n) => String(n).padStart(2, "0");
+  function fmtLocal(ms) {
+    const n = Number(ms);
+    if (!n || !Number.isFinite(n)) return "—";
+    const d = new Date(n);
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+  }
+  function fmtClock(ms) {
+    const n = Number(ms);
+    if (!n || !Number.isFinite(n)) return "—";
+    const d = new Date(n);
+    return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+  }
+
+  function isAllRange() {
+    return state.range === "all" || (!state.range && !state.from && !state.until);
+  }
+  function rangeLabel() {
+    if (state.range) return t("range." + state.range);
+    if (state.from || state.until) return t("range.custom");
+    return t("range.all");
+  }
+  function pageTitleFor() {
+    if (state.range === "all") return t("title.all");
+    if (state.range) return t("title.range", { range: t("range." + state.range) });
+    if (state.from || state.until) return t("title.custom");
+    return t("title.all");
+  }
+  function applyRangeToParams(params) {
+    if (state.range) {
+      params.set("range", state.range);
+    } else {
+      if (state.from) params.set("from", state.from);
+      if (state.until) params.set("until", state.until);
+    }
+  }
+  function reportUrl() {
+    const params = new URLSearchParams();
+    applyRangeToParams(params);
+    return "/api/report?" + params.toString();
+  }
+  function syncRangeUI() {
+    $$("#rangeGrid button").forEach((btn) => btn.classList.toggle("on", !!state.range && btn.dataset.range === state.range));
+    const fromEl = $("#fromInput");
+    const untilEl = $("#untilInput");
+    if (fromEl) fromEl.value = state.from || "";
+    if (untilEl) untilEl.value = state.until || "";
+  }
+
+  function kindOf(p) {
+    if (p && p.kind) return p.kind;
+    const purpose = String((p && p.purpose) || "");
+    if (purpose.startsWith("tool:")) return "tool";
+    if (purpose === "reply" || purpose === "compaction" || purpose === "failed") return purpose;
+    return "overhead";
+  }
+  function kindName(p) {
+    const k = kindOf(p);
+    if (k === "tool") return p.tool || String(p.purpose || "").replace(/^tool:/, "");
+    const names = {
+      reply: t("kind.reply.name"),
+      compaction: t("kind.compaction.label"),
+      failed: t("kind.failed.name"),
+      overhead: t("kind.overhead.name"),
+    };
+    return names[k] || String((p && p.purpose) || k);
+  }
+
+  function stackBar(tokens, total, thin = false) {
+    total = Number(total) || 0;
+    const inner = total > 0
+      ? BUCKETS.filter((b) => Number(tokens && tokens[b.key]) > 0).map((b) => {
+          const value = Number(tokens[b.key]) || 0;
+          const width = ((value / total) * 100).toFixed(4);
+          return `<i style="width:${width}%;background:${b.color}" title="${esc(bucketLabel(b))} — ${esc(compactTitleText(value))} (${pct((value / total) * 100)}%)"></i>`;
+        }).join("")
+      : "";
+    return `<div class="stack${thin ? " thin" : ""}" role="img" aria-label="${esc(t("stack.aria"))}">${inner || '<i class="stack-empty"></i>'}</div>`;
+  }
+
+  function bucketLegendHtml(tokens, total) {
+    total = Number(total) || 0;
+    return BUCKETS.map((b) => {
+      const value = Number(tokens && tokens[b.key]) || 0;
+      const share = total > 0 ? (value / total) * 100 : 0;
+      return `<div class="legend-item" title="${esc(b.key)}">
+        <span class="dot" style="background:${b.color}"></span>
+        <div class="legend-text">
+          <div class="legend-label">${esc(bucketLabel(b))}</div>
+          <div class="legend-val-row">
+            <div class="legend-val">${qty(value)}</div>
+            <div class="legend-pct" dir="ltr">${pct(share)}%</div>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function shareBar(share) {
+    const width = Math.max(0, Math.min(100, Number(share) || 0));
+    return `<div class="share-wrap"><div class="mini-bar"><i style="width:${width.toFixed(2)}%"></i></div><span class="pct-text">${pct(width)}%</span></div>`;
+  }
+
+  function purposeTableHtml(rows, total) {
+    const list = rows || [];
+    if (!list.length) return `<div class="empty">${esc(t("purpose.empty"))}</div>`;
+    const body = list.map((p, i) => {
+      const k = kindOf(p);
+      const value = Number(p.total) || 0;
+      const share = total > 0 ? (value / total) * 100 : 0;
+      const color = PALETTE[i % PALETTE.length];
+      const calls = Number(p.calls) || 0;
+      return `<tr>
+        <td class="num muted">${i + 1}</td>
+        <td><div class="p-cell"><span class="dot" style="background:${color};margin-top:0"></span><span class="p-name" dir="auto" title="${esc(kindName(p))}">${esc(kindName(p))}</span><span class="tag">${esc(k === "overhead" ? "residual" : k)}</span></div></td>
+        <td class="num strong">${qty(value)}</td>
+        <td class="share-cell">${shareBar(share)}</td>
+        <td class="num">${calls > 0 ? qty(calls) : "—"}</td>
+        <td class="num">${calls > 0 ? qty(value / calls) : "—"}</td>
+        <td class="num muted">${qty(p.steps)}</td>
+      </tr>`;
+    }).join("");
+    return `<div class="table-scroll scroll-y purpose-scroll">
+      <table class="data-table purpose-table">
+        <thead><tr><th>#</th><th>${esc(t("th.dest"))}</th><th>${esc(t("th.tokens"))}</th><th>${esc(t("th.share"))}</th><th>${esc(t("th.calls"))}</th><th>${esc(t("th.avg"))}</th><th>${esc(t("th.steps"))}</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>`;
+  }
+
+  function modelTableHtml(rows, total) {
+    const list = rows || [];
+    if (!list.length) return `<div class="empty">${esc(t("model.empty"))}</div>`;
+    const body = list.map((m, i) => {
+      const value = Number(m.total) || 0;
+      const share = total > 0 ? (value / total) * 100 : 0;
+      const label = m.label || `${m.provider || "?"}/${m.model || "?"}`;
+      return `<tr>
+        <td class="num muted">${i + 1}</td>
+        <td><div class="model-name" title="${esc(label)}">${esc(label)}</div></td>
+        <td class="num strong">${qty(value)}</td>
+        <td class="share-cell">${shareBar(share)}</td>
+        <td class="num muted">${qty(m.steps)}</td>
+      </tr>`;
+    }).join("");
+    return `<div class="table-scroll">
+      <table class="data-table model-table">
+        <thead><tr><th>#</th><th>${esc(t("th.model"))}</th><th>${esc(t("th.tokens"))}</th><th>${esc(t("th.share"))}</th><th>${esc(t("th.steps"))}</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>`;
+  }
+
+  function agentTableHtml(rows, total) {
+    const list = rows || [];
+    if (!list.length) return `<div class="empty">${esc(t("agent.empty"))}</div>`;
+    const body = list.map((a, i) => {
+      const value = Number(a.total) || 0;
+      const share = total > 0 ? (value / total) * 100 : 0;
+      return `<tr>
+        <td class="num muted">${i + 1}</td>
+        <td><span class="chip strong-chip" dir="auto">${esc(a.agent || "unknown")}</span></td>
+        <td class="num strong">${qty(value)}</td>
+        <td class="share-cell">${shareBar(share)}</td>
+        <td class="num muted">${qty(a.steps)}</td>
+      </tr>`;
+    }).join("");
+    return `<div class="table-scroll">
+      <table class="data-table model-table">
+        <thead><tr><th>#</th><th>${esc(t("th.agent"))}</th><th>${esc(t("th.tokens"))}</th><th>${esc(t("th.share"))}</th><th>${esc(t("th.steps"))}</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>`;
+  }
+
+  function projectTableHtml(rows, total) {
+    const list = rows || [];
+    if (!list.length) return `<div class="empty">${esc(t("project.empty"))}</div>`;
+    const body = list.map((p, i) => {
+      const value = Number(p.total) || 0;
+      const share = total > 0 ? (value / total) * 100 : 0;
+      return `<tr>
+        <td class="num muted">${i + 1}</td>
+        <td><span dir="auto">${esc(p.project || "unknown")}</span></td>
+        <td class="num muted">${qty(p.sessions)}</td>
+        <td class="num strong">${qty(value)}</td>
+        <td class="share-cell">${shareBar(share)}</td>
+      </tr>`;
+    }).join("");
+    return `<div class="table-scroll">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>${esc(t("th.project"))}</th><th>${esc(t("th.sessions"))}</th><th>${esc(t("th.tokens"))}</th><th>${esc(t("th.share"))}</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>`;
+  }
+
+  function sessionRowsHtml(list) {
+    if (!list.length) return `<tr><td colspan="9"><div class="empty">${esc(t("sessions.empty"))}</div></td></tr>`;
+    return list.map((s, i) => {
+      const title = s.title || t("session.untitled");
+      const value = Number(s.total) || 0;
+      const share = Number(s.share) || 0;
+      return `<tr class="clickable" tabindex="0" role="button" data-session-id="${esc(s.sessionId)}" aria-label="${esc(t("session.showAria", { title }))}">
+        <td class="num muted">${i + 1}</td>
+        <td class="min-w-0">
+          <div class="sess-title" dir="auto" title="${esc(title)}">${esc(title)}</div>
+          <div class="sess-id" dir="ltr">${esc(s.sessionId)}</div>
+        </td>
+        <td><span class="chip" dir="auto">${esc(s.agent || "—")}</span></td>
+        <td class="proj-cell" dir="auto" title="${esc(s.project || "")}">${esc(s.project || "—")}</td>
+        <td class="num strong">${qty(value)}</td>
+        <td class="share-cell">${shareBar(share)}</td>
+        <td class="num muted">${qty(s.steps)}</td>
+        <td class="num muted">${qty(s.calls)}</td>
+        <td class="arrow-cell">${esc(t("session.details"))}</td>
+      </tr>`;
+    }).join("");
+  }
+
+
+  function getFilteredSessions() {
+    const sessions = (state.data && state.data.bySession) || [];
+    const q = state.search.trim().toLowerCase();
+    if (!q) return sessions;
+    return sessions.filter((s) =>
+      [s.title, s.sessionId, s.agent, s.project].some((v) => String(v || "").toLowerCase().includes(q))
+    );
+  }
+
+  function barChartHtml(items, labelFn, color, titleFn, emptyText) {
+    if (!items.length) return `<div class="empty">${esc(emptyText)}</div>`;
+    const max = Math.max(...items.map((it) => Number(it.total) || 0), 1);
+    const cols = items.map((it) => {
+      const value = Number(it.total) || 0;
+      const height = value > 0 ? Math.max(1.5, (value / max) * 100) : 0.8;
+      return `<div class="bar-col" title="${esc(titleFn(it))}">
+        <div class="bar-val">${qty(value)}</div>
+        <div class="bar-track"><div class="bar-fill" style="height:${height.toFixed(2)}%;background:${color};box-shadow:0 0 18px -9px ${color}"></div></div>
+        <div class="bar-label">${esc(labelFn(it))}</div>
+      </div>`;
+    }).join("");
+    return `<div class="bar-chart" role="img" aria-label="${esc(t("chart.aria"))}">${cols}</div>`;
+  }
+
+  function rangeInfoHtml(view, compact = false) {
+    const r = view.range || {};
+    const fromHtml = r.from != null
+      ? ltr(fmtLocal(r.from))
+      : `${esc(t("range.historyStart"))}${!compact && r.historyFirst ? " (" + ltr(fmtLocal(r.historyFirst)) + ")" : ""}`;
+    const untilHtml = r.untilExplicit && r.until != null ? ltr(fmtLocal(r.until)) : esc(t("range.untilNow"));
+    const snap = compact ? "" : `<span>· ${esc(t("range.snapshot", { t: "§" })).replace("§", ltr(fmtLocal(view.meta && view.meta.asOf)))}</span>`;
+    return `<span class="range-tag">${esc(rangeLabel())}</span><span>${t("range.fromTo", { from: fromHtml, until: untilHtml })}</span>${snap}`;
+  }
+
+const CHART_MODES = {
+    where: ["donut", "hbar", "lol"],
+    sessions: ["lol", "hbar", "donut"],
+    models: ["donut", "hbar", "lol"],
+    agents: ["donut", "hbar"],
+    projects: ["donut", "hbar", "treemap"],
+    days: ["line", "column", "donut"],
+    months: ["line", "column", "donut"],
+    quality: ["donut", "hbar"],
+    drawerDays: ["line", "column"],
+  };
+  const CHART_DEFAULTS = {
+    where: "donut", sessions: "lol", models: "donut", agents: "donut",
+    projects: "donut", days: "line", months: "column", quality: "donut", drawerDays: "line",
+  };
+
+  function loadChartPrefs() {
+    try {
+      const o = JSON.parse(store.get("tl.charts", "{}") || "{}");
+      return o && typeof o === "object" && !Array.isArray(o) ? o : {};
+    } catch { return {}; }
+  }
+  function saveChartPrefs() {
+    store.set("tl.charts", JSON.stringify(state.charts || {}));
+  }
+  function chartMode(key) {
+    const allowed = CHART_MODES[key] || ["donut"];
+    const m = state.charts && state.charts[key];
+    return allowed.includes(m) ? m : (CHART_DEFAULTS[key] || allowed[0]);
+  }
+  function chartSwitch(key) {
+    const allowed = CHART_MODES[key] || [];
+    if (allowed.length < 2) return "";
+    const cur = chartMode(key);
+    return `<div class="chart-switch" role="group" aria-label="${esc(t("chart.switchAria"))}">${allowed.map((m) => `<button type="button" data-chart-set="${key}" data-chart-mode="${m}" aria-pressed="${m === cur}" title="${esc(t("chart.mode." + m))}">${esc(t("chart.mode." + m))}</button>`).join("")}</div>`;
+  }
+
+  function niceMax(v) {
+    v = Number(v) || 0;
+    if (v <= 0) return 1;
+    const exp = Math.floor(Math.log10(v));
+    const base = Math.pow(10, exp);
+    const f = v / base;
+    const steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    const pick = steps.find((s) => f <= s + 1e-9) || 10;
+    return pick * base;
+  }
+  function shortLabel(v, n = 12) {
+    const str = String(v == null ? "" : v);
+    return str.length > n ? str.slice(0, Math.max(1, n - 1)) + "…" : str;
+  }
+  function textOn(hex) {
+    const h = String(hex || "").replace("#", "");
+    if (h.length !== 6) return "#ffffff";
+    const r = parseInt(h.slice(0, 2), 16) / 255;
+    const g = parseInt(h.slice(2, 4), 16) / 255;
+    const b = parseInt(h.slice(4, 6), 16) / 255;
+    const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return lum > 0.55 ? "#0b0d12" : "#ffffff";
+  }
+  function topWithOther(items, limit, otherLabel) {
+    const list = (items || [])
+      .map((it, i) => ({ ...it, _i: i, value: Number(it.value) || 0 }))
+      .filter((it) => it.value > 0)
+      .sort((a, b) => b.value - a.value || a._i - b._i);
+    if (list.length <= limit) return list;
+    const cut = Math.max(1, limit);
+    const head = list.slice(0, cut);
+    const rest = list.slice(cut).reduce((s, it) => s + it.value, 0);
+    if (rest > 0) head.push({ label: otherLabel, value: rest, color: "#64748b", other: true, _i: 9999 });
+    return head;
+  }
+  function itemTitle(it, share) {
+    if (it.title) return it.title;
+    return `${it.label} — ${compactTitleText(it.value)} (${pct(share)}%)`;
+  }
+  function emptyChart(text) {
+    return `<div class="empty">${esc(text || t("chart.empty"))}</div>`;
+  }
+
+  function donutGraphic(items, opts = {}) {
+    const list = (items || []).filter((it) => (Number(it.value) || 0) > 0);
+    if (!list.length) return emptyChart(opts.empty);
+    const total = list.reduce((s, it) => s + (Number(it.value) || 0), 0) || 1;
+    const size = 220, cx = 110, cy = 110, r = 80, sw = opts.thickness || 26;
+    const C = 2 * Math.PI * r;
+    const gap = list.length > 1 ? Math.min(3, C * 0.011) : 0;
+    let acc = 0;
+    const segs = list.map((it) => {
+      const v = Number(it.value) || 0;
+      const seg = (v / total) * C;
+      const dash = Math.max(0.7, seg - gap);
+      const off = -acc;
+      acc += seg;
+      const share = (v / total) * 100;
+      return `<circle class="donut-seg" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${it.color}" stroke-width="${sw}" stroke-dasharray="${dash.toFixed(2)} ${(C - dash).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(itemTitle(it, share))}</title></circle>`;
+    }).join("");
+    return `<div class="donut-wrap" role="img" aria-label="${esc(opts.aria || t("chart.aria"))}">
+      <svg viewBox="0 0 ${size} ${size}" aria-hidden="true">
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--chart-track)" stroke-width="${sw}"></circle>
+        ${segs}
+      </svg>
+      <div class="donut-center"><b>${esc(opts.centerBig == null ? "" : String(opts.centerBig))}</b><span>${esc(opts.centerSmall || "")}</span></div>
+    </div>`;
+  }
+
+  function donutHtml(items, opts = {}) {
+    const list = topWithOther(items, opts.limit || 8, t("chart.other"));
+    const total = list.reduce((s, it) => s + it.value, 0);
+    if (!list.length || total <= 0) return emptyChart(opts.empty);
+    const top = list[0];
+    const legend = list.map((it) => {
+      const share = (it.value / total) * 100;
+      return `<div class="dl-row" title="${esc(itemTitle(it, share))}"><span class="dot" style="background:${it.color}"></span><span class="dl-name" dir="auto">${esc(it.label)}</span><span class="dl-val">${qty(it.value)}</span><span class="dl-pct">${pct(share)}%</span></div>`;
+    }).join("");
+    const graphic = donutGraphic(list, {
+      aria: opts.aria || t("chart.aria"),
+      centerBig: opts.centerBig != null ? opts.centerBig : pct((top.value / total) * 100) + "%",
+      centerSmall: opts.centerSmall != null ? opts.centerSmall : top.label,
+    });
+    return `<div class="donut-layout">${graphic}<div class="donut-legend">${legend}</div></div>`;
+  }
+
+  function hbarHtml(items, opts = {}) {
+    const list = topWithOther(items, opts.limit || 8, t("chart.other"));
+    const total = list.reduce((s, it) => s + it.value, 0);
+    if (!list.length || total <= 0) return emptyChart(opts.empty);
+    const max = Math.max(...list.map((it) => it.value), 1);
+    const rows = list.map((it, i) => {
+      const share = (it.value / total) * 100;
+      const w = Math.max(1.2, (it.value / max) * 100);
+      return `<div class="hbar-row" title="${esc(itemTitle(it, share))}">
+        <span class="hbar-rank">${i + 1}</span>
+        <span class="hbar-name" dir="auto">${esc(it.label)}</span>
+        <span class="hbar-track"><span class="hbar-fill" style="width:${w.toFixed(2)}%;background:${it.color}"></span></span>
+        <span class="hbar-num"><span class="hbar-val">${qty(it.value)}</span><span class="hbar-pct">${pct(share)}%</span></span>
+      </div>`;
+    }).join("");
+    return `<div class="hbar-list" role="img" aria-label="${esc(opts.aria || t("chart.aria"))}">${rows}</div>`;
+  }
+
+  function lolHtml(items, opts = {}) {
+    const list = topWithOther(items, opts.limit || 8, t("chart.other"));
+    const total = list.reduce((s, it) => s + it.value, 0);
+    if (!list.length || total <= 0) return emptyChart(opts.empty);
+    const max = Math.max(...list.map((it) => it.value), 1);
+    const rows = list.map((it, i) => {
+      const share = (it.value / total) * 100;
+      const w = Math.max(1.2, (it.value / max) * 100);
+      const tip = opts.title ? opts.title(it, i, share) : itemTitle(it, share);
+      const rank = it.other ? "…" : String(i + 1).padStart(2, "0");
+      return `<div class="lol-row" title="${esc(tip)}">
+        <span class="lol-rank">${rank}</span>
+        <span class="lol-name" dir="auto">${esc(it.label)}</span>
+        <span class="lol-axis"><span class="lol-stem" style="width:${w.toFixed(2)}%;background:${it.color}"><span class="lol-dot"></span></span></span>
+        <span class="lol-num"><span class="lol-val">${qty(it.value)}</span><span class="lol-pct">${pct(share)}%</span></span>
+      </div>`;
+    }).join("");
+    return `<div class="lol-list" role="img" aria-label="${esc(opts.aria || t("chart.aria"))}">${rows}</div>`;
+  }
+
+    function areaChartSvg(items, opts = {}) {
+    const pts = (items || []).map((it) => ({ ...it, value: Number(it.value) || 0 }));
+    if (!pts.length) return emptyChart(opts.empty);
+    const W = 640, H = 268, m = { l: 52, r: 16, t: 32, b: 38 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const rawMax = Math.max(...pts.map((p) => p.value), 1);
+    const max = niceMax(rawMax);
+    const n = pts.length;
+    const color = opts.color || "#f5a524";
+    const gid = "tlG_" + String(opts.gid || "area").replace(/[^a-zA-Z0-9_-]/g, "");
+    const xAt = (i) => (n === 1 ? m.l + iw / 2 : m.l + (iw * i) / (n - 1));
+    const yAt = (v) => m.t + ih - (Math.max(0, v) / max) * ih;
+    let grid = "";
+    for (let k = 0; k <= 4; k++) {
+      const y = m.t + ih - (ih * k) / 4;
+      grid += `<line class="c-grid" x1="${m.l}" y1="${y.toFixed(1)}" x2="${W - m.r}" y2="${y.toFixed(1)}"></line>`;
+      grid += `<text class="c-txt end" x="${m.l - 8}" y="${(y + 3.6).toFixed(1)}">${esc(compactLabel((max * k) / 4))}</text>`;
+    }
+    grid += `<line class="c-axis" x1="${m.l}" y1="${(m.t + ih + 0.5).toFixed(1)}" x2="${W - m.r}" y2="${(m.t + ih + 0.5).toFixed(1)}"></line>`;
+    let line = "";
+    let area = "";
+    let peakIdx = 0;
+    pts.forEach((p, i) => {
+      if (p.value > pts[peakIdx].value) peakIdx = i;
+      const x = xAt(i), y = yAt(p.value);
+      line += `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)} `;
+      area += `${i ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)} `;
+    });
+    area += `L${xAt(n - 1).toFixed(2)} ${(m.t + ih).toFixed(2)} L${xAt(0).toFixed(2)} ${(m.t + ih).toFixed(2)} Z`;
+    const band = n > 1 ? iw / (n - 1) : iw;
+    const hitW = Math.max(14, band);
+    let dots = "";
+    pts.forEach((p, i) => {
+      const x = xAt(i), y = yAt(p.value);
+      const tip = opts.title ? opts.title(p, i) : `${p.label} — ${compactTitleText(p.value)}`;
+      const isPeak = i === peakIdx && p.value > 0;
+      dots += `<g class="c-pt"><title>${esc(tip)}</title><line class="c-guide" x1="${x.toFixed(2)}" x2="${x.toFixed(2)}" y1="${m.t}" y2="${(m.t + ih).toFixed(2)}"></line><rect class="c-hit" x="${(x - Math.min(hitW / 2, iw / 2)).toFixed(2)}" y="${m.t}" width="${hitW.toFixed(2)}" height="${ih}" fill="transparent"></rect><circle class="c-node" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${isPeak ? 4.4 : 2.8}" stroke="${isPeak ? "var(--chart-line)" : color}"></circle></g>`;
+    });
+    const stride = Math.max(1, Math.ceil(n / (opts.maxLabels || 8)));
+    pts.forEach((p, i) => {
+      if (i % stride === 0 || i === n - 1) {
+        const lbl = opts.label ? opts.label(p, i) : p.label;
+        grid += `<text class="c-txt mid" x="${xAt(i).toFixed(1)}" y="${H - 14}">${esc(lbl)}</text>`;
+      }
+    });
+    const px = xAt(peakIdx), py = yAt(pts[peakIdx].value);
+    const peakLbl = pts[peakIdx].value > 0
+      ? `<text class="c-val" x="${px.toFixed(1)}" y="${Math.max(12, py - 9).toFixed(1)}" text-anchor="middle">${esc(compactLabel(pts[peakIdx].value))}</text>`
+      : "";
+    const defs = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity="0.36"></stop><stop offset="0.62" stop-color="${color}" stop-opacity="0.12"></stop><stop offset="1" stop-color="${color}" stop-opacity="0"></stop></linearGradient></defs>`;
+    return `<div class="chart-body"><svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.aria || t("chart.aria"))}">${defs}${grid}<path d="${area}" fill="url(#${gid})"></path><path class="c-line" d="${line.trim()}" stroke="${color}"></path>${dots}${peakLbl}</svg></div>`;
+  }
+
+  function columnChartSvg(items, opts = {}) {
+    const pts = (items || []).map((it) => ({ ...it, value: Number(it.value) || 0 }));
+    if (!pts.length) return emptyChart(opts.empty);
+    const W = 640, H = 268, m = { l: 52, r: 16, t: 32, b: 38 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const rawMax = Math.max(...pts.map((p) => p.value), 1);
+    const max = niceMax(rawMax);
+    const n = pts.length;
+    const band = iw / n;
+    const bw = Math.max(5, Math.min(46, band * 0.56));
+    const color = opts.color || "#5b9dff";
+    let grid = "";
+    for (let k = 0; k <= 4; k++) {
+      const y = m.t + ih - (ih * k) / 4;
+      grid += `<line class="c-grid" x1="${m.l}" y1="${y.toFixed(1)}" x2="${W - m.r}" y2="${y.toFixed(1)}"></line>`;
+      grid += `<text class="c-txt end" x="${m.l - 8}" y="${(y + 3.6).toFixed(1)}">${esc(compactLabel((max * k) / 4))}</text>`;
+    }
+    grid += `<line class="c-axis" x1="${m.l}" y1="${(m.t + ih + 0.5).toFixed(1)}" x2="${W - m.r}" y2="${(m.t + ih + 0.5).toFixed(1)}"></line>`;
+    const stride = Math.max(1, Math.ceil(n / (opts.maxLabels || 12)));
+    let bars = "";
+    let vals = "";
+    pts.forEach((p, i) => {
+      const h = p.value > 0 ? Math.max(1.5, (p.value / max) * ih) : 0;
+      const x = m.l + band * i + (band - bw) / 2;
+      const y = m.t + ih - h;
+      const tip = opts.title ? opts.title(p, i) : `${p.label} — ${compactTitleText(p.value)}`;
+      const r = Math.min(5, bw / 2.5, h / 2);
+      if (h > 0) {
+        const d = `M${x.toFixed(2)} ${(y + h).toFixed(2)} L${x.toFixed(2)} ${(y + r).toFixed(2)} Q${x.toFixed(2)} ${y.toFixed(2)} ${(x + r).toFixed(2)} ${y.toFixed(2)} L${(x + bw - r).toFixed(2)} ${y.toFixed(2)} Q${(x + bw).toFixed(2)} ${y.toFixed(2)} ${(x + bw).toFixed(2)} ${(y + r).toFixed(2)} L${(x + bw).toFixed(2)} ${(y + h).toFixed(2)} Z`;
+        bars += `<path class="c-bar" d="${d}" fill="${p.color || color}"><title>${esc(tip)}</title></path>`;
+        if (n <= 12) vals += `<text class="c-val" x="${(x + bw / 2).toFixed(1)}" y="${Math.max(12, y - 5).toFixed(1)}" text-anchor="middle">${esc(compactLabel(p.value))}</text>`;
+      }
+      if (i % stride === 0 || i === n - 1) {
+        const lbl = opts.label ? opts.label(p, i) : p.label;
+        grid += `<text class="c-txt mid" x="${(m.l + band * (i + 0.5)).toFixed(1)}" y="${H - 14}">${esc(lbl)}</text>`;
+      }
+    });
+    return `<div class="chart-body"><svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.aria || t("chart.aria"))}">${grid}${vals}${bars}</svg></div>`;
+  }
+
+  function squarify(items, x, y, w, h, out) {
+    const list = (items || []).filter((it) => it.value > 0);
+    if (!list.length || w <= 0 || h <= 0) return;
+    if (list.length === 1) { out.push({ it: list[0], x, y, w, h }); return; }
+    const total = list.reduce((s, it) => s + it.value, 0);
+    let acc = 0;
+    let split = 1;
+    for (let i = 0; i < list.length - 1; i++) {
+      acc += list[i].value;
+      split = i + 1;
+      if (acc >= total / 2) break;
+    }
+    const head = list.slice(0, split);
+    const tail = list.slice(split);
+    const frac = head.reduce((s, it) => s + it.value, 0) / total;
+    if (w >= h) {
+      const w1 = w * frac;
+      squarify(head, x, y, w1, h, out);
+      squarify(tail, x + w1, y, w - w1, h, out);
+    } else {
+      const h1 = h * frac;
+      squarify(head, x, y, w, h1, out);
+      squarify(tail, x, y + h1, w, h - h1, out);
+    }
+  }
+  function treemapSvg(items, opts = {}) {
+    const list = topWithOther(items, opts.limit || 8, t("chart.other"));
+    const total = list.reduce((s, it) => s + it.value, 0);
+    if (!list.length || total <= 0) return emptyChart(opts.empty);
+    const W = 640, H = 268, gap = 2;
+    const cells = [];
+    squarify(list, 0, 0, W, H, cells);
+    const rects = cells.map((c) => {
+      const x = c.x + gap / 2, y = c.y + gap / 2;
+      const w = Math.max(0, c.w - gap), h = Math.max(0, c.h - gap);
+      const share = (c.it.value / total) * 100;
+      const tip = itemTitle(c.it, share);
+      const ink = textOn(c.it.color);
+      let label = "";
+      if (w > 58 && h > 30) {
+        const name = shortLabel(c.it.label, Math.max(4, Math.floor(w / 7.4)));
+        label += `<text class="tm-name" x="${(x + 10).toFixed(1)}" y="${(y + 19).toFixed(1)}" font-size="12" fill="${ink}">${esc(name)}</text>`;
+        if (h > 46 && w > 84) label += `<text class="tm-pct" x="${(x + 10).toFixed(1)}" y="${(y + 35).toFixed(1)}" font-size="11" fill="${ink}">${esc(pct(share) + "% · " + compactLabel(c.it.value))}</text>`;
+      }
+      return `<g class="tm-cell"><rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="6" fill="${c.it.color}"><title>${esc(tip)}</title></rect>${label}</g>`;
+    }).join("");
+    return `<div class="chart-body tm-wrap"><svg class="chart-svg tm-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.aria || t("chart.aria"))}">${rects}</svg></div>`;
+  }
+
+  function compositionHtml(rows, opts = {}) {
+    const list = (rows || [])
+      .map((r) => ({ ...r, total: Number(r.total) || 0 }))
+      .filter((r) => r.total > 0)
+      .sort((a, b) => b.total - a.total)
+      .slice(0, opts.limit || 6);
+    if (!list.length) return emptyChart(opts.empty);
+    const body = list.map((r) => {
+      const tk = r.tokens || {};
+      const segs = BUCKETS.map((b) => {
+        const v = Number(tk[b.key]) || 0;
+        if (v <= 0) return "";
+        const w = (v / r.total) * 100;
+        return `<i style="width:${Math.max(w, 0.6).toFixed(3)}%;background:${b.color}" title="${esc(bucketLabel(b))} — ${esc(compactTitleText(v))} (${pct(w)}%)"></i>`;
+      }).join("");
+      const label = opts.label ? opts.label(r) : (r.label || r.name || r.project || "");
+      return `<div class="cmp-row" title="${esc(label + " — " + compactTitleText(r.total))}">
+        <div class="cmp-name" dir="auto">${esc(label)}</div>
+        <div class="cmp-bar" role="img" aria-label="${esc(label)}">${segs || '<i style="width:100%;background:var(--chart-track)"></i>'}</div>
+        <div class="cmp-total">${qty(r.total)}</div>
+      </div>`;
+    }).join("");
+    const legend = BUCKETS.map((b) => `<span><i style="background:${b.color}"></i>${esc(bucketLabel(b))}</span>`).join("");
+    return `<div class="cmp-list">${body}</div>${opts.legend === false ? "" : `<div class="cmp-legend">${legend}</div>`}`;
+  }
+
+function heroHtml(view) {
+    const tData = view.totals || {};
+    const total = Number(tData.total) || 0;
+    const prompt = Number(tData.prompt) || 0;
+    const completion = Number(tData.completion) || 0;
+    const uncached = Number(tData.uncached) || 0;
+    const cost = Number(tData.cost) || 0;
+    const share = (v) => (total > 0 ? (v / total) * 100 : 0);
+    const mini = (label, emKey, val, shareVal) =>
+      `<div class="mini-stat"><div class="mini-top"><span>${esc(label)}</span><em>${esc(t(emKey))}</em></div><b>${qty(val)}</b><small>${ltr(pct(shareVal) + "%")} ${esc(t("hero.ofTotal"))}</small></div>`;
+    const tk = tData.tokens || {};
+    const heroBuckets = BUCKETS
+      .map((b) => ({ label: bucketLabel(b), value: Number(tk[b.key]) || 0, color: b.color }))
+      .filter((x) => x.value > 0)
+      .sort((a, b) => b.value - a.value);
+    const heroTotal = heroBuckets.reduce((s, x) => s + x.value, 0);
+    const dom = heroBuckets[0] || { label: "", value: 0 };
+    const donut = heroBuckets.length
+      ? donutGraphic(heroBuckets, {
+          aria: t("chart.aria"),
+          centerBig: pct(heroTotal > 0 ? (dom.value / heroTotal) * 100 : 0) + "%",
+          centerSmall: dom.label,
+        })
+      : "";
+    return `<section id="overview" class="section fade" style="margin-top:0">
+      <div class="card hero-card">
+        <div class="hero-main">
+          <div class="eyebrow" dir="ltr">TOTAL TOKENS</div>
+          <div class="hero-total"><span class="hero-number">${qty(total)}</span><span class="hero-unit">${esc(t("hero.unit"))}</span></div>
+          <div class="hero-range">${rangeInfoHtml(view)}</div>
+          ${stackBar(tData.tokens, total)}
+          <div class="legend">${bucketLegendHtml(tData.tokens, total)}</div>
+        </div>
+        <div class="hero-side">
+          ${donut ? `<div class="hero-donut">${donut}</div>` : ""}
+          <div class="hero-minis">
+            ${mini("Prompt", "hero.promptEm", prompt, share(prompt))}
+            ${mini("Completion", "hero.completionEm", completion, share(completion))}
+            ${mini("Uncached", "hero.uncachedEm", uncached, share(uncached))}
+          </div>
+        </div>
+        <div class="hero-foot">
+          <span>${esc(t("hero.cost"))} <b dir="ltr">$${cost.toFixed(2)}</b></span>
+          <span>${t("hero.counts", {
+            rows: qty((view.counts && view.counts.rowsIncluded) || 0),
+            atoms: qty((view.counts && view.counts.atoms) || 0),
+            sessions: qty((view.bySession || []).length),
+          })}</span>
+        </div>
+      </div>
+    </section>`;
+  }
+function whereHtml(view) {
+    const total = Number(view.totals && view.totals.total) || 0;
+    const rows = view.byPurpose || [];
+    const agg = {};
+    for (const p of rows) {
+      const k = kindOf(p);
+      if (!agg[k]) agg[k] = { total: 0, calls: 0 };
+      agg[k].total += Number(p.total) || 0;
+      agg[k].calls += Number(p.calls) || 0;
+    }
+    const cards = Object.entries(KIND_META).map(([k, meta]) => {
+      const a = agg[k] || { total: 0, calls: 0 };
+      const share = total > 0 ? (a.total / total) * 100 : 0;
+      const pctHtml = ltr(pct(share) + "%");
+      const sub = k === "tool"
+        ? t("where.catSubCalls", { pct: pctHtml, calls: qty(a.calls) })
+        : t("where.catSub", { pct: pctHtml });
+      return `<div class="cat-card" style="--kc:${meta.color}">
+        <div class="cat-top"><span class="dot"></span><span>${esc(kindLabel(k))}</span></div>
+        <div class="cat-val">${qty(a.total)}</div>
+        <div class="cat-sub">${sub}</div>
+        <div class="cat-note">${esc(kindNote(k))}</div>
+      </div>`;
+    }).join("");
+    let segs = "";
+    rows.slice(0, 9).forEach((p, i) => {
+      const v = Number(p.total) || 0;
+      if (v <= 0 || total <= 0) return;
+      const share = (v / total) * 100;
+      segs += `<i style="width:${share.toFixed(4)}%;background:${PALETTE[i % PALETTE.length]}" title="${esc(kindName(p))} — ${esc(compactTitleText(v))} (${pct(share)}%)"></i>`;
+    });
+    let rest = 0;
+    for (let i = 9; i < rows.length; i++) rest += Number(rows[i].total) || 0;
+    if (rest > 0 && total > 0) segs += `<i style="width:${((rest / total) * 100).toFixed(4)}%;background:#475569" title="${esc(t("where.other"))} — ${esc(compactTitleText(rest))}"></i>`;
+    if (!segs) segs = `<i class="stack-empty"></i>`;
+    const kindItems = Object.entries(KIND_META).map(([k, meta]) => {
+      const a = agg[k] || { total: 0, calls: 0 };
+      const share = total > 0 ? (a.total / total) * 100 : 0;
+      return { label: kindLabel(k), value: a.total, color: meta.color, title: `${kindLabel(k)} — ${compactTitleText(a.total)} (${pct(share)}%)` };
+    }).filter((x) => x.value > 0);
+    const whereMode = chartMode("where");
+    const whereChart = whereMode === "hbar"
+      ? hbarHtml(kindItems, { limit: 6, aria: t("chart.kindTitle") })
+      : whereMode === "lol"
+        ? lolHtml(kindItems, { limit: 6, aria: t("chart.kindTitle") })
+        : donutHtml(kindItems, { limit: 6, aria: t("chart.kindTitle") });
+    const mixRows = [...rows].sort((a, b) => (Number(b.total) || 0) - (Number(a.total) || 0));
+    const mixChart = compositionHtml(mixRows, { limit: 6, label: (r) => kindName(r) });
+    return `<section id="where" class="section">
+      <div class="section-head"><div>
+        <div class="eyebrow" dir="ltr">ATTRIBUTION</div>
+        <h2>${esc(t("where.title"))}</h2>
+        <p>${esc(t("where.desc"))}</p>
+      </div></div>
+      <div class="category-grid">${cards}</div>
+      <div class="grid-2 mt14">
+        <div class="card chart-card">
+          <div class="card-head"><h3>${esc(t("chart.kindTitle"))}</h3>${chartSwitch("where")}</div>
+          ${whereChart}
+        </div>
+        <div class="card chart-card">
+          <div class="card-head"><h3>${esc(t("chart.destMix"))}</h3><span class="hint">${esc(t("chart.mixHint"))}</span></div>
+          ${mixChart}
+        </div>
+      </div>
+      <div class="card mt14">
+        <div class="card-head"><h3>${esc(t("where.card"))}</h3><span class="hint">${esc(t("where.hint"))}</span></div>
+        <div class="stack thin purpose-stack" role="img" aria-label="${esc(t("where.aria"))}">${segs}</div>
+        ${purposeTableHtml(rows, total)}
+      </div>
+    </section>`;
+  }
+function sessionsHtml(view) {
+    const all = view.bySession || [];
+    const list = getFilteredSessions();
+    const total = Number(view.totals && view.totals.total) || 0;
+    const items = [...all]
+      .sort((a, b) => (Number(b.total) || 0) - (Number(a.total) || 0))
+      .map((s, i) => ({
+        label: s.title || s.sessionId || t("session.untitled"),
+        value: Number(s.total) || 0,
+        color: PALETTE[i % PALETTE.length],
+        rank: i + 1,
+      }))
+      .filter((x) => x.value > 0);
+    const mode = chartMode("sessions");
+    const chart = !items.length
+      ? emptyChart()
+      : mode === "hbar"
+        ? hbarHtml(items, { limit: 10, aria: t("chart.sessionsTitle") })
+        : mode === "donut"
+          ? donutHtml(items, { limit: 8, aria: t("chart.sessionsTitle") })
+          : lolHtml(items, { limit: 8, aria: t("chart.sessionsTitle") });
+    const topShare = (n) => pct(total > 0 ? (items.slice(0, n).reduce((s, x) => s + x.value, 0) / total) * 100 : 0) + "%";
+    const stats = items.length
+      ? `<div class="chart-stats">
+          <span>${esc(t("chart.top1"))} <b>${esc(topShare(1))}</b></span>
+          <span>${esc(t("chart.topN", { n: 5 }))} <b>${esc(topShare(5))}</b></span>
+          <span>${esc(t("chart.topN", { n: 10 }))} <b>${esc(topShare(10))}</b></span>
+          <span>${esc(t("sessions.title"))} <b>${qty(all.length)}</b></span>
+        </div>`
+      : "";
+    return `<section id="sessions" class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" dir="ltr">SESSIONS</div>
+          <h2>${esc(t("sessions.title"))}</h2>
+          <p>${esc(t("sessions.desc"))}</p>
+        </div>
+        <div class="section-tools">
+          <input id="sessionSearch" class="search-input" type="search" aria-label="${esc(t("sessions.searchAria"))}" placeholder="${esc(t("sessions.searchPlaceholder"))}" value="${esc(state.search)}" autocomplete="off" spellcheck="false">
+          <span id="sessionCount" class="count">${t("sessions.count", { shown: qty(list.length), total: qty(all.length) })}</span>
+        </div>
+      </div>
+      <div class="card chart-card mb14">
+        <div class="card-head"><div class="chart-tools"><h3>${esc(t("chart.sessionsTitle"))}</h3><span class="hint">${esc(t("chart.sessionsHint"))}</span></div>${chartSwitch("sessions")}</div>
+        ${chart}
+        ${stats}
+      </div>
+      <div class="card">
+        <div class="table-scroll sessions-scroll">
+          <table class="data-table sessions-table">
+            <thead><tr><th>#</th><th>${esc(t("th.session"))}</th><th>${esc(t("th.agent"))}</th><th>${esc(t("th.project"))}</th><th>${esc(t("th.tokens"))}</th><th>${esc(t("th.share"))}</th><th>${esc(t("th.steps"))}</th><th>${esc(t("th.calls"))}</th><th></th></tr></thead>
+            <tbody id="sessionsBody">${sessionRowsHtml(list)}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>`;
+  }
+function modelsSectionHtml(view) {
+    const total = Number(view.totals && view.totals.total) || 0;
+    const providers = view.byProvider || [];
+    const chips = providers.length
+      ? `<div class="chips-row"><span>${esc(t("models.providers"))}</span>${providers.map((p) => {
+          const share = total > 0 ? ((Number(p.total) || 0) / total) * 100 : 0;
+          return `<span class="chip"><span dir="ltr">${esc(p.provider || "?")}</span> · ${qty(p.total || 0)} · ${ltr(pct(share) + "%")}</span>`;
+        }).join("")}</div>`
+      : "";
+    const modelLabel = (m) => m.label || ((m.provider ? m.provider + "/" : "") + (m.model || ""));
+    const models = [...(view.byModel || [])]
+      .map((m) => ({ label: modelLabel(m), value: Number(m.total) || 0 }))
+      .sort((a, b) => b.value - a.value)
+      .map((m, i) => ({ ...m, color: PALETTE[i % PALETTE.length] }));
+    const agents = [...(view.byAgent || [])]
+      .map((a) => ({ label: a.agent || a.name || "?", value: Number(a.total) || 0 }))
+      .sort((a, b) => b.value - a.value)
+      .map((a, i) => ({ ...a, color: PALETTE[i % PALETTE.length] }));
+    const modelMode = chartMode("models");
+    const modelChart = modelMode === "hbar"
+      ? hbarHtml(models, { limit: 8 })
+      : modelMode === "lol"
+        ? lolHtml(models, { limit: 8 })
+        : donutHtml(models, { limit: 6 });
+    const agentMode = chartMode("agents");
+    const agentChart = agentMode === "hbar"
+      ? hbarHtml(agents, { limit: 8 })
+      : donutHtml(agents, { limit: 6 });
+    return `<section id="models" class="section">
+      <div class="section-head"><div>
+        <div class="eyebrow" dir="ltr">MODELS &amp; AGENTS</div>
+        <h2>${esc(t("models.title"))}</h2>
+        <p>${esc(t("models.desc"))}</p>
+      </div></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>${esc(t("models.models"))}</h3><div class="chart-tools"><span class="hint">provider/model/variant</span>${chartSwitch("models")}</div></div>
+          <div class="chart-zone">${modelChart}</div>
+          ${modelTableHtml(view.byModel || [], total)}
+          ${chips}
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>${esc(t("models.agents"))}</h3><div class="chart-tools"><span class="hint">${esc(t("models.agentsHint"))}</span>${chartSwitch("agents")}</div></div>
+          <div class="chart-zone">${agentChart}</div>
+          ${agentTableHtml(view.byAgent || [], total)}
+        </div>
+      </div>
+      <div class="card chart-card mt14">
+        <div class="card-head"><h3>${esc(t("chart.modelsMix"))}</h3><span class="hint">${esc(t("chart.mixHint"))}</span></div>
+        ${compositionHtml(view.byModel || [], { limit: 6, label: modelLabel })}
+      </div>
+    </section>`;
+  }
+function projectsSectionHtml(view) {
+    const total = Number(view.totals && view.totals.total) || 0;
+    const projLabel = (p) => p.project || p.projectId || "?";
+    const projs = [...(view.byProject || [])]
+      .map((p) => ({ label: projLabel(p), value: Number(p.total) || 0 }))
+      .sort((a, b) => b.value - a.value)
+      .map((p, i) => ({ ...p, color: PALETTE[i % PALETTE.length] }));
+    const mode = chartMode("projects");
+    const chart = mode === "hbar"
+      ? hbarHtml(projs, { limit: 8 })
+      : mode === "treemap"
+        ? treemapSvg(projs, { limit: 8 })
+        : donutHtml(projs, { limit: 8 });
+    return `<section id="projects" class="section">
+      <div class="section-head"><div>
+        <div class="eyebrow" dir="ltr">PROJECTS</div>
+        <h2>${esc(t("projects.title"))}</h2>
+        <p>${esc(t("projects.desc"))}</p>
+      </div></div>
+      <div class="grid-2">
+        <div class="card chart-card">
+          <div class="card-head"><h3>${esc(t("chart.projectsShare"))}</h3>${chartSwitch("projects")}</div>
+          ${chart}
+        </div>
+        <div class="card chart-card">
+          <div class="card-head"><h3>${esc(t("chart.projectsMix"))}</h3><span class="hint">${esc(t("chart.mixHint"))}</span></div>
+          ${compositionHtml(view.byProject || [], { limit: 6, label: projLabel })}
+        </div>
+      </div>
+      <div class="card mt14">${projectTableHtml(view.byProject || [], total)}</div>
+    </section>`;
+  }
+function timelineHtml(view) {
+    const total = Number(view.totals && view.totals.total) || 0;
+    const days = [...(view.byDay || [])]
+      .filter((d) => d.day && d.day !== "unknown")
+      .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0))
+      .slice(-30);
+    const months = [...(view.byMonth || [])]
+      .filter((m) => m.month && m.month !== "unknown")
+      .sort((a, b) => (a.month < b.month ? -1 : a.month > b.month ? 1 : 0))
+      .slice(-24);
+    const dayTitle = (d) => t("timeline.dayTitle", {
+      day: d.day,
+      total: compactTitleText(d.total),
+      pct: pct(total > 0 ? ((Number(d.total) || 0) / total) * 100 : 0),
+    });
+    const monthTitle = (m) => t("timeline.monthTitle", {
+      month: m.month,
+      total: compactTitleText(m.total),
+      pct: pct(total > 0 ? ((Number(m.total) || 0) / total) * 100 : 0),
+    });
+    const dayItems = days.map((d) => ({ label: String(d.day || "").slice(5), value: Number(d.total) || 0, title: dayTitle(d) }));
+    const monthItems = months.map((m) => ({ label: String(m.month || ""), value: Number(m.total) || 0, title: monthTitle(m) }));
+    const dayChartFor = (mode) => {
+      if (!dayItems.length) return emptyChart(t("timeline.daysEmpty"));
+      if (mode === "column") return columnChartSvg(dayItems, { color: "#f5a524", aria: t("timeline.days"), empty: t("timeline.daysEmpty") });
+      if (mode === "donut") {
+        return donutHtml(days.map((d, i) => ({ label: String(d.day || ""), value: Number(d.total) || 0, color: PALETTE[i % PALETTE.length] })), { limit: 8, aria: t("timeline.days"), empty: t("timeline.daysEmpty") });
+      }
+      return areaChartSvg(dayItems, { color: "#f5a524", gid: "days", maxLabels: 7, aria: t("timeline.days"), empty: t("timeline.daysEmpty") });
+    };
+    const monthChartFor = (mode) => {
+      if (!monthItems.length) return emptyChart(t("timeline.monthsEmpty"));
+      if (mode === "column") return columnChartSvg(monthItems, { color: "#5b9dff", aria: t("timeline.months"), empty: t("timeline.monthsEmpty") });
+      if (mode === "donut") {
+        return donutHtml(months.map((m, i) => ({ label: String(m.month || ""), value: Number(m.total) || 0, color: PALETTE[i % PALETTE.length] })), { limit: 8, aria: t("timeline.months"), empty: t("timeline.monthsEmpty") });
+      }
+      return areaChartSvg(monthItems, { color: "#5b9dff", gid: "months", maxLabels: 7, aria: t("timeline.months"), empty: t("timeline.monthsEmpty") });
+    };
+    const seriesStats = (rows, keyFn, peakLabel) => {
+      if (!rows.length) return "";
+      let peak = rows[0];
+      rows.forEach((r) => { if ((Number(r.total) || 0) > (Number(peak.total) || 0)) peak = r; });
+      const sum = rows.reduce((s, r) => s + (Number(r.total) || 0), 0);
+      const active = rows.filter((r) => (Number(r.total) || 0) > 0).length || rows.length;
+      return `<div class="chart-stats">
+        <span>${esc(peakLabel)} <b>${keyFn(peak)}</b></span>
+        <span>${esc(t("chart.peakValue"))} <b>${qty(peak.total)}</b></span>
+        <span>${esc(t("chart.avg"))} <b>${qty(active ? sum / active : 0)}</b></span>
+        <span>${esc(t("chart.active"))} <b>${esc(String(active))}</b></span>
+      </div>`;
+    };
+    return `<section id="timeline" class="section">
+      <div class="section-head"><div>
+        <div class="eyebrow" dir="ltr">TIMELINE</div>
+        <h2>${esc(t("timeline.title"))}</h2>
+        <p>${esc(t("timeline.desc"))}</p>
+      </div></div>
+      <div class="grid-asym">
+        <div class="card chart-card">
+          <div class="card-head"><h3>${esc(t("timeline.days"))}</h3><div class="chart-tools"><span class="hint">${esc(t("timeline.daysHint"))}</span>${chartSwitch("days")}</div></div>
+          ${dayChartFor(chartMode("days"))}
+          ${seriesStats(days, (r) => ltr(String(r.day || "")), t("chart.dayPeak"))}
+        </div>
+        <div class="card chart-card">
+          <div class="card-head"><h3>${esc(t("timeline.months"))}</h3><div class="chart-tools"><span class="hint">${esc(t("timeline.monthsHint"))}</span>${chartSwitch("months")}</div></div>
+          ${monthChartFor(chartMode("months"))}
+          ${seriesStats(months, (r) => ltr(String(r.month || "")), t("chart.monthPeak"))}
+        </div>
+      </div>
+    </section>`;
+  }
+function qualityHtml(view) {
+    const d = view.data || {};
+    const st = d.stats || {};
+    const balanced = !!d.balanced;
+    const warnings = Array.isArray(d.warnings) ? d.warnings : [];
+    const residual = view.residual || {};
+    const rt = residual.tokens || {};
+    const c = (n) => ltr(compactLabel(n));
+    const item = (label, value, note, cls = "", persian = false) =>
+      `<div class="q-item ${cls}"><div class="q-label">${label}</div><div class="q-val${persian ? " persian" : ""}">${value}</div><div class="q-note">${note}</div></div>`;
+    const resItems = BUCKETS
+      .map((b) => ({ label: bucketLabel(b), value: Number(rt[b.key]) || 0, color: b.color }))
+      .filter((x) => x.value > 0);
+    const resTotal = resItems.reduce((s, x) => s + x.value, 0);
+    const mode = chartMode("quality");
+    const resChart = resItems.length
+      ? (mode === "hbar" ? hbarHtml(resItems, { limit: 5, aria: t("chart.qualityResidual") }) : donutHtml(resItems, { limit: 5, aria: t("chart.qualityResidual"), empty: t("chart.residualEmpty") }))
+      : emptyChart(t("chart.residualEmpty"));
+    const resShare = totalSafe(view) > 0 ? (resTotal / totalSafe(view)) * 100 : 0;
+    const failN = Number(st.failedResidualRows) || 0;
+    const unattrN = Number(st.unattributedResidualRows) || 0;
+    const rowItems = [
+      { label: t("chart.failed"), value: failN, color: KIND_META.failed.color },
+      { label: t("chart.unattributed"), value: unattrN, color: KIND_META.overhead.color },
+    ];
+    const rowsChart = rowItems.some((x) => x.value > 0)
+      ? hbarHtml(rowItems, { limit: 4, aria: t("chart.qualityRows") })
+      : emptyChart(t("chart.residualEmpty"));
+    return `<section id="quality" class="section">
+      <div class="section-head"><div>
+        <div class="eyebrow" dir="ltr">DATA QUALITY</div>
+        <h2>${esc(t("quality.title"))}</h2>
+        <p>${esc(t("quality.desc"))}</p>
+      </div></div>
+      <div class="card">
+        <div class="quality-grid">
+          ${item(esc(t("quality.sessions")), qty(st.sessionsTotal), t("quality.sessionsNote", { v2: c(st.v2Sessions), legacy: c(st.legacySessions) }))}
+          ${item(esc(t("quality.tokenRows")), qty(st.storedRows), t("quality.tokenRowsNote", { assistant: c(st.storedAssistantRows), compaction: c(st.storedCompactionRows) }))}
+          ${item(esc(t("quality.tokenless")), qty(st.tokenlessRows), t("quality.tokenlessNote", { err: c(st.tokenlessErrorRows) }))}
+          ${item(esc(t("quality.residual")), qty(residual.total), t("quality.residualNote", { input: c(rt.input), cache: c(rt.cacheRead), output: c(rt.output), reasoning: c(rt.reasoning) }))}
+          ${item(esc(t("quality.split")), `${qty(st.failedResidualRows)} + ${qty(st.unattributedResidualRows)}`, t("quality.splitNote", { failed: c(st.failedResidualRows), unattributed: c(st.unattributedResidualRows) }))}
+          ${item(esc(t("quality.toolParts")), qty(st.toolPartsTotal), t("quality.toolPartsNote", { parts: c(st.toolPartsWithoutTokens) }))}
+          ${item(esc(t("quality.orphans")), qty(st.orphanMessageRows), esc(t("quality.orphansNote")))}
+          ${item(esc(t("quality.balance")), esc(balanced ? t("quality.balanced") : t("quality.mismatch")), esc(t("quality.balanceNote")), balanced ? "ok" : "warn", true)}
+        </div>
+        <p class="quality-note">${t("quality.para")}</p>
+        ${warnings.length ? `<div class="warn-box"><b>${esc(t("quality.warnings"))}</b><br>${warnings.map(esc).join("<br>")}</div>` : ""}
+      </div>
+      <div class="grid-2 mt14">
+        <div class="card chart-card">
+          <div class="card-head"><h3>${esc(t("chart.qualityResidual"))}</h3>${chartSwitch("quality")}</div>
+          ${resChart}
+          <div class="chart-stats">
+            <span>${esc(t("quality.residual"))} <b>${qty(residual.total)}</b></span>
+            <span>${esc(t("chart.residualShare"))} <b>${pct(resShare)}%</b></span>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-head"><h3>${esc(t("chart.qualityRows"))}</h3><span class="hint">${esc(t("chart.qualityRowsHint"))}</span></div>
+          ${rowsChart}
+          <div class="chart-stats">
+            <span>${esc(t("chart.failed"))} <b>${qty(failN)}</b></span>
+            <span>${esc(t("chart.unattributed"))} <b>${qty(unattrN)}</b></span>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+  function totalSafe(view) {
+    return Number(view && view.totals && view.totals.total) || 0;
+  }
+  function openDrawer(id, title) {
+    state.drawer = { id, title: title || "" };
+    state.drawerAll = false;
+    state.drawerData = null;
+    state.drawerReturn = document.activeElement;
+    state.drawerSeq++;
+    if (state.drawerTimer) { clearTimeout(state.drawerTimer); state.drawerTimer = null; }
+    const overlay = $("#drawerOverlay");
+    const drawer = $("#drawer");
+    overlay.hidden = false;
+    drawer.hidden = false;
+    document.documentElement.classList.add("drawer-open");
+    requestAnimationFrame(() => { overlay.classList.add("show"); drawer.classList.add("show"); });
+    const titleEl = $("#drawerTitle");
+    if (titleEl) titleEl.textContent = title || t("session.untitled");
+    const subEl = $("#drawerSub");
+    if (subEl) subEl.innerHTML = ltr(id);
+    const body = $("#drawerBody");
+    if (body) body.innerHTML = `<div class="drawer-loading">${esc(t("drawer.loading"))}</div>`;
+    const closeBtn = $("#drawerClose");
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+    loadDrawer();
+  }
+
+  function closeDrawer() {
+    if (!state.drawer) return;
+    state.drawer = null;
+    state.drawerData = null;
+    state.drawerSeq++;
+    const overlay = $("#drawerOverlay");
+    const drawer = $("#drawer");
+    overlay.classList.remove("show");
+    drawer.classList.remove("show");
+    document.documentElement.classList.remove("drawer-open");
+    if (state.drawerTimer) clearTimeout(state.drawerTimer);
+    state.drawerTimer = setTimeout(() => {
+      overlay.hidden = true;
+      drawer.hidden = true;
+      state.drawerTimer = null;
+    }, 190);
+    const back = state.drawerReturn;
+    state.drawerReturn = null;
+    if (back && typeof back.focus === "function" && document.contains(back)) {
+      try { back.focus({ preventScroll: true }); } catch {}
+    }
+  }
+
+  async function loadDrawer() {
+    const d = state.drawer;
+    if (!d) return;
+    const seq = ++state.drawerSeq;
+    const params = new URLSearchParams();
+    params.set("session", d.id);
+    const allTime = state.drawerAll || isAllRange();
+    if (allTime) params.set("range", "all");
+    else applyRangeToParams(params);
+    const body = $("#drawerBody");
+    if (body) body.innerHTML = `<div class="drawer-loading">${esc(t("drawer.loading"))}</div>`;
+    try {
+      const res = await fetch("/api/report?" + params.toString(), { cache: "no-store" });
+      const data = await res.json().catch(() => ({}));
+      if (seq !== state.drawerSeq || !state.drawer || state.drawer.id !== d.id) return;
+      if (!res.ok) throw new Error(data.error || "HTTP " + res.status);
+      renderDrawer(data);
+    } catch (err) {
+      if (seq === state.drawerSeq && state.drawer && state.drawer.id === d.id && body) {
+        body.innerHTML = `<div class="drawer-error">${esc(t("drawer.error", { msg: err && err.message ? err.message : err }))}</div>`;
+      }
+    }
+  }
+
+function renderDrawer(view) {
+    const d = state.drawer;
+    if (!d) return;
+    state.drawerData = view;
+    const rows = view.bySession || [];
+    const session = rows.find((s) => s.sessionId === d.id) || rows[0] || null;
+    const total = Number(view.totals && view.totals.total) || 0;
+    const tokens = (view.totals && view.totals.tokens) || {};
+    const titleEl = $("#drawerTitle");
+    if (titleEl) titleEl.textContent = (session && session.title) || d.title || t("session.untitled");
+    const subEl = $("#drawerSub");
+    if (subEl) {
+      const chips = session
+        ? `<span class="chip" dir="auto">${esc(session.project || "—")}</span><span class="chip" dir="auto">${esc(session.agent || "—")}</span>`
+        : "";
+      subEl.innerHTML = `${ltr(d.id)} ${chips}`;
+    }
+    const allTime = state.drawerAll || isAllRange();
+    const rangeText = allTime ? t("drawer.rangeFull") : t("drawer.rangeSel", { range: rangeLabel() });
+    const toggle = !isAllRange()
+      ? `<button type="button" class="mini-btn" data-drawer-toggle>${esc(allTime ? t("drawer.toggleSel") : t("drawer.toggleAll"))}</button>`
+      : "";
+    const days = [...(view.byDay || [])]
+      .filter((x) => x.day && x.day !== "unknown")
+      .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : 0))
+      .slice(-14);
+    const dayItems = days.map((x) => ({
+      label: String(x.day || "").slice(5),
+      value: Number(x.total) || 0,
+      title: t("drawer.dayTitle", { day: x.day, total: compactTitleText(x.total) }),
+    }));
+    const drawerMode = chartMode("drawerDays");
+    const dayChart = days.length
+      ? (drawerMode === "column"
+          ? columnChartSvg(dayItems, { color: "#f5a524", maxLabels: 7, aria: t("drawer.daysInSession") })
+          : areaChartSvg(dayItems, { color: "#f5a524", gid: "drawer", maxLabels: 7, aria: t("drawer.daysInSession") }))
+      : "";
+    const bucketItems = BUCKETS
+      .map((b) => ({ label: bucketLabel(b), value: Number(tokens[b.key]) || 0, color: b.color }))
+      .filter((x) => x.value > 0);
+    const bucketTotal = bucketItems.reduce((s, x) => s + x.value, 0);
+    const dom = [...bucketItems].sort((a, b) => b.value - a.value)[0] || { label: "", value: 0 };
+    const donut = bucketItems.length
+      ? donutHtml(bucketItems, {
+          limit: 5,
+          aria: t("stack.aria"),
+          centerBig: pct(bucketTotal > 0 ? (dom.value / bucketTotal) * 100 : 0) + "%",
+          centerSmall: dom.label,
+        })
+      : stackBar(tokens, total);
+    const body = $("#drawerBody");
+    if (!body) return;
+    body.innerHTML = `
+      <div class="drawer-rangebar"><span>${esc(rangeText)}</span>${toggle}</div>
+      <div class="drawer-summary">
+        <div class="drawer-total"><span>${qty(total)}</span><small>${esc(t("drawer.unit"))}</small></div>
+        <div class="drawer-subline">${t("drawer.counts", {
+          rows: qty((view.counts && view.counts.rowsIncluded) || 0),
+          atoms: qty((view.counts && view.counts.atoms) || 0),
+          sessions: qty((view.counts && view.counts.sessionsIncluded) || 0),
+        })}</div>
+        <div class="drawer-viz">${donut}</div>
+      </div>
+      <div class="drawer-block">
+        <h3>${esc(t("drawer.byTask"))}</h3>
+        ${purposeTableHtml(view.byPurpose || [], total)}
+      </div>
+      <div class="drawer-block">
+        <h3>${esc(t("drawer.modelsInSession"))}</h3>
+        ${modelTableHtml(view.byModel || [], total)}
+      </div>
+      ${dayChart ? `<div class="drawer-block"><div class="card-head"><h3>${esc(t("drawer.daysInSession"))}</h3>${chartSwitch("drawerDays")}</div>${dayChart}</div>` : ""}
+    `;
+  }
+  function setLoading(on) {
+    const bar = $("#loading");
+    if (bar) bar.classList.toggle("on", !!on);
+    const dash = $("#dashboard");
+    if (dash) dash.style.opacity = on ? "0.62" : "";
+  }
+
+  function refreshEveryLabel() {
+    const sec = Math.round(state.refreshMs / 1000);
+    if (sec >= 60 && sec % 60 === 0) return t("refresh.everyMin", { n: locNum(sec / 60) });
+    return t("refresh.every", { n: locNum(sec) });
+  }
+
+  function applyRefreshPhase() {
+    const pill = $("#syncPill"), lbl = $("#syncLabel");
+    const phase = state.refreshPhase || "idle";
+    if (pill) {
+      pill.classList.toggle("loading", phase === "loading");
+      pill.classList.toggle("flash", phase === "flash");
+      pill.classList.toggle("off", phase === "idle" && !state.auto);
+    }
+    if (lbl) {
+      lbl.textContent = phase === "loading" ? t("refresh.loading")
+        : phase === "flash" ? t("refresh.flash")
+        : state.auto ? refreshEveryLabel() : t("refresh.off");
+    }
+    const btn = $("#refreshBtn");
+    if (btn) btn.classList.toggle("loading", phase === "loading");
+    const box = $("#refreshBox");
+    if (box) box.classList.toggle("off", !state.auto);
+    const live = $("#refreshLive");
+    if (live) live.textContent = phase === "loading" ? t("refresh.loading") : phase === "flash" ? t("refresh.flash") : "";
+  }
+
+  function setRefreshPhase(mode) {
+    state.refreshPhase = mode;
+    applyRefreshPhase();
+  }
+
+  function flashRefresh() {
+    clearTimeout(state.flashTimer);
+    setRefreshPhase("flash");
+    state.flashTimer = setTimeout(() => {
+      state.flashTimer = null;
+      if (state.refreshPhase === "flash") setRefreshPhase("idle");
+    }, 1100);
+  }
+
+  function rescheduleAuto() {
+    if (state.autoTimer) { clearInterval(state.autoTimer); state.autoTimer = null; }
+    if (!state.auto) return;
+    state.autoTimer = setInterval(() => {
+      if (state.auto && !document.hidden) loadReport();
+    }, state.refreshMs);
+  }
+
+  function setRefreshMs(ms) {
+    const next = clampRefresh(ms);
+    const changed = next !== state.refreshMs;
+    state.refreshMs = next;
+    if (changed) {
+      saveRefreshMs();
+      rescheduleAuto();
+    }
+    syncRefreshUI();
+  }
+
+  function syncRefreshUI() {
+    const sec = Math.round(state.refreshMs / 1000);
+    const chips = $$("#intervalChips button");
+    let presetHit = false;
+    chips.forEach((b) => {
+      const on = Number(b.getAttribute("data-interval")) === sec;
+      if (on) presetHit = true;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    const inp = $("#intervalCustom");
+    if (inp) {
+      inp.classList.toggle("custom-on", !presetHit);
+      if (document.activeElement !== inp) inp.value = presetHit ? "" : locNum(sec);
+    }
+    applyRefreshPhase();
+  }
+
+  let aboutPrevFocus = null;
+  function openAbout() {
+    if (state.aboutOpen) return;
+    const modal = $("#aboutModal"), overlay = $("#aboutOverlay");
+    if (!modal || !overlay) return;
+    state.aboutOpen = true;
+    const active = document.activeElement;
+    aboutPrevFocus = active && active !== document.body && active !== document.documentElement ? active : $("#aboutBtn");
+    overlay.hidden = false;
+    modal.hidden = false;
+    document.documentElement.classList.add("about-open");
+    requestAnimationFrame(() => {
+      if (!state.aboutOpen) return;
+      overlay.classList.add("show");
+      modal.classList.add("show");
+    });
+    const close = $("#aboutClose");
+    if (close) close.focus();
+  }
+
+  function closeAbout() {
+    if (!state.aboutOpen) return;
+    const modal = $("#aboutModal"), overlay = $("#aboutOverlay");
+    state.aboutOpen = false;
+    document.documentElement.classList.remove("about-open");
+    if (overlay) overlay.classList.remove("show");
+    if (modal) modal.classList.remove("show");
+    setTimeout(() => {
+      if (state.aboutOpen) return;
+      if (overlay) overlay.hidden = true;
+      if (modal) modal.hidden = true;
+    }, 200);
+    if (aboutPrevFocus && typeof aboutPrevFocus.focus === "function") aboutPrevFocus.focus();
+  }
+
+  function trapFocus(e, container) {
+    const focusables = [...container.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+      .filter((el) => el.getClientRects().length > 0);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (!container.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  function updateNav() {
+    const links = $$("#sideNav a");
+    const mainEl = $("#main");
+    if (!links.length || !mainEl) return;
+    const top0 = mainEl.getBoundingClientRect().top;
+    let current = links[0].getAttribute("href").slice(1);
+    for (const a of links) {
+      const id = a.getAttribute("href").slice(1);
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.getBoundingClientRect().top - top0 <= 150) current = id;
+    }
+    if (mainEl.scrollTop + mainEl.clientHeight >= mainEl.scrollHeight - 6) {
+      current = links[links.length - 1].getAttribute("href").slice(1);
+    }
+    links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+  }
+
+  function updateSessionsTable() {
+    if (!state.data) return;
+    const list = getFilteredSessions();
+    const body = $("#sessionsBody");
+    if (body) body.innerHTML = sessionRowsHtml(list);
+    const count = $("#sessionCount");
+    if (count) count.innerHTML = t("sessions.count", { shown: qty(list.length), total: qty((state.data.bySession || []).length) });
+  }
+
+  function applyTheme() {
+    document.documentElement.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f3f4f6" : "#090a0c");
+    const label = $("#themeToggleLabel");
+    if (label) label.textContent = theme === "dark" ? t("theme.toLight") : t("theme.toDark");
+    const ico = $("#themeToggleIcon");
+    if (ico) ico.textContent = theme === "dark" ? "☀" : "☾";
+    const btn = $("#themeToggle");
+    if (btn) btn.setAttribute("aria-label", t("theme.aria"));
+  }
+
+  function applyStatic() {
+    $$("[data-i18n]").forEach((el) => { el.textContent = t(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    $$("[data-i18n-placeholder]").forEach((el) => { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder"))); });
+    const langBtn = $("#langToggle");
+    if (langBtn) {
+      langBtn.textContent = t("lang.switch");
+      langBtn.setAttribute("lang", lang === "fa" ? "en" : "fa");
+      langBtn.setAttribute("aria-label", t("lang.aria"));
+    }
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+    applyStatic();
+    applyTheme();
+    if (state.data) render();
+    if (state.drawer && state.drawerData) renderDrawer(state.drawerData);
+    syncRefreshUI();
+  }
+
+  function render() {
+    const view = state.data;
+    if (!view) return;
+    const active = document.activeElement;
+    const activeId = active && active.id === "sessionSearch" ? "sessionSearch" : null;
+    let selStart = null, selEnd = null;
+    if (activeId) { try { selStart = active.selectionStart; selEnd = active.selectionEnd; } catch {} }
+    syncRangeUI();
+    const autoEl = $("#autoRefresh");
+    if (autoEl) autoEl.checked = state.auto;
+    const titleEl = $("#pageTitle");
+    if (titleEl) titleEl.textContent = pageTitleFor();
+    const subEl = $("#pageSub");
+    if (subEl) subEl.innerHTML = rangeInfoHtml(view);
+    const snapEl = $("#snapInfo");
+    if (snapEl) {
+      const when = ltr(fmtClock(state.lastLoaded || view.meta.asOf));
+      const size = ltr(fmtBytes(view.meta.dbSize));
+      const sessions = qty((view.scope && view.scope.sessionsTotal) || 0);
+      const snapAt = ltr(fmtLocal(view.meta.asOf));
+      snapEl.innerHTML = `${t("snap.lastRead", { time: when })}<br>${t("snap.db", { size, sessions })}<br>${t("snap.snapshot", { time: snapAt })}`;
+    }
+    document.title = `TokenLens — ${compactLabel(view.totals.total)}`;
+    const dash = $("#dashboard");
+    if (dash) {
+      dash.innerHTML = [
+        heroHtml(view),
+        whereHtml(view),
+        sessionsHtml(view),
+        modelsSectionHtml(view),
+        projectsSectionHtml(view),
+        timelineHtml(view),
+        qualityHtml(view),
+      ].join("\n");
+    }
+    if (activeId) {
+      const el = document.getElementById(activeId);
+      if (el) {
+        el.focus({ preventScroll: true });
+        if (selStart != null) { try { el.setSelectionRange(selStart, selEnd); } catch {} }
+      }
+    }
+    updateNav();
+  }
+
+  async function loadReport() {
+    if (state.inFlight) return;
+    state.inFlight = true;
+    const seq = ++state.reqSeq;
+    setLoading(true);
+    setRefreshPhase("loading");
+    let ok = false;
+    try {
+      const res = await fetch(reportUrl(), { cache: "no-store" });
+      const data = await res.json().catch(() => ({}));
+      if (seq !== state.reqSeq) return;
+      if (!res.ok) throw new Error(data.error || "HTTP " + res.status);
+      state.data = data;
+      state.lastLoaded = Date.now();
+      const box = $("#errorBox");
+      if (box) { box.hidden = true; box.textContent = ""; }
+      render();
+      ok = true;
+    } catch (err) {
+      if (seq !== state.reqSeq) return;
+      const box = $("#errorBox");
+      if (box) {
+        box.hidden = false;
+        box.textContent = t("err.report", { msg: err && err.message ? err.message : String(err) });
+      }
+    } finally {
+      if (seq === state.reqSeq) {
+        state.inFlight = false;
+        setLoading(false);
+        if (ok) flashRefresh();
+        else setRefreshPhase("idle");
+      }
+    }
+  }
+
+  function showLocalError(message) {
+    const box = $("#errorBox");
+    if (!box) return;
+    box.hidden = false;
+    box.textContent = message;
+  }
+
+  function sessionTitleFromState(id) {
+    const rows = (state.data && state.data.bySession) || [];
+    const hit = rows.find((s) => s.sessionId === id);
+    return hit && hit.title ? hit.title : "";
+  }
+
+
+  function bindEvents() {
+    $$("#rangeGrid button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.range = btn.dataset.range || "all";
+        state.from = "";
+        state.until = "";
+        syncRangeUI();
+        loadReport();
+      });
+    });
+
+    const fromInput = $("#fromInput");
+    const untilInput = $("#untilInput");
+    const applyDates = $("#applyDates");
+    const clearDates = $("#clearDates");
+    if (applyDates) {
+      applyDates.addEventListener("click", () => {
+        const from = fromInput ? String(fromInput.value || "").trim() : "";
+        const until = untilInput ? String(untilInput.value || "").trim() : "";
+        if (from && until && from > until) {
+          showLocalError(t("err.dates"));
+          return;
+        }
+        if (!from && !until) {
+          state.range = "all";
+          state.from = "";
+          state.until = "";
+        } else {
+          state.range = "";
+          state.from = from;
+          state.until = until;
+        }
+        syncRangeUI();
+        loadReport();
+      });
+    }
+    if (clearDates) {
+      clearDates.addEventListener("click", () => {
+        state.range = "all";
+        state.from = "";
+        state.until = "";
+        syncRangeUI();
+        loadReport();
+      });
+    }
+
+    const autoEl = $("#autoRefresh");
+    if (autoEl) autoEl.addEventListener("change", () => {
+      state.auto = !!autoEl.checked;
+      if (state.auto && Date.now() - state.lastLoaded >= state.refreshMs) loadReport();
+      rescheduleAuto();
+      applyRefreshPhase();
+    });
+
+    const refresh = () => loadReport();
+    const refreshBtn = $("#refreshBtn");
+    if (refreshBtn) refreshBtn.addEventListener("click", refresh);
+
+    const chips = $("#intervalChips");
+    if (chips) chips.addEventListener("click", (e) => {
+      const btn = e.target.closest && e.target.closest("button[data-interval]");
+      if (!btn) return;
+      setRefreshMs(Number(btn.getAttribute("data-interval")) * 1000);
+    });
+    const intervalInput = $("#intervalCustom");
+    const intervalApply = $("#intervalApply");
+    const applyCustomInterval = () => {
+      if (!intervalInput) return;
+      const raw = fromLocDigits(String(intervalInput.value || "").trim());
+      const sec = Number(raw);
+      if (!/^\d+$/.test(raw) || !Number.isFinite(sec) || sec < 1 || sec > 3600) {
+        intervalInput.setAttribute("aria-invalid", "true");
+        showLocalError(t("err.interval"));
+        if (typeof intervalInput.reportValidity === "function") intervalInput.reportValidity();
+        intervalInput.focus();
+        return;
+      }
+      const wasInvalid = intervalInput.getAttribute("aria-invalid") === "true";
+      intervalInput.removeAttribute("aria-invalid");
+      if (wasInvalid) {
+        const box = $("#errorBox");
+        if (box) { box.hidden = true; box.textContent = ""; }
+      }
+      intervalInput.value = "";
+      intervalInput.blur();
+      setRefreshMs(sec * 1000);
+    };
+    if (intervalApply) intervalApply.addEventListener("click", applyCustomInterval);
+    if (intervalInput) intervalInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); applyCustomInterval(); }
+    });
+
+    const aboutBtn = $("#aboutBtn");
+    if (aboutBtn) aboutBtn.addEventListener("click", openAbout);
+    const aboutClose = $("#aboutClose");
+    if (aboutClose) aboutClose.addEventListener("click", closeAbout);
+    const aboutOverlay = $("#aboutOverlay");
+    if (aboutOverlay) aboutOverlay.addEventListener("click", closeAbout);
+
+    const themeBtn = $("#themeToggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        theme = theme === "dark" ? "light" : "dark";
+        store.set("tl.theme", theme);
+        applyTheme();
+      });
+    }
+    const langBtn = $("#langToggle");
+    if (langBtn) {
+      langBtn.addEventListener("click", () => {
+        lang = lang === "fa" ? "en" : "fa";
+        store.set("tl.lang", lang);
+        applyLang();
+      });
+    }
+
+    $$("#sideNav a").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const id = a.getAttribute("href");
+        const target = id ? document.querySelector(id) : null;
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        $$("#sideNav a").forEach((x) => x.classList.toggle("active", x === a));
+      });
+    });
+
+    const mainEl = $("#main");
+    if (mainEl) mainEl.addEventListener("scroll", updateNav, { passive: true });
+
+    const dash = $("#dashboard");
+    if (dash) {
+      dash.addEventListener("input", (e) => {
+        if (e.target && e.target.id === "sessionSearch") {
+          state.search = e.target.value;
+          updateSessionsTable();
+        }
+      });
+      dash.addEventListener("click", (e) => {
+        const sw = e.target.closest && e.target.closest("[data-chart-set]");
+        if (sw) {
+          state.charts[sw.getAttribute("data-chart-set")] = sw.getAttribute("data-chart-mode");
+          saveChartPrefs();
+          render();
+          return;
+        }
+        const row = e.target.closest("tr[data-session-id]");
+        if (!row) return;
+        const id = row.getAttribute("data-session-id");
+        if (!id) return;
+        openDrawer(id, row.getAttribute("data-session-title") || sessionTitleFromState(id));
+      });
+      dash.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const row = e.target.closest && e.target.closest("tr[data-session-id]");
+        if (!row) return;
+        e.preventDefault();
+        const id = row.getAttribute("data-session-id");
+        if (!id) return;
+        openDrawer(id, row.getAttribute("data-session-title") || sessionTitleFromState(id));
+      });
+    }
+
+    const drawerBody = $("#drawerBody");
+    if (drawerBody) {
+      drawerBody.addEventListener("click", (e) => {
+        const sw = e.target.closest && e.target.closest("[data-chart-set]");
+        if (sw) {
+          state.charts[sw.getAttribute("data-chart-set")] = sw.getAttribute("data-chart-mode");
+          saveChartPrefs();
+          if (state.drawerData) renderDrawer(state.drawerData);
+          return;
+        }
+        const btn = e.target.closest && e.target.closest("[data-drawer-toggle]");
+        if (!btn) return;
+        state.drawerAll = !state.drawerAll;
+        loadDrawer();
+      });
+    }
+
+    const overlay = $("#drawerOverlay");
+    if (overlay) overlay.addEventListener("click", closeDrawer);
+    const drawerClose = $("#drawerClose");
+    if (drawerClose) drawerClose.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (state.aboutOpen) {
+        if (e.key === "Escape") { e.preventDefault(); closeAbout(); return; }
+        if (e.key === "Tab") {
+          const modal = $("#aboutModal");
+          if (modal) trapFocus(e, modal);
+        }
+        return;
+      }
+      if (!state.drawer) return;
+      if (e.key === "Escape") { closeDrawer(); return; }
+      if (e.key !== "Tab") return;
+      const drawer = $("#drawer");
+      if (drawer) trapFocus(e, drawer);
+    });
+  }
+
+    function init() {
+    bindEvents();
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+    applyStatic();
+    applyTheme();
+    syncRangeUI();
+    syncRefreshUI();
+    rescheduleAuto();
+    loadReport();
+    setInterval(() => {
+      fetch("/api/ping", { cache: "no-store" }).catch(() => {});
+    }, 20000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && state.auto && Date.now() - state.lastLoaded >= state.refreshMs) loadReport();
+    });
+  }
+
+  init();
+})();
+
+</script>
+</body>
+</html>
