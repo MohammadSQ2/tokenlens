@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>TokenLens Widget</title>
+<style>
+@font-face{font-family:"Vazirmatn";src:url("/fonts/Vazirmatn-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("/fonts/Vazirmatn-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url("/fonts/Geist-Variable.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+:root{
+  color-scheme:dark;
+  --bg:#101216; --border:#2a2f3a; --text:#f2f2f0; --muted:#9aa0ac; --dim:#7f8796; --accent:#f5a524;
+  --shadow:0 14px 34px rgba(0,0,0,.55);
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#ffffff; --border:#d3d8e0; --text:#111418; --muted:#566070; --dim:#6b7482; --accent:#b45309;
+  --shadow:0 14px 30px rgba(15,23,42,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+body{font-family:"Vazirmatn","Segoe UI",Tahoma,sans-serif;color:var(--text);user-select:none;-webkit-user-select:none}
+.card{
+  position:absolute;inset:4px;display:flex;flex-direction:column;justify-content:space-between;
+  padding:8px 11px 9px;border-radius:14px;background:var(--bg);border:1px solid var(--border);
+  box-shadow:var(--shadow);cursor:grab;overflow:hidden;
+}
+.card:active{cursor:grabbing}
+.card::before{
+  content:"";position:absolute;inset-inline-start:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;
+  background:var(--accent);opacity:.85;
+}
+html[dir="ltr"] .card::before{border-radius:3px 0 0 3px}
+.top{display:flex;align-items:center;gap:6px;min-width:0;font-size:10.5px;line-height:1.2;color:var(--muted)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 8px var(--accent)}
+.lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.close{
+  flex:none;width:18px;height:18px;border:none;border-radius:6px;background:transparent;color:var(--dim);
+  font-size:13px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;
+}
+.close:hover{background:rgba(128,128,128,.18);color:var(--text)}
+.val{display:flex;align-items:baseline;gap:6px;direction:ltr;unicode-bidi:isolate;min-width:0}
+.num{font-family:"Geist","Vazirmatn","Segoe UI",sans-serif;font-size:27px;font-weight:700;line-height:1;letter-spacing:-.6px;color:var(--text)}
+.unit{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.exact{font-family:"Geist","Vazirmatn",monospace;font-size:9.5px;line-height:1.2;color:var(--dim);direction:ltr;unicode-bidi:isolate;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:11px}
+html[dir="rtl"] .exact{text-align:right}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="top">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="lbl" id="lbl" dir="auto">TokenLens</span>
+    <button class="close" id="closeBtn" type="button" title="Close widget">×</button>
+  </div>
+  <div class="val"><span class="num" id="num">—</span><span class="unit" id="unit">tokens</span></div>
+  <div class="exact" id="exact"></div>
+</div>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const root = document.documentElement;
+  const SCOPES = ["7d", "today", "30d", "all", "session"];
+  const UNITS = ["", "K", "M", "B", "T"];
+  const T = {
+    fa: {
+      unit: "توکن",
+      close: "بستن ویجت",
+      loading: "در حال خواندن…",
+      empty: "داده‌ای ثبت نشده",
+      err: "خطا در خواندن داده",
+      scopes: { "7d": "۷ روز اخیر", today: "امروز", "30d": "۳۰ روز اخیر", all: "کل تاریخچه", session: "سشن" },
+    },
+    en: {
+      unit: "tokens",
+      close: "Hide widget",
+      loading: "Loading…",
+      empty: "No data yet",
+      err: "Failed to load",
+      scopes: { "7d": "Last 7 days", today: "Today", "30d": "Last 30 days", all: "All time", session: "Session" },
+    },
+  };
+  const t = (key) => (T[root.lang] || T.fa)[key] || key;
+
+  function readJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      const obj = raw ? JSON.parse(raw) : null;
+      return obj && typeof obj === "object" ? obj : fallback;
+    } catch (e) { return fallback; }
+  }
+  function readCfg() {
+    const c = readJson("tl.widget", {});
+    return {
+      enabled: !!c.enabled,
+      scope: SCOPES.includes(c.scope) ? c.scope : "7d",
+      sessionId: typeof c.sessionId === "string" ? c.sessionId : "",
+    };
+  }
+  function compactParts(input) {
+    let n = Number(input);
+    if (!Number.isFinite(n)) n = 0;
+    const exact = Math.round(n).toLocaleString("en-US");
+    const negative = n < 0;
+    let m = Math.abs(n);
+    if (m < 1000) return { number: (negative ? "-" : "") + exact, suffix: "", exact };
+    let tier = 0;
+    while (m >= 1000 && tier < UNITS.length - 1) { m /= 1000; tier++; }
+    let digits = m < 10 ? 2 : m < 100 ? 1 : 0;
+    const rounded = Number(m.toFixed(digits));
+    if (rounded >= 1000 && tier < UNITS.length - 1) {
+      m /= 1000; tier++;
+      digits = m < 10 ? 2 : m < 100 ? 1 : 0;
+    }
+    let number = String(Number(m.toFixed(digits)));
+    if (!number) number = "0";
+    if (negative) number = "-" + number;
+    return { number, suffix: UNITS[tier], exact };
+  }
+
+  function lang() {
+    return localStorage.getItem("tl.lang") === "en" ? "en" : "fa";
+  }
+  function theme() {
+    return localStorage.getItem("tl.theme") === "light" ? "light" : "dark";
+  }
+
+  function applyChrome() {
+    const l = lang();
+    root.lang = l;
+    root.dir = l === "fa" ? "rtl" : "ltr";
+    root.dataset.theme = theme();
+    $("closeBtn").title = t("close");
+    $("closeBtn").setAttribute("aria-label", t("close"));
+  }
+
+  function setState(kind, labelText, compactText, exactText) {
+    $("lbl").textContent = labelText;
+    $("num").textContent = kind === "value" ? compactText : "—";
+    $("unit").textContent = kind === "value" ? t("unit") : "";
+    $("exact").textContent = exactText || "";
+  }
+
+  let seq = 0;
+  let timer = null;
+  let lastFetch = 0;
+
+  async function refresh(force) {
+    applyChrome();
+    const cfg = readCfg();
+    const l = lang();
+    const scopeLabel = (T[l] || T.fa).scopes[cfg.scope] || "TokenLens";
+    const core = window.__TAURI__ && window.__TAURI__.core;
+    if (!core || typeof core.invoke !== "function") {
+      setState("empty", scopeLabel, "", t("empty"));
+      return;
+    }
+    const now = Date.now();
+    if (!force && now - lastFetch < 4000) return;
+    lastFetch = now;
+    const mySeq = ++seq;
+    let query = "range=" + encodeURIComponent(cfg.scope === "session" ? "all" : cfg.scope);
+    if (cfg.scope === "session" && cfg.sessionId) query += "&session=" + encodeURIComponent(cfg.sessionId);
+    if (!force && !$("num").textContent) setState("loading", scopeLabel, "", t("loading"));
+    try {
+      const data = await core.invoke("report", { query });
+      if (mySeq !== seq) return;
+      const total = Number(data && data.totals && data.totals.total) || 0;
+      let label = scopeLabel;
+      if (cfg.scope === "session") {
+        const rows = (data && data.bySession) || [];
+        const hit = rows.find((s) => s.sessionId === cfg.sessionId) || rows[0];
+        label = (hit && hit.title) || scopeLabel;
+      }
+      const p = compactParts(total);
+      setState("value", label, p.number + p.suffix, p.exact + " " + t("unit"));
+    } catch (e) {
+      if (mySeq !== seq) return;
+      setState("error", scopeLabel, "", t("err"));
+    }
+  }
+
+  function schedule() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => {
+      if (!document.hidden) refresh(false);
+    }, 10000);
+  }
+
+  function win() {
+    try { return window.__TAURI__ && window.__TAURI__.window ? window.__TAURI__.window.getCurrentWindow() : null; } catch (e) { return null; }
+  }
+
+  $("closeBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    try {
+      const cfg = readCfg();
+      cfg.enabled = false;
+      localStorage.setItem("tl.widget", JSON.stringify(cfg));
+    } catch (err) {}
+    try {
+      const core = window.__TAURI__ && window.__TAURI__.core;
+      if (core && core.invoke) core.invoke("widget_set_visible", { visible: false }).catch(() => {});
+    } catch (err) {}
+  });
+
+  // Drag anywhere on the card except the close button.
+  $("card").addEventListener("mousedown", (e) => {
+    if (e.button !== 0 || (e.target.closest && e.target.closest("button"))) return;
+    const w = win();
+    if (!w || typeof w.startDragging !== "function") return;
+    e.preventDefault();
+    w.startDragging().catch(() => {});
+  });
+
+  // Restore the last dragged position (physical pixels, works across DPI scaling).
+  (async () => {
+    try {
+      const w = win();
+      const api = window.__TAURI__ && window.__TAURI__.dpi;
+      if (!w || !api || !api.PhysicalPosition) return;
+      const raw = localStorage.getItem("tl.widget.pos");
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return;
+      await w.setPosition(new api.PhysicalPosition(Math.round(p.x), Math.round(p.y)));
+    } catch (e) {}
+  })();
+
+  // Persist the position every time the window is moved (dragged or repositioned by OS).
+  (() => {
+    try {
+      const w = win();
+      if (!w || typeof w.onMoved !== "function") return;
+      w.onMoved((e) => {
+        try {
+          const p = e && e.payload ? e.payload : null;
+          if (p && Number.isFinite(p.x) && Number.isFinite(p.y)) {
+            localStorage.setItem("tl.widget.pos", JSON.stringify({ x: p.x, y: p.y }));
+          }
+        } catch (err) {}
+      });
+    } catch (e) {}
+  })();
+
+  window.addEventListener("storage", (e) => {
+    if (!e || !e.key) return;
+    if (e.key === "tl.widget" || e.key === "tl.lang" || e.key === "tl.theme") refresh(true);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refresh(true);
+  });
+  applyChrome();
+  refresh(true);
+  schedule();
+})();
+</script>
+</body>
+</html>

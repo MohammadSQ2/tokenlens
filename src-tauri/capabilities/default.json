@@ -1,7 +1,12 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Default capability for the TokenLens main window",
-  "windows": ["main"],
-  "permissions": ["core:default"]
+  "description": "Default capability for the TokenLens main and widget windows",
+  "windows": ["main", "widget"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-set-position",
+    "notification:default"
+  ]
 }

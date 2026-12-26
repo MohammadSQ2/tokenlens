@@ -622,6 +622,63 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
 
 .custom-interval input[aria-invalid="true"]{border-color:var(--warn-ink);background:var(--warn-bg-soft);color:var(--warn-ink)}
 
+/* ===== desktop widget popover ===== */
+.top-pop-wrap{position:relative;display:inline-flex}
+.ghost-btn.on{border-color:var(--accent-border);color:var(--accent-ink);background:var(--accent-soft)}
+.pop-panel{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:60;width:280px;background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--border);border-radius:14px;box-shadow:var(--drawer-shadow);padding:13px 14px;display:flex;flex-direction:column;gap:10px;text-align:start}
+.pop-panel[hidden]{display:none}
+.pop-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pop-title{font-size:12.5px;font-weight:700;color:var(--text-strong)}
+.pop-row{display:flex;flex-direction:column;gap:4px}
+.pop-row[hidden]{display:none}
+.pop-label{font-size:10.5px;color:var(--muted)}
+.pop-check{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);cursor:pointer}
+.pop-check input{accent-color:var(--accent);width:15px;height:15px;margin:0}
+.pop-select{appearance:none;width:100%;border:1px solid var(--border);background:var(--surface-1);color:var(--text);border-radius:8px;padding:6px 9px;font-size:12px;font-family:inherit;cursor:pointer}
+.pop-select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pop-hint{margin:0;font-size:10.5px;line-height:1.8;color:var(--dim)}
+.pop-hint[hidden]{display:none}
+
+/* ===== per-session alerts ===== */
+.alert-cell{width:34px;text-align:center}
+html[dir="ltr"] .alert-cell{text-align:center}
+.bell-btn{appearance:none;width:26px;height:26px;display:inline-grid;place-items:center;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--dim);cursor:pointer;padding:0}
+.bell-btn:hover{color:var(--text-strong);background:var(--control-bg);border-color:var(--border-soft)}
+.bell-btn svg{width:14px;height:14px;display:block}
+.bell-btn.on{color:var(--accent-ink);background:var(--accent-soft);border-color:var(--accent-border)}
+.bell-btn.on.over{color:#fff;background:#dc2626;border-color:#b91c1c}
+.alert-modal{position:fixed;z-index:131;top:50%;left:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 28px));background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--border);border-radius:16px;box-shadow:var(--drawer-shadow);padding:18px 20px 16px;display:flex;flex-direction:column;gap:11px}
+.alert-modal[hidden]{display:none}
+.alert-modal-head h3{margin:0 0 4px;font-size:15px;color:var(--text-strong)}
+.alert-sess{font-size:11.5px;color:var(--muted);line-height:1.7;word-break:break-word}
+.alert-sess b{color:var(--text-strong)}
+.alert-usage{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--muted)}
+.alert-usage b{color:var(--text-strong)}
+.alert-input{width:100%;border:1px solid var(--border);background:var(--surface-1);color:var(--text);border-radius:9px;padding:8px 10px;font-family:var(--num);font-size:13px;direction:ltr;text-align:left;box-sizing:border-box}
+.alert-input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent-border)}
+.alert-chips{display:flex;flex-wrap:wrap;gap:6px}
+.alert-chip{appearance:none;border:1px solid var(--border);background:var(--surface-1);color:var(--ink-2);border-radius:99px;padding:3px 10px;font-size:11px;cursor:pointer;font-family:var(--num);direction:ltr}
+.alert-chip:hover{border-color:var(--accent-border);color:var(--accent-ink)}
+.alert-hint{margin:0;font-size:10.5px;line-height:1.8;color:var(--dim)}
+.alert-err{font-size:11px;color:#ef4444;min-height:14px}
+.alert-actions{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.alert-actions-end{display:flex;gap:8px}
+.alert-btn{appearance:none;border:1px solid var(--border);background:var(--surface-1);color:var(--ink-2);border-radius:9px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.alert-btn:hover{border-color:var(--border-strong);color:var(--text-strong)}
+.alert-btn.primary{background:var(--accent);border-color:var(--accent);color:#161006}
+.alert-btn.primary:hover{filter:brightness(1.07);color:#161006}
+.alert-btn.danger{color:#ef4444;border-color:rgba(239,68,68,.4)}
+.alert-btn.danger:hover{border-color:#ef4444;color:#ef4444}
+.alert-btn[hidden]{display:none}
+
+/* ===== toast ===== */
+.toast-wrap{position:fixed;inset-inline-end:18px;bottom:18px;z-index:200;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;max-width:min(370px,calc(100vw - 36px));background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--accent-border);border-inline-start:3px solid var(--accent);border-radius:12px;box-shadow:var(--drawer-shadow);padding:10px 12px;animation:toastIn .22s ease}
+.toast b{display:block;font-size:12px;color:var(--text-strong);margin-bottom:2px}
+.toast span{font-size:11.5px;color:var(--muted);line-height:1.7}
+.toast button{appearance:none;border:0;background:none;color:var(--dim);cursor:pointer;font-size:14px;line-height:1;padding:2px 4px}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -709,7 +766,7 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
 
     <nav class="side-nav" id="sideNav" aria-label="بخش‌ها" data-i18n-aria="nav.label">
       <a href="#overview" class="active" data-i18n="nav.overview">خلاصهٔ کل</a>
-      <a href="#where" data-i18n="nav.where">کجا رفت؟</a>
+      <a href="#where" data-i18n="nav.where">تفکیک مصرف</a>
       <a href="#sessions" data-i18n="nav.sessions">سشن‌ها</a>
       <a href="#models" data-i18n="nav.models">مدل‌ها و ایجنت‌ها</a>
       <a href="#projects" data-i18n="nav.projects">پروژه‌ها</a>
@@ -754,6 +811,31 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
           <div class="page-sub" id="pageSub">در حال خواندن دیتابیس…</div>
         </div>
         <div class="top-right">
+          <div class="top-pop-wrap">
+            <button type="button" class="ghost-btn" id="widgetBtn" aria-haspopup="dialog" aria-controls="widgetPop" aria-expanded="false"><span aria-hidden="true">▣</span><span data-i18n="widget.btn">ویجت</span></button>
+            <div class="pop-panel" id="widgetPop" role="dialog" aria-label="تنظیمات ویجت" data-i18n-aria="widget.popAria" hidden>
+              <div class="pop-head">
+                <span class="pop-title" data-i18n="widget.popTitle">ویجت دسکتاپ</span>
+                <button type="button" class="icon-btn" id="widgetPopClose" aria-label="بستن" data-i18n-aria="drawer.close">×</button>
+              </div>
+              <label class="pop-check"><input type="checkbox" id="widgetEnabled"> <span data-i18n="widget.enable">نمایش ویجت روی دسکتاپ</span></label>
+              <div class="pop-row">
+                <label class="pop-label" for="widgetScope" data-i18n="widget.scopeLabel">دادهٔ نمایش‌داده‌شده</label>
+                <select class="pop-select" id="widgetScope">
+                  <option value="7d" data-i18n="widget.scope.7d">۷ روز اخیر</option>
+                  <option value="today" data-i18n="widget.scope.today">امروز</option>
+                  <option value="30d" data-i18n="widget.scope.30d">۳۰ روز اخیر</option>
+                  <option value="all" data-i18n="widget.scope.all">کل تاریخچه</option>
+                  <option value="session" data-i18n="widget.scope.session">یک سشن مشخص</option>
+                </select>
+              </div>
+              <div class="pop-row" id="widgetSessionRow" hidden>
+                <label class="pop-label" for="widgetSession" data-i18n="widget.sessionLabel">انتخاب سشن</label>
+                <select class="pop-select" id="widgetSession"></select>
+              </div>
+              <p class="pop-hint" data-i18n="widget.hint">ویجت کوچک و همیشه‌روی‌صفحه است؛ با کشیدن جابه‌جا می‌شود و فقط تعداد توکن را نشان می‌دهد.</p>
+            </div>
+          </div>
           <button type="button" class="ghost-btn" id="aboutBtn" aria-haspopup="dialog" aria-controls="aboutModal"><span class="about-ico" aria-hidden="true">i</span><span data-i18n="about.btn">درباره</span></button>
           <button type="button" class="ghost-btn" id="themeToggle" aria-label="تغییر تم روشن و تاریک"><span id="themeToggleIcon" aria-hidden="true">☀</span><span id="themeToggleLabel">تم روشن</span></button>
           <button type="button" class="ghost-btn" id="langToggle" aria-label="تغییر زبان برنامه" lang="en">English</button>
@@ -791,7 +873,7 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
       </div>
       <button type="button" class="icon-btn about-close" id="aboutClose" aria-label="بستن" data-i18n-aria="about.close">×</button>
     </div>
-    <p class="about-lead" data-i18n="about.lead">یه برنامهٔ دسکتاپ کوچیک و آفلاین برای دیدن مصرف توکن OpenCode؛ بدون اینترنت، بدون سرور بیرونی، بدون مدل. گزارش رو از دیتابیس محلی OpenCode می‌خونه و همون‌جا توی برنامه نشون می‌ده.</p>
+    <p class="about-lead" data-i18n="about.lead">برنامهٔ دسکتاپی کوچک و آفلاین برای مشاهدهٔ مصرف توکن OpenCode؛ بدون اینترنت، بدون سرور بیرونی و بدون مدل. گزارش را از پایگاه‌دادهٔ محلی OpenCode می‌خواند و همان‌جا در برنامه نمایش می‌دهد.</p>
     <div class="about-facts">
       <span class="about-fact"><i class="about-led" aria-hidden="true"></i><span data-i18n="about.factOffline">بدون اینترنت</span></span>
       <span class="about-fact"><i class="about-led" aria-hidden="true"></i><span data-i18n="about.factLocal">دسکتاپ آفلاین</span></span>
@@ -802,17 +884,17 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
     <div class="about-grid">
       <section class="about-tile">
         <span class="about-num" aria-hidden="true">01</span>
-        <h3 data-i18n="about.howTitle">چطور کار می‌کنه</h3>
-        <p data-i18n="about.howBody">برنامهٔ دسکتاپ با Rust و Tauri ساخته شده؛ دیتابیس OpenCode رو خودکار پیدا می‌کنه، فقط‌خواندنی از SQLite گزارش می‌سازه و همون رابط رو نشون می‌ده. همهٔ نمودارها SVG دست‌سازن، بدون کتابخونهٔ نمودار.</p>
+        <h3 data-i18n="about.howTitle">چگونگی کارکرد</h3>
+        <p data-i18n="about.howBody">برنامهٔ دسکتاپ با Rust و Tauri ساخته شده است؛ پایگاه‌دادهٔ OpenCode را به‌طور خودکار پیدا می‌کند، گزارش را فقط‌خواندنی از SQLite می‌سازد و همان رابط را نمایش می‌دهد. همهٔ نمودارها SVG دست‌ساز هستند و از کتابخانهٔ نمودار استفاده نشده است.</p>
       </section>
       <section class="about-tile">
         <span class="about-num" aria-hidden="true">02</span>
-        <h3 data-i18n="about.builtTitle">با چی نوشته شده</h3>
-        <p data-i18n="about.builtBody">بک‌اند با Rust و Tauri و SQLite نوشته شده و کل رابط توی یه فایل HTML جا شده: HTML، CSS و جاوااسکریپت خالی، بدون فریم‌ورک. فونت‌ها (وزیرمتن و گایست) از پوشهٔ محلی خود برنامه لود می‌شن.</p>
+        <h3 data-i18n="about.builtTitle">ابزارهای ساخت</h3>
+        <p data-i18n="about.builtBody">بک‌اند با Rust و Tauri و SQLite نوشته شده و کل رابط در یک فایل HTML جای گرفته است: HTML، CSS و جاوااسکریپت خالص، بدون فریم‌ورک. فونت‌ها (وزیرمتن و گایست) از پوشهٔ محلی خود برنامه بارگذاری می‌شوند.</p>
       </section>
     </div>
     <div class="about-stack" role="group" aria-label="ابزارهای استفاده‌شده" data-i18n-aria="about.stackAria">
-      <span class="about-stack-cap" data-i18n="about.stackCap">زیر کاپوت</span>
+      <span class="about-stack-cap" data-i18n="about.stackCap">فناوری‌ها</span>
       <span class="about-chip">Rust</span>
       <span class="about-chip">Tauri</span>
       <span class="about-chip">SQLite</span>
@@ -831,9 +913,35 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
         <span class="about-role" data-i18n="about.role">سازندهٔ TokenLens</span>
       </div>
     </div>
-    <span class="about-ver" dir="ltr">v1.0.0</span>
+    <span class="about-ver" dir="ltr">v1.1.0</span>
   </footer>
 </div>
+
+<div class="modal-overlay" id="alertOverlay" hidden></div>
+<div class="alert-modal" id="alertModal" role="dialog" aria-modal="true" aria-labelledby="alertTitle" hidden>
+  <div class="alert-modal-head">
+    <h3 id="alertTitle" data-i18n="alert.title">هشدار مصرف سشن</h3>
+    <div class="alert-sess" id="alertSession"></div>
+  </div>
+  <div class="alert-usage" id="alertUsage"></div>
+  <input class="alert-input" id="alertThreshold" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="500M" aria-label="آستانهٔ توکن" data-i18n-aria="alert.inputAria">
+  <div class="alert-chips" id="alertChips">
+    <button type="button" class="alert-chip" data-th="100M">100M</button>
+    <button type="button" class="alert-chip" data-th="250M">250M</button>
+    <button type="button" class="alert-chip" data-th="500M">500M</button>
+    <button type="button" class="alert-chip" data-th="1B">1B</button>
+  </div>
+  <p class="alert-hint" data-i18n="alert.hint">هشدار زمانی فعال می‌شود که مصرف کل این سشن از آستانه عبور کند؛ اگر آستانه بالاتر از مصرف فعلی باشد، با رسیدن به آن اعلان نمایش داده می‌شود.</p>
+  <div class="alert-err" id="alertErr" role="alert"></div>
+  <div class="alert-actions">
+    <button type="button" class="alert-btn danger" id="alertRemove" data-i18n="alert.remove">حذف هشدار</button>
+    <div class="alert-actions-end">
+      <button type="button" class="alert-btn" id="alertCancel" data-i18n="alert.cancel">انصراف</button>
+      <button type="button" class="alert-btn primary" id="alertSave" data-i18n="alert.save">ذخیرهٔ آستانه</button>
+    </div>
+  </div>
+</div>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
 <script>
 (() => {
@@ -874,7 +982,7 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
       "date.hint": "«تا» کل آن روز را شامل می‌شود؛ «از» از ابتدای روز حساب می‌شود.",
       "nav.label": "بخش‌ها",
       "nav.overview": "خلاصهٔ کل",
-      "nav.where": "کجا رفت؟",
+      "nav.where": "تفکیک مصرف",
       "nav.sessions": "سشن‌ها",
       "nav.models": "مدل‌ها و ایجنت‌ها",
       "nav.projects": "پروژه‌ها",
@@ -902,15 +1010,15 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
       "about.kicker": "دربارهٔ برنامه",
       "about.title": "TokenLens",
       "about.close": "بستن پنجرهٔ درباره",
-      "about.lead": "یه برنامهٔ دسکتاپ کوچیک و آفلاین برای دیدن مصرف توکن OpenCode؛ بدون اینترنت، بدون سرور بیرونی، بدون مدل. گزارش رو از دیتابیس محلی OpenCode می‌خونه و همون‌جا توی برنامه نشون می‌ده.",
+      "about.lead": "برنامهٔ دسکتاپی کوچک و آفلاین برای مشاهدهٔ مصرف توکن OpenCode؛ بدون اینترنت، بدون سرور بیرونی و بدون مدل. گزارش را از پایگاه‌دادهٔ محلی OpenCode می‌خواند و همان‌جا در برنامه نمایش می‌دهد.",
       "about.factOffline": "بدون اینترنت",
       "about.factLocal": "دسکتاپ آفلاین",
       "about.factReadonly": "فقط‌خواندنی",
-      "about.howTitle": "چطور کار می‌کنه",
-      "about.howBody": "برنامهٔ دسکتاپ با Rust و Tauri ساخته شده؛ دیتابیس OpenCode رو خودکار پیدا می‌کنه، فقط‌خواندنی از SQLite گزارش می‌سازه و همون رابط رو نشون می‌ده. همهٔ نمودارها SVG دست‌سازن، بدون کتابخونهٔ نمودار.",
-      "about.builtTitle": "با چی نوشته شده",
-      "about.builtBody": "بک‌اند با Rust و Tauri و SQLite نوشته شده و کل رابط توی یه فایل HTML جا شده: HTML، CSS و جاوااسکریپت خالی، بدون فریم‌ورک. فونت‌ها (وزیرمتن و گایست) از پوشهٔ محلی خود برنامه لود می‌شن.",
-      "about.stackCap": "زیر کاپوت",
+      "about.howTitle": "چگونگی کارکرد",
+      "about.howBody": "برنامهٔ دسکتاپ با Rust و Tauri ساخته شده است؛ پایگاه‌دادهٔ OpenCode را به‌طور خودکار پیدا می‌کند، گزارش را فقط‌خواندنی از SQLite می‌سازد و همان رابط را نمایش می‌دهد. همهٔ نمودارها SVG دست‌ساز هستند و از کتابخانهٔ نمودار استفاده نشده است.",
+      "about.builtTitle": "ابزارهای ساخت",
+      "about.builtBody": "بک‌اند با Rust و Tauri و SQLite نوشته شده و کل رابط در یک فایل HTML جای گرفته است: HTML، CSS و جاوااسکریپت خالص، بدون فریم‌ورک. فونت‌ها (وزیرمتن و گایست) از پوشهٔ محلی خود برنامه بارگذاری می‌شوند.",
+      "about.stackCap": "فناوری‌ها",
       "about.stackAria": "ابزارهای استفاده‌شده",
       "about.name": "محمد سجادی",
       "about.role": "سازندهٔ TokenLens",
@@ -1023,7 +1131,7 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
       "hero.ofTotal": "از کل",
       "hero.cost": "هزینهٔ ثبت‌شده:",
       "hero.counts": "{rows} ردیف · {atoms} قطعه · {sessions} سشن در این بازه",
-      "where.title": "کجا رفت؟",
+      "where.title": "تفکیک مصرف",
       "where.desc": "تفکیک کامل مصرف بر اساس ابزار، پاسخ متنی، فشرده‌سازی، خطا و هزینهٔ نامشخص",
       "where.card": "همهٔ مقصدها",
       "where.hint": "میله‌ها سهم هر مقصد از کل مصرف این بازه را نشان می‌دهند",
@@ -1032,7 +1140,7 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
       "where.catSubCalls": "{pct} از مصرف · {calls} فراخوانی",
       "where.other": "سایر",
       "sessions.title": "مصرف هر سشن",
-      "sessions.desc": "روی هر سشن کلیک کن تا تفکیک ابزار، مدل و روزهای همان سشن را ببینی.",
+      "sessions.desc": "برای مشاهدهٔ تفکیک ابزار، مدل و روزهای هر سشن، روی آن کلیک کنید. با دکمهٔ زنگ کنار هر سشن می‌توانید هشدار مصرف تعیین کنید.",
       "sessions.searchAria": "جستجوی سشن‌ها",
       "sessions.searchPlaceholder": "جستجو در عنوان، ایجنت، پروژه، شناسه…",
       "sessions.count": "{shown} از {total} سشن",
@@ -1094,6 +1202,35 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
       "snap.snapshot": "عکس لحظه‌ای: {time}",
       "err.report": "خطا در خواندن گزارش: {msg}",
       "err.dates": "تاریخ «از» نباید بعد از تاریخ «تا» باشد.",
+      "widget.btn": "ویجت",
+      "widget.popTitle": "ویجت دسکتاپ",
+      "widget.popAria": "تنظیمات ویجت",
+      "widget.enable": "نمایش ویجت روی دسکتاپ",
+      "widget.scopeLabel": "دادهٔ نمایش‌داده‌شده",
+      "widget.scope.7d": "۷ روز اخیر",
+      "widget.scope.today": "امروز",
+      "widget.scope.30d": "۳۰ روز اخیر",
+      "widget.scope.all": "کل تاریخچه",
+      "widget.scope.session": "یک سشن مشخص",
+      "widget.sessionLabel": "انتخاب سشن",
+      "widget.hint": "ویجت کوچک و همیشه‌روی‌صفحه است؛ با کشیدن جابه‌جا می‌شود و فقط تعداد توکن را نشان می‌دهد.",
+      "widget.noSessions": "سشنی برای انتخاب نیست",
+      "alert.title": "هشدار مصرف سشن",
+      "alert.btnAria": "تنظیم هشدار مصرف برای {title}",
+      "alert.activeAria": "هشدار مصرف فعال برای {title} — آستانهٔ {th}",
+      "alert.overAria": "آستانهٔ هشدار برای {title} رد شده است",
+      "alert.inputAria": "آستانهٔ توکن",
+      "alert.save": "ذخیرهٔ آستانه",
+      "alert.cancel": "انصراف",
+      "alert.remove": "حذف هشدار",
+      "alert.usageLabel": "مصرف کل سشن:",
+      "alert.current": "آستانهٔ فعلی: {th}",
+      "alert.hint": "هشدار زمانی فعال می‌شود که مصرف کل این سشن از آستانه عبور کند؛ اگر آستانه بالاتر از مصرف فعلی باشد، با رسیدن به آن اعلان نمایش داده می‌شود.",
+      "alert.err": "عدد آستانه را وارد کنید؛ مثلاً 500M یا 1.5B یا 250000.",
+      "alert.saved": "هشدار برای «{title}» فعال شد.",
+      "alert.removed": "هشدار این سشن حذف شد.",
+      "alert.notifyTitle": "عبور از آستانهٔ مصرف",
+      "alert.notifyBody": "سشن «{title}» به {total} توکن رسید (آستانه: {threshold}).",
     },
 
     en: {
@@ -1115,7 +1252,7 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
       "date.hint": "“To” includes the whole day; “From” starts at the beginning of the day.",
       "nav.label": "Sections",
       "nav.overview": "Overview",
-      "nav.where": "Where it went",
+      "nav.where": "Usage breakdown",
       "nav.sessions": "Sessions",
       "nav.models": "Models & agents",
       "nav.projects": "Projects",
@@ -1264,7 +1401,7 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
       "hero.ofTotal": "of total",
       "hero.cost": "Recorded cost:",
       "hero.counts": "{rows} rows · {atoms} parts · {sessions} sessions in this range",
-      "where.title": "Where did it go?",
+      "where.title": "Usage breakdown",
       "where.desc": "Full breakdown of usage by tools, text replies, compaction, failures and unattributed overhead",
       "where.card": "All destinations",
       "where.hint": "Bars show each destination's share of total usage in this range",
@@ -1273,7 +1410,7 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
       "where.catSubCalls": "{pct} of usage · {calls} calls",
       "where.other": "Other",
       "sessions.title": "Usage per session",
-      "sessions.desc": "Click any session to see its tool, model and daily breakdown.",
+      "sessions.desc": "Click a session to see its tool, model and daily breakdown. Use the bell button next to a session to set a usage alert.",
       "sessions.searchAria": "Search sessions",
       "sessions.searchPlaceholder": "Search title, agent, project, ID…",
       "sessions.count": "{shown} of {total} sessions",
@@ -1335,6 +1472,35 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
       "snap.snapshot": "Snapshot: {time}",
       "err.report": "Error loading report: {msg}",
       "err.dates": "The “From” date cannot be after the “To” date.",
+      "widget.btn": "Widget",
+      "widget.popTitle": "Desktop widget",
+      "widget.popAria": "Widget settings",
+      "widget.enable": "Show widget on desktop",
+      "widget.scopeLabel": "Data shown",
+      "widget.scope.7d": "Last 7 days",
+      "widget.scope.today": "Today",
+      "widget.scope.30d": "Last 30 days",
+      "widget.scope.all": "All time",
+      "widget.scope.session": "A specific session",
+      "widget.sessionLabel": "Session",
+      "widget.hint": "The widget is small and always on top; drag it anywhere. It shows only the token count.",
+      "widget.noSessions": "No sessions to choose",
+      "alert.title": "Session usage alert",
+      "alert.btnAria": "Set usage alert for {title}",
+      "alert.activeAria": "Usage alert active for {title} — threshold {th}",
+      "alert.overAria": "Alert threshold exceeded for {title}",
+      "alert.inputAria": "Token threshold",
+      "alert.save": "Save threshold",
+      "alert.cancel": "Cancel",
+      "alert.remove": "Remove alert",
+      "alert.usageLabel": "Session total usage:",
+      "alert.current": "Current threshold: {th}",
+      "alert.hint": "The alert fires when this session's all-time usage passes the threshold; if the threshold is above current usage, you are notified once it is reached.",
+      "alert.err": "Enter a threshold number, e.g. 500M, 1.5B or 250000.",
+      "alert.saved": "Alert enabled for “{title}”.",
+      "alert.removed": "Alert removed.",
+      "alert.notifyTitle": "Usage threshold crossed",
+      "alert.notifyBody": "Session “{title}” reached {total} tokens (threshold: {threshold}).",
     },
   };
 
@@ -1391,6 +1557,34 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
       .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
   }
 
+  function loadAlerts() {
+    try {
+      const raw = localStorage.getItem("tl.alerts");
+      const obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === "object" && !Array.isArray(obj) ? obj : {};
+    } catch { return {}; }
+  }
+  function saveAlerts() {
+    try { localStorage.setItem("tl.alerts", JSON.stringify(state.alerts)); } catch {}
+  }
+  const WIDGET_SCOPES = ["7d", "today", "30d", "all", "session"];
+  function loadWidgetCfg() {
+    const def = { enabled: false, scope: "7d", sessionId: "" };
+    try {
+      const raw = localStorage.getItem("tl.widget");
+      const obj = raw ? JSON.parse(raw) : null;
+      if (!obj || typeof obj !== "object") return def;
+      return {
+        enabled: !!obj.enabled,
+        scope: WIDGET_SCOPES.includes(obj.scope) ? obj.scope : "7d",
+        sessionId: typeof obj.sessionId === "string" ? obj.sessionId : "",
+      };
+    } catch { return def; }
+  }
+  function saveWidgetCfg() {
+    try { localStorage.setItem("tl.widget", JSON.stringify(state.widget)); } catch {}
+  }
+
   const state = {
     charts: loadChartPrefs(),
     range: "all",
@@ -1412,6 +1606,12 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
     drawerSeq: 0,
     drawerTimer: null,
     drawerData: null,
+    alerts: loadAlerts(),
+    alertOpen: false,
+    alertSessionId: null,
+    alertReturn: null,
+    widget: loadWidgetCfg(),
+    widgetOpen: false,
   };
 
   const bucketLabel = (b) => t("bucket." + b.key);
@@ -1707,12 +1907,20 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
     </div>`;
   }
 
+  const BELL_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>`;
+
   function sessionRowsHtml(list) {
-    if (!list.length) return `<tr><td colspan="9"><div class="empty">${esc(t("sessions.empty"))}</div></td></tr>`;
+    if (!list.length) return `<tr><td colspan="10"><div class="empty">${esc(t("sessions.empty"))}</div></td></tr>`;
     return list.map((s, i) => {
       const title = s.title || t("session.untitled");
       const value = Number(s.total) || 0;
       const share = Number(s.share) || 0;
+      const alert = state.alerts[s.sessionId];
+      const on = !!alert;
+      const over = !!(alert && alert.fired);
+      const bellAria = alert
+        ? (over ? t("alert.overAria", { title }) : t("alert.activeAria", { title, th: compactLabel(alert.threshold) }))
+        : t("alert.btnAria", { title });
       return `<tr class="clickable" tabindex="0" role="button" data-session-id="${esc(s.sessionId)}" aria-label="${esc(t("session.showAria", { title }))}">
         <td class="num muted">${i + 1}</td>
         <td class="min-w-0">
@@ -1725,6 +1933,7 @@ html[dir="ltr"] .about-modal::before{background:radial-gradient(120% 100% at 15%
         <td class="share-cell">${shareBar(share)}</td>
         <td class="num muted">${qty(s.steps)}</td>
         <td class="num muted">${qty(s.calls)}</td>
+        <td class="alert-cell"><button type="button" class="bell-btn${on ? " on" : ""}${over ? " over" : ""}" data-alert-id="${esc(s.sessionId)}" data-session-title="${esc(title)}" aria-label="${esc(bellAria)}" title="${esc(bellAria)}">${BELL_SVG}</button></td>
         <td class="arrow-cell">${esc(t("session.details"))}</td>
       </tr>`;
     }).join("");
@@ -2268,7 +2477,7 @@ function sessionsHtml(view) {
       <div class="card">
         <div class="table-scroll sessions-scroll">
           <table class="data-table sessions-table">
-            <thead><tr><th>#</th><th>${esc(t("th.session"))}</th><th>${esc(t("th.agent"))}</th><th>${esc(t("th.project"))}</th><th>${esc(t("th.tokens"))}</th><th>${esc(t("th.share"))}</th><th>${esc(t("th.steps"))}</th><th>${esc(t("th.calls"))}</th><th></th></tr></thead>
+            <thead><tr><th>#</th><th>${esc(t("th.session"))}</th><th>${esc(t("th.agent"))}</th><th>${esc(t("th.project"))}</th><th>${esc(t("th.tokens"))}</th><th>${esc(t("th.share"))}</th><th>${esc(t("th.steps"))}</th><th>${esc(t("th.calls"))}</th><th></th><th></th></tr></thead>
             <tbody id="sessionsBody">${sessionRowsHtml(list)}</tbody>
           </table>
         </div>
@@ -2836,6 +3045,7 @@ function renderDrawer(view) {
     if (state.data) render();
     if (state.drawer && state.drawerData) renderDrawer(state.drawerData);
     syncRefreshUI();
+    syncWidgetUI();
   }
 
   function render() {
@@ -2881,6 +3091,7 @@ function renderDrawer(view) {
       }
     }
     updateNav();
+    syncWidgetUI();
   }
 
   async function loadReport() {
@@ -2900,6 +3111,7 @@ function renderDrawer(view) {
       const box = $("#errorBox");
       if (box) { box.hidden = true; box.textContent = ""; }
       render();
+      evaluateAlerts();
       ok = true;
     } catch (err) {
       if (seq !== state.reqSeq) return;
@@ -2929,6 +3141,261 @@ function renderDrawer(view) {
     const rows = (state.data && state.data.bySession) || [];
     const hit = rows.find((s) => s.sessionId === id);
     return hit && hit.title ? hit.title : "";
+  }
+
+  /* ===== toasts & native notifications ===== */
+  function showToast(title, body) {
+    const wrap = $("#toastWrap");
+    if (!wrap) return;
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.setAttribute("role", "status");
+    const txt = document.createElement("div");
+    const b = document.createElement("b");
+    b.textContent = title;
+    const sp = document.createElement("span");
+    sp.textContent = body;
+    txt.appendChild(b);
+    txt.appendChild(sp);
+    const x = document.createElement("button");
+    x.type = "button";
+    x.textContent = "×";
+    x.setAttribute("aria-label", t("drawer.close"));
+    x.addEventListener("click", () => el.remove());
+    el.appendChild(txt);
+    el.appendChild(x);
+    wrap.appendChild(el);
+    setTimeout(() => { el.remove(); }, 9000);
+  }
+
+  async function sendNativeNotification(title, body) {
+    try {
+      const n = window.__TAURI__ && window.__TAURI__.notification;
+      if (n) {
+        let granted = false;
+        try { granted = await n.isPermissionGranted(); } catch {}
+        if (!granted) {
+          try { granted = (await n.requestPermission()) === "granted"; } catch {}
+        }
+        if (granted) {
+          await n.sendNotification({ title, body });
+          return true;
+        }
+      }
+    } catch {}
+    try {
+      if (typeof Notification === "function") {
+        let perm = Notification.permission;
+        if (perm === "default") {
+          try { perm = await Notification.requestPermission(); } catch {}
+        }
+        if (perm === "granted") {
+          new Notification(title, { body });
+          return true;
+        }
+      }
+    } catch {}
+    return false;
+  }
+
+  /* ===== per-session usage alerts ===== */
+  function parseThreshold(raw) {
+    const s = fromLocDigits(String(raw || "").trim()).replace(/[,_\s]/g, "").toUpperCase();
+    const m = /^(\d+(?:\.\d+)?)(K|M|B|T)?$/.exec(s);
+    if (!m) return NaN;
+    const mult = { "": 1, K: 1e3, M: 1e6, B: 1e9, T: 1e12 }[m[2] || ""];
+    const n = Math.round(Number(m[1]) * mult);
+    return Number.isFinite(n) && n > 0 ? n : NaN;
+  }
+
+  function updateAlertButtons() {
+    $$("#sessionsBody [data-alert-id]").forEach((btn) => {
+      const id = btn.getAttribute("data-alert-id");
+      const title = btn.getAttribute("data-session-title") || sessionTitleFromState(id) || t("session.untitled");
+      const a = state.alerts[id];
+      btn.classList.toggle("on", !!a);
+      btn.classList.toggle("over", !!(a && a.fired));
+      const aria = a
+        ? (a.fired ? t("alert.overAria", { title }) : t("alert.activeAria", { title, th: compactLabel(a.threshold) }))
+        : t("alert.btnAria", { title });
+      btn.setAttribute("aria-label", aria);
+      btn.title = aria;
+    });
+  }
+
+  let alertsBusy = false;
+  async function evaluateAlerts() {
+    const alerts = state.alerts;
+    const ids = Object.keys(alerts);
+    if (!ids.length || alertsBusy) return;
+    alertsBusy = true;
+    try {
+      const res = await fetch("/api/report?range=all", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json().catch(() => null);
+      if (!data || !Array.isArray(data.bySession)) return;
+      const byId = new Map(data.bySession.map((s) => [s.sessionId, s]));
+      let changed = false;
+      for (const id of ids) {
+        const a = alerts[id];
+        if (!a) continue;
+        const s = byId.get(id);
+        const total = s ? Number(s.total) || 0 : Number(a.lastTotal) || 0;
+        const title = (s && s.title) || a.title || t("session.untitled");
+        if (a.title !== title) { a.title = title; changed = true; }
+        if (a.lastTotal !== total) { a.lastTotal = total; changed = true; }
+        if (total < a.threshold) {
+          if (a.fired) { a.fired = false; changed = true; }
+        } else if (!a.fired) {
+          a.fired = true;
+          a.firedAt = total;
+          changed = true;
+          const nTotal = `${compactLabel(total)} (${fmt(total)})`;
+          const nTh = `${compactLabel(a.threshold)} (${fmt(a.threshold)})`;
+          const nTitle = t("alert.notifyTitle");
+          const nBody = t("alert.notifyBody", { title, total: nTotal, threshold: nTh });
+          showToast(nTitle, nBody);
+          sendNativeNotification(nTitle, nBody);
+        }
+      }
+      if (changed) {
+        saveAlerts();
+        updateAlertButtons();
+      }
+    } catch {} finally { alertsBusy = false; }
+  }
+
+  function alertTotalFor(id) {
+    const a = state.alerts[id];
+    if (a && Number.isFinite(a.lastTotal)) return Number(a.lastTotal) || 0;
+    const rows = (state.data && state.data.bySession) || [];
+    const hit = rows.find((s) => s.sessionId === id);
+    return hit ? Number(hit.total) || 0 : 0;
+  }
+
+  function openAlertModal(id, title) {
+    state.alertSessionId = id;
+    state.alertReturn = document.activeElement;
+    const a = state.alerts[id];
+    const ttl = title || sessionTitleFromState(id) || t("session.untitled");
+    state.alertTitle = ttl;
+    $("#alertSession").innerHTML = `<div dir="auto"><b>${esc(ttl)}</b></div><div class="sess-id" dir="ltr">${esc(id)}</div>`;
+    const cur = alertTotalFor(id);
+    const curHtml = `${esc(t("alert.usageLabel"))} ${qty(cur)}`;
+    $("#alertUsage").innerHTML = a ? `${curHtml} · ${esc(t("alert.current", { th: compactLabel(a.threshold) }))}` : curHtml;
+    const input = $("#alertThreshold");
+    if (input) input.value = a ? String(a.threshold) : "";
+    const err = $("#alertErr");
+    if (err) err.textContent = "";
+    const rm = $("#alertRemove");
+    if (rm) rm.hidden = !a;
+    state.alertOpen = true;
+    const overlay = $("#alertOverlay");
+    const modal = $("#alertModal");
+    if (overlay) overlay.hidden = false;
+    if (modal) modal.hidden = false;
+    if (input) { input.focus(); input.select(); }
+  }
+
+  function closeAlertModal() {
+    if (!state.alertOpen) return;
+    state.alertOpen = false;
+    const overlay = $("#alertOverlay");
+    const modal = $("#alertModal");
+    if (overlay) overlay.hidden = true;
+    if (modal) modal.hidden = true;
+    state.alertSessionId = null;
+    const back = state.alertReturn;
+    state.alertReturn = null;
+    if (back && typeof back.focus === "function" && document.contains(back)) {
+      try { back.focus({ preventScroll: true }); } catch {}
+    }
+  }
+
+  function saveAlertFromModal() {
+    const id = state.alertSessionId;
+    if (!id) return;
+    const input = $("#alertThreshold");
+    const err = $("#alertErr");
+    const n = parseThreshold(input ? input.value : "");
+    if (!Number.isFinite(n)) {
+      if (err) err.textContent = t("alert.err");
+      if (input) { input.setAttribute("aria-invalid", "true"); input.focus(); }
+      return;
+    }
+    if (input) input.removeAttribute("aria-invalid");
+    const cur = alertTotalFor(id);
+    const title = state.alertTitle || sessionTitleFromState(id) || t("session.untitled");
+    state.alerts[id] = {
+      threshold: n,
+      title,
+      lastTotal: cur,
+      fired: cur >= n,
+      firedAt: cur >= n ? cur : 0,
+    };
+    saveAlerts();
+    updateAlertButtons();
+    closeAlertModal();
+    showToast(t("alert.saved", { title }), `${compactLabel(n)} ${t("hero.unit")}`);
+  }
+
+  function removeAlertFromModal() {
+    const id = state.alertSessionId;
+    if (!id) return;
+    delete state.alerts[id];
+    saveAlerts();
+    updateAlertButtons();
+    closeAlertModal();
+    showToast(t("alert.removed"), state.alertTitle || "");
+  }
+
+  /* ===== desktop widget bridge ===== */
+  function widgetInvokeVisible(visible) {
+    try {
+      const core = window.__TAURI__ && window.__TAURI__.core;
+      if (core && typeof core.invoke === "function") {
+        core.invoke("widget_set_visible", { visible: !!visible }).catch(() => {});
+      }
+    } catch {}
+  }
+
+  function syncWidgetUI() {
+    const w = state.widget;
+    const en = $("#widgetEnabled");
+    if (en) en.checked = !!w.enabled;
+    const sc = $("#widgetScope");
+    if (sc && sc.value !== w.scope) sc.value = w.scope;
+    const row = $("#widgetSessionRow");
+    if (row) row.hidden = w.scope !== "session";
+    const sel = $("#widgetSession");
+    if (sel) {
+      const rows = [...((state.data && state.data.bySession) || [])]
+        .sort((a, b) => (Number(b.total) || 0) - (Number(a.total) || 0));
+      if (!rows.length) {
+        sel.innerHTML = `<option value="">${esc(t("widget.noSessions"))}</option>`;
+      } else {
+        const cur = w.sessionId;
+        sel.innerHTML = rows.map((s) => `<option value="${esc(s.sessionId)}">${esc((s.title || t("session.untitled")) + " — " + compactLabel(s.total))}</option>`).join("");
+        if (cur && rows.some((s) => s.sessionId === cur)) {
+          sel.value = cur;
+        } else {
+          state.widget.sessionId = rows[0].sessionId;
+          sel.value = rows[0].sessionId;
+          saveWidgetCfg();
+        }
+      }
+    }
+    const btn = $("#widgetBtn");
+    if (btn) btn.classList.toggle("on", !!w.enabled);
+  }
+
+  function setWidgetOpen(open) {
+    state.widgetOpen = !!open;
+    const pop = $("#widgetPop");
+    const btn = $("#widgetBtn");
+    if (pop) pop.hidden = !open;
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) syncWidgetUI();
   }
 
 
@@ -3070,6 +3537,12 @@ function renderDrawer(view) {
         }
       });
       dash.addEventListener("click", (e) => {
+        const bell = e.target.closest && e.target.closest("[data-alert-id]");
+        if (bell) {
+          e.stopPropagation();
+          openAlertModal(bell.getAttribute("data-alert-id"), bell.getAttribute("data-session-title") || "");
+          return;
+        }
         const sw = e.target.closest && e.target.closest("[data-chart-set]");
         if (sw) {
           state.charts[sw.getAttribute("data-chart-set")] = sw.getAttribute("data-chart-mode");
@@ -3085,6 +3558,12 @@ function renderDrawer(view) {
       });
       dash.addEventListener("keydown", (e) => {
         if (e.key !== "Enter" && e.key !== " ") return;
+        const bell = e.target.closest && e.target.closest("[data-alert-id]");
+        if (bell) {
+          e.preventDefault();
+          openAlertModal(bell.getAttribute("data-alert-id"), bell.getAttribute("data-session-title") || "");
+          return;
+        }
         const row = e.target.closest && e.target.closest("tr[data-session-id]");
         if (!row) return;
         e.preventDefault();
@@ -3093,6 +3572,76 @@ function renderDrawer(view) {
         openDrawer(id, row.getAttribute("data-session-title") || sessionTitleFromState(id));
       });
     }
+
+    // Alert threshold modal
+    const alertOverlay = $("#alertOverlay");
+    if (alertOverlay) alertOverlay.addEventListener("click", closeAlertModal);
+    const alertCancel = $("#alertCancel");
+    if (alertCancel) alertCancel.addEventListener("click", closeAlertModal);
+    const alertSave = $("#alertSave");
+    if (alertSave) alertSave.addEventListener("click", saveAlertFromModal);
+    const alertRemove = $("#alertRemove");
+    if (alertRemove) alertRemove.addEventListener("click", removeAlertFromModal);
+    const alertInput = $("#alertThreshold");
+    if (alertInput) {
+      alertInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); saveAlertFromModal(); }
+      });
+      alertInput.addEventListener("input", () => {
+        alertInput.removeAttribute("aria-invalid");
+        const err = $("#alertErr");
+        if (err) err.textContent = "";
+      });
+    }
+    const alertChips = $("#alertChips");
+    if (alertChips) alertChips.addEventListener("click", (e) => {
+      const chip = e.target.closest && e.target.closest("[data-th]");
+      if (!chip || !alertInput) return;
+      alertInput.value = chip.getAttribute("data-th") || "";
+      alertInput.removeAttribute("aria-invalid");
+      const err = $("#alertErr");
+      if (err) err.textContent = "";
+      alertInput.focus();
+    });
+
+    // Desktop widget popover
+    const widgetBtn = $("#widgetBtn");
+    if (widgetBtn) widgetBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setWidgetOpen(!state.widgetOpen);
+    });
+    const widgetPopClose = $("#widgetPopClose");
+    if (widgetPopClose) widgetPopClose.addEventListener("click", () => setWidgetOpen(false));
+    const widgetPop = $("#widgetPop");
+    if (widgetPop) widgetPop.addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("click", () => { if (state.widgetOpen) setWidgetOpen(false); });
+    const widgetEnabled = $("#widgetEnabled");
+    if (widgetEnabled) widgetEnabled.addEventListener("change", () => {
+      state.widget.enabled = !!widgetEnabled.checked;
+      saveWidgetCfg();
+      widgetInvokeVisible(state.widget.enabled);
+      syncWidgetUI();
+    });
+    const widgetScope = $("#widgetScope");
+    if (widgetScope) widgetScope.addEventListener("change", () => {
+      const v = widgetScope.value;
+      state.widget.scope = WIDGET_SCOPES.includes(v) ? v : "7d";
+      saveWidgetCfg();
+      syncWidgetUI();
+    });
+    const widgetSession = $("#widgetSession");
+    if (widgetSession) widgetSession.addEventListener("change", () => {
+      state.widget.sessionId = widgetSession.value || "";
+      saveWidgetCfg();
+      syncWidgetUI();
+    });
+    window.addEventListener("storage", (e) => {
+      if (!e || !e.key) return;
+      if (e.key === "tl.widget") {
+        state.widget = loadWidgetCfg();
+        syncWidgetUI();
+      }
+    });
 
     const drawerBody = $("#drawerBody");
     if (drawerBody) {
@@ -3116,6 +3665,21 @@ function renderDrawer(view) {
     const drawerClose = $("#drawerClose");
     if (drawerClose) drawerClose.addEventListener("click", closeDrawer);
     document.addEventListener("keydown", (e) => {
+      if (state.alertOpen) {
+        if (e.key === "Escape") { e.preventDefault(); closeAlertModal(); return; }
+        if (e.key === "Tab") {
+          const modal = $("#alertModal");
+          if (modal) trapFocus(e, modal);
+        }
+        return;
+      }
+      if (state.widgetOpen && e.key === "Escape") {
+        e.preventDefault();
+        setWidgetOpen(false);
+        const wb = $("#widgetBtn");
+        if (wb) wb.focus();
+        return;
+      }
       if (state.aboutOpen) {
         if (e.key === "Escape") { e.preventDefault(); closeAbout(); return; }
         if (e.key === "Tab") {
@@ -3140,6 +3704,8 @@ function renderDrawer(view) {
     applyTheme();
     syncRangeUI();
     syncRefreshUI();
+    syncWidgetUI();
+    if (state.widget.enabled) widgetInvokeVisible(true);
     rescheduleAuto();
     loadReport();
     setInterval(() => {

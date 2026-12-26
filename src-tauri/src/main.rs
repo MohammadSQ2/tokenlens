@@ -8,7 +8,7 @@ use serde_json::{json, Value};
 use std::time::Instant;
 
 const APP_ID: &str = "tokenlens";
-const VERSION: &str = "1.0.0";
+const VERSION: &str = "1.1.0";
 
 fn err_value(e: &options::AppError) -> Value {
     json!({
@@ -52,6 +52,24 @@ fn ping() -> Value {
     json!({ "ok": true, "t": options::now_ms() })
 }
 
+// Shows or hides the small always-on-top desktop widget window.
+// The window itself is declared in tauri.conf.json (label "widget", url widget.html).
+#[tauri::command]
+fn widget_set_visible(app: tauri::AppHandle, visible: bool) -> Result<bool, String> {
+    use tauri::{Emitter, Manager};
+    let win = app
+        .get_webview_window("widget")
+        .ok_or_else(|| "widget window not found".to_string())?;
+    if visible {
+        win.show().map_err(|e| e.to_string())?;
+        let _ = win.set_focus();
+    } else {
+        win.hide().map_err(|e| e.to_string())?;
+    }
+    let _ = app.emit("widget-visible", visible);
+    Ok(visible)
+}
+
 fn main() {
     // Headless mode for diagnostics and CI parity checks:
     //   TokenLens.exe --report-json "range=7d&session=ses_..."  -> JSON on stdout
@@ -70,7 +88,8 @@ fn main() {
     }
 
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![report, ping])
+        .plugin(tauri_plugin_notification::init())
+        .invoke_handler(tauri::generate_handler![report, ping, widget_set_visible])
         .run(tauri::generate_context!())
         .expect("error while running TokenLens");
 }
