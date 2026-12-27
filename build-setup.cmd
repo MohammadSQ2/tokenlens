@@ -1,6 +1,6 @@
 @echo off
 setlocal
-rem TokenLens installer build: per-user NSIS setup (TokenLens-v1.3.0-windows-x64-setup.exe in dist\).
+rem TokenLens installer build: per-user NSIS setup (TokenLens-v1.3.1-windows-x64-setup.exe in dist\).
 rem The portable exe is still built with build.cmd; this script only produces the installer.
 rem Needs Tauri CLI 2.x:  cargo install tauri-cli --version "^2"  (or set TAURI_CLI_BIN to cargo-tauri.exe).
 cd /d "%~dp0" || exit /b 1
@@ -29,7 +29,7 @@ if not defined SETUP (
   echo Installer output not found under src-tauri\target\release\bundle\nsis
   exit /b 1
 )
-copy /y "%SETUP%" "dist\TokenLens-v1.3.0-windows-x64-setup.exe" >nul || exit /b 1
+copy /y "%SETUP%" "dist\TokenLens-v1.3.1-windows-x64-setup.exe" >nul || exit /b 1
 echo.
-echo Built: %~dp0dist\TokenLens-v1.3.0-windows-x64-setup.exe
+echo Built: %~dp0dist\TokenLens-v1.3.1-windows-x64-setup.exe
 endlocal

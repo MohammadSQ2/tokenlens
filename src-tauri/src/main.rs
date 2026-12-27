@@ -8,7 +8,12 @@ use serde_json::{json, Value};
 use std::time::Instant;
 
 const APP_ID: &str = "tokenlens";
-const VERSION: &str = "1.3.0";
+const VERSION: &str = "1.3.1";
+
+// The same icon compiled into the executable, used for the desktop shortcut so the
+// shortcut and the app window/taskbar always show the exact same brand mark.
+#[cfg(windows)]
+const APP_ICON: &[u8] = include_bytes!("../icons/icon.ico");
 
 fn err_value(e: &options::AppError) -> Value {
     json!({
@@ -56,6 +61,20 @@ fn ping() -> Value {
 // Uses WScript.Shell through a hidden PowerShell process so the real Desktop folder is
 // resolved by Windows (this also covers OneDrive-redirected desktop folders).
 #[cfg(windows)]
+fn write_shortcut_icon() -> Result<String, String> {
+    let base = std::env::var_os("LOCALAPPDATA")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(std::env::temp_dir);
+    let dir = base.join("TokenLens");
+    std::fs::create_dir_all(&dir).map_err(|e| format!("cannot create icon folder: {e}"))?;
+    // Versioned filename: a fresh path invalidates Explorer's icon cache after an update,
+    // which is what made the shortcut keep the old icon next to the new app icon.
+    let path = dir.join(format!("TokenLens-v{}.ico", VERSION));
+    std::fs::write(&path, APP_ICON).map_err(|e| format!("cannot write shortcut icon: {e}"))?;
+    Ok(path.to_string_lossy().into_owned())
+}
+
+#[cfg(windows)]
 fn create_desktop_shortcut_impl() -> Result<String, String> {
     use std::os::windows::process::CommandExt;
     use std::process::Command;
@@ -67,6 +86,8 @@ fn create_desktop_shortcut_impl() -> Result<String, String> {
         .parent()
         .map(|p| p.to_string_lossy().replace('\'', "''"))
         .unwrap_or_default();
+    let icon = write_shortcut_icon()?;
+    let icon_str = icon.replace('\'', "''");
     let script = format!(
         "$ErrorActionPreference='Stop'; \
          [Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false); \
@@ -77,12 +98,14 @@ fn create_desktop_shortcut_impl() -> Result<String, String> {
          $sc=$ws.CreateShortcut($lnk); \
          $sc.TargetPath='{exe}'; \
          $sc.WorkingDirectory='{wd}'; \
-         $sc.IconLocation='{exe},0'; \
+         $sc.IconLocation='{icon},0'; \
          $sc.Description='TokenLens - OpenCode token usage viewer'; \
          $sc.Save(); \
+         try {{ Add-Type -Namespace TLShell -Name Native -MemberDefinition 'using System; using System.Runtime.InteropServices; public class Native {{ [DllImport(\"shell32.dll\")] public static extern void SHChangeNotify(int e, uint f, IntPtr a, IntPtr b); }}'; [TLShell.Native]::SHChangeNotify(0x08000000, 0, [IntPtr]::Zero, [IntPtr]::Zero) }} catch {{}}; \
          Write-Output $lnk",
         exe = exe_str,
-        wd = workdir
+        wd = workdir,
+        icon = icon_str
     );
     let out = Command::new("powershell.exe")
         .args([
@@ -134,21 +157,40 @@ fn widget_set_visible(app: tauri::AppHandle, visible: bool) -> Result<bool, Stri
         let _ = win.set_focus();
     } else {
         win.hide().map_err(|e| e.to_string())?;
+        let main_visible = app
+            .get_webview_window("main")
+            .map(|w| w.is_visible().unwrap_or(false))
+            .unwrap_or(false);
+        let _ = app.emit("widget-visible", visible);
+        // Hiding the widget while the app window is closed leaves nothing on screen;
+        // exit instead of lingering as an invisible background process.
+        if !main_visible {
+            app.exit(0);
+        }
+        return Ok(visible);
     }
     let _ = app.emit("widget-visible", visible);
     Ok(visible)
 }
 
-// Brings the main window back on screen from the widget's open button: un-minimizes or
-// shows the existing window, or rebuilds it from tauri.conf.json if it was closed while
-// the widget stayed alive, then focuses it.
-#[tauri::command]
-fn main_show(app: tauri::AppHandle) -> Result<(), String> {
-    use tauri::Manager;
+// Serialises the "create main window if missing" path so a double click on the widget's
+// open button cannot try to register the same window label twice.
+static MAIN_WINDOW_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+// Shows the main window: un-minimizes an existing hidden/minimized window, or rebuilds it
+// from tauri.conf.json if it was destroyed, then focuses it.
+// MUST be called off the main thread (async command or spawned thread): building a window
+// blocks on the main event loop, so calling it from the main thread deadlocks the app.
+fn show_main_window(app: &tauri::AppHandle) -> Result<(), String> {
+    use tauri::{Emitter, Manager};
+    let _guard = MAIN_WINDOW_LOCK
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
     if let Some(win) = app.get_webview_window("main") {
         let _ = win.unminimize();
         win.show().map_err(|e| e.to_string())?;
         let _ = win.set_focus();
+        let _ = app.emit("main-window-shown", ());
         return Ok(());
     }
     let cfg = app
@@ -159,12 +201,23 @@ fn main_show(app: tauri::AppHandle) -> Result<(), String> {
         .find(|w| w.label == "main")
         .cloned()
         .ok_or_else(|| "main window config not found".to_string())?;
-    let win = tauri::WebviewWindowBuilder::from_config(&app, &cfg)
+    let win = tauri::WebviewWindowBuilder::from_config(app, &cfg)
         .map_err(|e| e.to_string())?
         .build()
         .map_err(|e| e.to_string())?;
+    let _ = win.unminimize();
+    let _ = win.show();
     let _ = win.set_focus();
+    let _ = app.emit("main-window-shown", ());
     Ok(())
+}
+
+// Brings the main window back on screen from the widget's open button or a second launch.
+// Async so it runs off the main thread; a synchronous command that rebuilds the main window
+// deadlocks the event loop and freezes every window (the reported widget crash).
+#[tauri::command]
+async fn main_show(app: tauri::AppHandle) -> Result<(), String> {
+    show_main_window(&app)
 }
 
 fn main() {
@@ -195,7 +248,39 @@ fn main() {
     }
 
     tauri::Builder::default()
+        // Registered first so a second launch exits before creating any window/process.
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            let app = app.clone();
+            // The callback runs on the main thread; rebuild/show from a worker thread so
+            // creating a window cannot deadlock the event loop.
+            std::thread::spawn(move || {
+                let _ = show_main_window(&app);
+            });
+        }))
         .plugin(tauri_plugin_notification::init())
+        .on_window_event(|window, event| {
+            use tauri::Manager;
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if window.label() == "main" {
+                    let app = window.app_handle();
+                    let widget_visible = app
+                        .get_webview_window("widget")
+                        .map(|w| w.is_visible().unwrap_or(false))
+                        .unwrap_or(false);
+                    if widget_visible {
+                        // Keep the process alive for the widget; the open button brings
+                        // this same window back without rebuilding anything.
+                        api.prevent_close();
+                        let _ = window.hide();
+                    } else {
+                        // No widget to keep alive: really quit instead of leaving the
+                        // hidden widget window alive as a ghost process.
+                        api.prevent_close();
+                        app.exit(0);
+                    }
+                }
+            }
+        })
         .invoke_handler(tauri::generate_handler![
             report,
             ping,

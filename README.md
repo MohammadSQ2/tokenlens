@@ -71,15 +71,15 @@ No terminal commands, no MCP setup, no plugins eating tokens just to report toke
 
 | File | What it is |
 | --- | --- |
-| `TokenLens.exe` | **Portable** — one standalone executable (~6.8 MB); double-click to run, nothing gets installed (v1.3.0) |
-| `TokenLens-v1.3.0-windows-x64-setup.exe` | **Installer** — per-user setup (~2.7 MB); installs to `%LOCALAPPDATA%\TokenLens`, adds Desktop and Start Menu shortcuts and a TokenLens entry under *Settings → Apps* for clean uninstalling (no admin rights needed) |
-| `TokenLens-v1.3.0-windows-x64.zip` | **Source archive** — full source tree + `dist/TokenLens.exe` |
+| `TokenLens.exe` | **Portable** — one standalone executable (~6.8 MB); double-click to run, nothing gets installed (v1.3.1) |
+| `TokenLens-v1.3.1-windows-x64-setup.exe` | **Installer** — per-user setup (~2.7 MB); installs to `%LOCALAPPDATA%\TokenLens`, adds Desktop and Start Menu shortcuts and a TokenLens entry under *Settings → Apps* for clean uninstalling (no admin rights needed) |
+| `TokenLens-v1.3.1-windows-x64.zip` | **Source archive** — full source tree + `dist/TokenLens.exe` |
 
 Both editions are also kept in the repository under `dist/`:
 
 ```
 dist/TokenLens.exe
-dist/TokenLens-v1.3.0-windows-x64-setup.exe
+dist/TokenLens-v1.3.1-windows-x64-setup.exe
 ```
 
 <a id="requirements"></a>
@@ -92,7 +92,7 @@ dist/TokenLens-v1.3.0-windows-x64-setup.exe
 
 ### 🚀 Quick start
 
-1. Download `TokenLens.exe` for the portable edition, or `TokenLens-v1.3.0-windows-x64-setup.exe` for the installer.
+1. Download `TokenLens.exe` for the portable edition, or `TokenLens-v1.3.1-windows-x64-setup.exe` for the installer.
 2. Double-click the exe — or run the setup wizard and follow it. Either way TokenLens finds OpenCode's data by itself and opens the dashboard.
 3. Pick a range (All, Today, Last 7 days or custom dates) or search for a session; click **Details** on any session for its full breakdown by tool, model, agent and day.
 4. Want the number always in sight? Open **Widget** in the top bar, tick "Show widget on desktop", choose what it shows and drag it wherever you like.
@@ -129,7 +129,7 @@ cargo install tauri-cli --version "^2"
 cmd /c build-setup.cmd
 ```
 
-`build-setup.cmd` copies the finished setup to `dist\TokenLens-v1.3.0-windows-x64-setup.exe`.
+`build-setup.cmd` copies the finished setup to `dist\TokenLens-v1.3.1-windows-x64-setup.exe`.
 
 **Command line**
 
@@ -190,9 +190,9 @@ TokenLens.exe --create-shortcut
 
 | فایل | توضیح |
 | --- | --- |
-| `TokenLens.exe` | **پرتابل** — یک فایل اجرایی مستقل (حدود ۶.۸ مگابایت)؛ دوبار کلیکش می‌کنی و اجرا می‌شه، چیزی هم نصب نمی‌شه (نسخه‌ی ۱.۳.۰) |
-| `TokenLens-v1.3.0-windows-x64-setup.exe` | **نصب‌کننده** — نصب برای کاربر جاری (حدود ۲.۷ مگابایت)؛ توی `%LOCALAPPDATA%\TokenLens` نصب می‌شه، میانبر دسکتاپ و استارت‌منو می‌سازه و توی *تنظیمات → برنامه‌ها* برای حذف ثبت می‌شه (بدون دسترسی ادمین) |
-| `TokenLens-v1.3.0-windows-x64.zip` | **بسته‌ی سورس** — سورس کامل + `dist/TokenLens.exe` |
+| `TokenLens.exe` | **پرتابل** — یک فایل اجرایی مستقل (حدود ۶.۸ مگابایت)؛ دوبار کلیکش می‌کنی و اجرا می‌شه، چیزی هم نصب نمی‌شه (نسخه‌ی ۱.۳.۱) |
+| `TokenLens-v1.3.1-windows-x64-setup.exe` | **نصب‌کننده** — نصب برای کاربر جاری (حدود ۲.۷ مگابایت)؛ توی `%LOCALAPPDATA%\TokenLens` نصب می‌شه، میانبر دسکتاپ و استارت‌منو می‌سازه و توی *تنظیمات → برنامه‌ها* برای حذف ثبت می‌شه (بدون دسترسی ادمین) |
+| `TokenLens-v1.3.1-windows-x64.zip` | **بسته‌ی سورس** — سورس کامل + `dist/TokenLens.exe` |
 
 هر دو نسخه توی مخزن هم زیر پوشه‌ی `dist/` هستن:
 
@@ -200,7 +200,7 @@ TokenLens.exe --create-shortcut
 
 ```
 dist/TokenLens.exe
-dist/TokenLens-v1.3.0-windows-x64-setup.exe
+dist/TokenLens-v1.3.1-windows-x64-setup.exe
 ```
 
 </div>
@@ -213,7 +213,7 @@ dist/TokenLens-v1.3.0-windows-x64-setup.exe
 
 ### 🚀 شروع سریع
 
-۱. فایل `TokenLens.exe` رو برای نسخه‌ی پرتابل دانلود کن، یا نصب‌کننده‌ی `TokenLens-v1.3.0-windows-x64-setup.exe` رو بگیر.  
+۱. فایل `TokenLens.exe` رو برای نسخه‌ی پرتابل دانلود کن، یا نصب‌کننده‌ی `TokenLens-v1.3.1-windows-x64-setup.exe` رو بگیر.  
 ۲. روی فایل اجرایی دوبار کلیک کن — یا نصب‌کننده رو اجرا کن و مراحلش رو برو جلو. توی هر دو حالت TokenLens خودش داده‌های OpenCode رو پیدا می‌کنه و داشبورد رو باز می‌کنه.  
 ۳. بازه‌ی نمایش (همه، امروز، ۷ روز اخیر یا تاریخ دلخواه) رو انتخاب کن یا بین سشن‌ها جست‌وجو کن؛ با دکمه‌ی **جزئیات** هر سشن، تفکیک کاملش رو به تفکیک ابزار، مدل، ایجنت و روز ببین.  
 ۴. می‌خوای عدد همیشه جلوی چشمت باشه؟ دکمه‌ی **ویجت** توی نوار بالا رو بزن، گزینه‌ی «نمایش ویجت روی دسکتاپ» رو تیک بزن، انتخاب کن چی نشون بده و هر جا دوست داشتی بکشش.  
@@ -258,7 +258,7 @@ cmd /c build-setup.cmd
 
 </div>
 
-`build-setup.cmd` فایل نصب آماده رو کپی می‌کنه توی `dist\TokenLens-v1.3.0-windows-x64-setup.exe`.
+`build-setup.cmd` فایل نصب آماده رو کپی می‌کنه توی `dist\TokenLens-v1.3.1-windows-x64-setup.exe`.
 
 **خط فرمان**
 

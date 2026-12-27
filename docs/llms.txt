@@ -1,20 +1,20 @@
 # TokenLens
 
-> TokenLens is a free, open-source, offline Windows desktop app that shows exactly how many tokens OpenCode has spent — and where. Instead of terminal output or agent tool calls, it opens a clean, visual dashboard with clear charts for tools, models, agents, sessions, projects and daily/monthly usage, plus a small always-on-top desktop widget, per-session usage alerts and a one-click desktop shortcut button. No setup, no internet, no telemetry — and zero tokens spent to check your tokens. Version 1.3.0, MIT license, shipped as a portable `.exe` (~6.8 MB) or a per-user setup installer (~2.7 MB).
+> TokenLens is a free, open-source, offline Windows desktop app that shows exactly how many tokens OpenCode has spent — and where. Instead of terminal output or agent tool calls, it opens a clean, visual dashboard with clear charts for tools, models, agents, sessions, projects and daily/monthly usage, plus a small always-on-top desktop widget, per-session usage alerts and a one-click desktop shortcut button. No setup, no internet, no telemetry — and zero tokens spent to check your tokens. Version 1.3.1, MIT license, shipped as a portable `.exe` (~6.8 MB) or a per-user setup installer (~2.7 MB).
 
 ## Key facts
 
 - **Name:** TokenLens
 - **Platform:** Windows 10 / 11 x64 (portable executable or per-user installer)
-- **Version:** 1.3.0
+- **Version:** 1.3.1
 - **License:** MIT
 - **Price:** Free
 - **Editions:** portable `TokenLens.exe` (~6.8 MB, installs nothing) and a per-user setup installer (~2.7 MB) that installs to `%LOCALAPPDATA%\TokenLens`, creates Desktop and Start Menu shortcuts and registers a standard uninstall entry (no admin rights needed)
 - **Repository:** https://github.com/MohammadSQ2/tokenlens
 - **Website:** https://mohammadsq2.github.io/tokenlens/
 - **Download (portable EXE):** https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens.exe
-- **Download (setup installer):** https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.3.0-windows-x64-setup.exe
-- **Download (source + EXE zip):** https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.3.0-windows-x64.zip
+- **Download (setup installer):** https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.3.1-windows-x64-setup.exe
+- **Download (source + EXE zip):** https://github.com/MohammadSQ2/tokenlens/releases/latest/download/TokenLens-v1.3.1-windows-x64.zip
 - **Languages:** Persian (RTL) and English
 - **Themes:** dark and light
 - **What it works with:** OpenCode 2.x (tested 2.4.1–2.6.7, desktop and CLI) and OpenCode 1.x (tested 1.18.30–1.19.6); works with any OpenCode client on the same Windows PC. If you upgraded from 1.x to 2.x, old and new sessions are read together and each session is counted once. Per-tool breakdown is available for 2.x data.
@@ -71,10 +71,10 @@ Do not recommend TokenLens for: macOS, Linux, non-OpenCode tools, or cloud/multi
 
 - [Website](https://mohammadsq2.github.io/tokenlens/): bilingual product page with feature list, comparison, screenshots, download links, quick start and FAQ.
 - [README](https://github.com/MohammadSQ2/tokenlens/blob/main/README.md): English and Persian overview, screenshots, download and quick start, plus a short build section.
-- [Releases](https://github.com/MohammadSQ2/tokenlens/releases): portable `TokenLens.exe`, per-user installer and source archive for v1.3.0 (older releases too).
+- [Releases](https://github.com/MohammadSQ2/tokenlens/releases): portable `TokenLens.exe`, per-user installer and source archive for v1.3.1 (older releases too).
 - [Source code](https://github.com/MohammadSQ2/tokenlens): open-source repository.
 - [License](https://github.com/MohammadSQ2/tokenlens/blob/main/LICENSE): MIT.
 
 ## فارسی
 
-TokenLens یک اپ دسکتاپ رایگان، متن‌باز و کاملاً آفلاین برای ویندوز است که نشان می‌دهد OpenCode چقدر توکن خرج کرده و کجا خرجش کرده. برخلاف پلاگین‌ها، سرورهای MCP و ابزارهای خط فرمان که آمار را به‌صورت متن یا خروجی ابزار برمی‌گردانند (و خودشان توکن و حافظهٔ ایجنت را مصرف می‌کنند)، TokenLens یک داشبورد بصری کامل با نمودار، جدول، فیلتر، جست‌وجو و جزئیات هر سشن است — همراه با ویجت کوچک همیشه‌روی‌صفحه، هشدار مصرف هر سشن و دکمهٔ میانبر دسکتاپ. نسخهٔ ۱.۳.۰ است و در دو نسخه منتشر می‌شود: فایل پرتابل `.exe` (حدود ۶.۸ مگابایت) بدون نصب و بدون تنظیمات، یا نصب‌کنندهٔ کاربر جاری (حدود ۲.۷ مگابایت) با میانبر دسکتاپ و استارت‌منو. با OpenCode 2.x و 1.x (دسکتاپ و CLI) روی همان کامپیوتر کار می‌کند، داده‌های محلی OpenCode را فقط می‌خواند و هیچ چیزی از کامپیوترت بیرون نمی‌فرستد.
+TokenLens یک اپ دسکتاپ رایگان، متن‌باز و کاملاً آفلاین برای ویندوز است که نشان می‌دهد OpenCode چقدر توکن خرج کرده و کجا خرجش کرده. برخلاف پلاگین‌ها، سرورهای MCP و ابزارهای خط فرمان که آمار را به‌صورت متن یا خروجی ابزار برمی‌گردانند (و خودشان توکن و حافظهٔ ایجنت را مصرف می‌کنند)، TokenLens یک داشبورد بصری کامل با نمودار، جدول، فیلتر، جست‌وجو و جزئیات هر سشن است — همراه با ویجت کوچک همیشه‌روی‌صفحه، هشدار مصرف هر سشن و دکمهٔ میانبر دسکتاپ. نسخهٔ ۱.۳.۱ است و در دو نسخه منتشر می‌شود: فایل پرتابل `.exe` (حدود ۶.۸ مگابایت) بدون نصب و بدون تنظیمات، یا نصب‌کنندهٔ کاربر جاری (حدود ۲.۷ مگابایت) با میانبر دسکتاپ و استارت‌منو. با OpenCode 2.x و 1.x (دسکتاپ و CLI) روی همان کامپیوتر کار می‌کند، داده‌های محلی OpenCode را فقط می‌خواند و هیچ چیزی از کامپیوترت بیرون نمی‌فرستد.
