@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/icon.ico" width="88" alt="TokenLens" />
+<img src="docs/icon.png" width="88" alt="TokenLens" />
 
 # TokenLens
 
